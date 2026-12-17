@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Metin2 Amigos Launcher")]
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
 
 namespace Metin2Launcher
 {
@@ -175,7 +175,12 @@ namespace Metin2Launcher
         const string GameExe = "Metin2Distribute.exe";
         const string CacheFile = "launcher_cache.dat";
 
-        readonly string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+        // El juego se instala en una subcarpeta junto al launcher, para no mezclarse con otros archivos
+        const string GameFolder = "Metin2Amigos";
+        static readonly string launcherDir = AppDomain.CurrentDomain.BaseDirectory;
+        readonly string baseDir = Path.Combine(launcherDir, GameFolder);
+        // Archivos propios del jugador que se trasladan si venia de una instalacion antigua
+        static readonly string[] UserFiles = { "metin2.cfg", "channel.inf", "mouse.cfg", "login_guardado.cfg", "launcher_cache.dat", "syserr.txt" };
         Label lblTitle, lblServer, lblStatus, lblFile;
         ProgressBar barTotal, barFile;
         Button btnPlay, btnWeb, btnRepair, btnOptions;
@@ -210,7 +215,7 @@ namespace Metin2Launcher
             btnOptions = MakeButton("Opciones", new Point(148, 240), new Size(112, 32));
             btnOptions.Click += delegate
             {
-                try { using (var f = new OptionsForm(Path.Combine(baseDir, "metin2.cfg"))) f.ShowDialog(this); }
+                try { Directory.CreateDirectory(baseDir); using (var f = new OptionsForm(Path.Combine(baseDir, "metin2.cfg"))) f.ShowDialog(this); }
                 catch (Exception ex) { MessageBox.Show("No se pudieron cambiar las opciones: " + ex.Message, Text); }
             };
             btnRepair = MakeButton("Reparar", new Point(268, 240), new Size(112, 32));
@@ -285,6 +290,9 @@ namespace Metin2Launcher
                         files.Add(new ManifestFile { path = (string)f["path"], size = Convert.ToInt64(f["size"]), sha1 = ((string)f["sha1"]).ToLowerInvariant() });
                 }
 
+                Directory.CreateDirectory(baseDir);
+                MigrateOldInstall(files);
+
                 var cache = repair ? new Dictionary<string, string>() : LoadCache();
                 var todo = new List<ManifestFile>();
                 long todoBytes = 0;
@@ -330,6 +338,48 @@ namespace Metin2Launcher
                 bool canPlay = ok || File.Exists(Path.Combine(baseDir, GameExe));
                 Ui(delegate { btnPlay.Enabled = canPlay; btnRepair.Enabled = true; });
                 working = false;
+            }
+        }
+
+        // Versiones 1.0/1.1 instalaban el juego junto al launcher. Si se detecta, se mueven a la
+        // subcarpeta solo los archivos que coinciden en ruta y tamano con el manifest (y los del jugador).
+        void MigrateOldInstall(List<ManifestFile> files)
+        {
+            if (File.Exists(Path.Combine(baseDir, GameExe)) || !File.Exists(Path.Combine(launcherDir, GameExe))) return;
+            SetStatus("Moviendo el juego a la carpeta " + GameFolder + "...");
+            var dirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var f in files)
+            {
+                if (!SafePath(f.path)) continue;
+                string rel = f.path.Replace('/', Path.DirectorySeparatorChar);
+                string src = Path.Combine(launcherDir, rel);
+                string dst = Path.Combine(baseDir, rel);
+                try
+                {
+                    var fi = new FileInfo(src);
+                    if (!fi.Exists || fi.Length != f.size || File.Exists(dst)) continue;
+                    Directory.CreateDirectory(Path.GetDirectoryName(dst));
+                    File.Move(src, dst);
+                    string d = Path.GetDirectoryName(src);
+                    while (d != null && d.Length > launcherDir.TrimEnd('\\').Length) { dirs.Add(d); d = Path.GetDirectoryName(d); }
+                }
+                catch { }
+            }
+            foreach (var u in UserFiles)
+            {
+                try
+                {
+                    string src = Path.Combine(launcherDir, u), dst = Path.Combine(baseDir, u);
+                    if (File.Exists(src) && !File.Exists(dst)) File.Move(src, dst);
+                }
+                catch { }
+            }
+            // Borrar las carpetas que hayan quedado vacias (las mas profundas primero)
+            var list = new List<string>(dirs);
+            list.Sort(delegate (string a, string b) { return b.Length.CompareTo(a.Length); });
+            foreach (var d in list)
+            {
+                try { if (Directory.Exists(d) && Directory.GetFileSystemEntries(d).Length == 0) Directory.Delete(d); } catch { }
             }
         }
 
