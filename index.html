@@ -28,6 +28,24 @@
   .msg.err { display:block; background:#3a1d1a; border:1px solid #8a3d36; }
   ol { padding-left:20px; margin:0; } li { margin:6px 0; }
   footer { text-align:center; color:var(--muted); font-size:13px; margin-top:34px; }
+  .ranking { margin-top:22px; }
+  .rank-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .rank-head .hint { margin:0; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #3a2b1e; }
+  th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tbody tr:hover { background:#2b2119; }
+  .pos { color:var(--muted); width:3em; }
+  tr.top1 .pos, tr.top1 .pj { color:#f0c060; font-weight:700; }
+  tr.top2 .pos, tr.top2 .pj { color:#d0d4dc; font-weight:700; }
+  tr.top3 .pos, tr.top3 .pj { color:#d99a62; font-weight:700; }
+  .reino { display:inline-block; padding:1px 9px; border-radius:10px; font-size:13px; font-weight:600; border:1px solid; }
+  .reino.r1 { color:#f08a7e; border-color:#8a3d36; background:#3a1d1a; }
+  .reino.r2 { color:#f0d070; border-color:#8a7436; background:#332b14; }
+  .reino.r3 { color:#86b8f0; border-color:#3d5f8a; background:#16253a; }
+  .empty { color:var(--muted); text-align:center; padding:18px; }
 </style>
 </head>
 <body>
@@ -71,6 +89,19 @@
     </section>
   </div>
 
+  <section class="ranking">
+    <div class="rank-head">
+      <h2>Ranking de personajes</h2>
+      <p class="hint">Por nivel y experiencia · sin personajes GM</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="num">#</th><th>Personaje</th><th class="num">Nivel</th><th>Clase</th><th>Reino</th></tr></thead>
+        <tbody id="rankBody"><tr><td colspan="5" class="empty">Cargando ranking...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
   <footer>Proyecto privado sin ánimo de lucro, solo para amigos.</footer>
 </main>
 <script>
@@ -101,11 +132,52 @@
       .catch(function () { setStatus('Servidor sin conexión', 'var(--bad)'); });
   }
 
+  function rankMessage(text) {
+    var body = document.getElementById('rankBody');
+    body.innerHTML = '';
+    var tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 5; td.className = 'empty'; td.textContent = text;
+    tr.appendChild(td); body.appendChild(tr);
+  }
+
+  function loadRanking() {
+    if (!base) return;
+    fetch(base + '/api/ranking', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var list = data.ranking || [];
+        if (!list.length) return rankMessage('Todavía no hay personajes.');
+        var body = document.getElementById('rankBody');
+        body.innerHTML = '';
+        list.forEach(function (p) {
+          var tr = document.createElement('tr');
+          if (p.pos <= 3) tr.className = 'top' + p.pos;
+          function cell(text, cls) { var td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+          cell(p.pos, 'num pos');
+          cell(p.name, 'pj');
+          cell(p.level, 'num');
+          cell(p['class']);
+          var r = cell('');
+          var span = document.createElement('span');
+          span.className = 'reino r' + p.empire_id;
+          span.textContent = p.empire;
+          r.appendChild(span);
+          body.appendChild(tr);
+        });
+      })
+      .catch(function () { rankMessage('No se pudo cargar el ranking (servidor sin conexión).'); });
+  }
+
   loadConfig(0).then(function (cfg) {
     base = String(cfg.base_url || '').replace(/\/+$/, '');
     checkStatus();
+    loadRanking();
     setInterval(checkStatus, 30000);
-  }).catch(function () { setStatus('Servidor sin conexión', 'var(--bad)'); });
+    setInterval(loadRanking, 120000);
+  }).catch(function () {
+    setStatus('Servidor sin conexión', 'var(--bad)');
+    rankMessage('No se pudo cargar el ranking (servidor sin conexión).');
+  });
 
   var form = document.getElementById('reg');
   var msg = document.getElementById('regMsg');
