@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Metin2 Amigos Launcher")]
-[assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.4.0.0")]
 
 namespace Metin2Launcher
 {
@@ -247,9 +247,16 @@ namespace Metin2Launcher
         void StartUpdate(bool repair)
         {
             if (working) return;
-            if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(GameExe)).Length > 0)
+            if (RunningClients() > 0)
             {
-                MessageBox.Show("Cierra el juego antes de actualizar.", Text);
+                if (repair)
+                {
+                    MessageBox.Show("Cierra todos los clientes del juego antes de reparar.", Text);
+                    return;
+                }
+                // Ya hay clientes abiertos: no se tocan los archivos, solo se deja abrir otro.
+                SetStatus("Hay " + RunningClients() + " cliente(s) abierto(s). Puedes abrir otro.");
+                btnPlay.Enabled = File.Exists(Path.Combine(baseDir, GameExe));
                 return;
             }
             working = true;
@@ -544,9 +551,20 @@ namespace Metin2Launcher
             try
             {
                 Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = baseDir, UseShellExecute = true });
-                Close();
+                // El launcher se queda abierto para poder lanzar mas clientes.
+                SetStatus("Cliente abierto. Pulsa JUGAR otra vez para abrir otro.");
+                btnPlay.Enabled = false;
+                var t = new System.Windows.Forms.Timer { Interval = 2500 };
+                t.Tick += delegate { t.Stop(); t.Dispose(); if (!IsDisposed) { btnPlay.Enabled = true; SetStatus("Clientes abiertos: " + RunningClients() + ". Pulsa JUGAR para abrir otro."); } };
+                t.Start();
             }
             catch (Exception ex) { MessageBox.Show("No se pudo abrir el juego: " + ex.Message, Text); }
+        }
+
+        int RunningClients()
+        {
+            try { return Process.GetProcessesByName(Path.GetFileNameWithoutExtension(GameExe)).Length; }
+            catch { return 0; }
         }
 
         [STAThread]
