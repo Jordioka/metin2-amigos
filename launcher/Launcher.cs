@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Metin2 Amigos Launcher")]
-[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
 
 namespace Metin2Launcher
 {
@@ -124,7 +124,11 @@ namespace Metin2Launcher
 
         void LoadValues()
         {
-            if (File.Exists(cfgPath)) lines.AddRange(File.ReadAllLines(cfgPath));
+            // El cliente deja de leer metin2.cfg en la primera linea vacia: se descartan para que
+            // ningun valor (como WINDOWED) quede detras de una y sea ignorado.
+            if (File.Exists(cfgPath))
+                foreach (var l in File.ReadAllLines(cfgPath))
+                    if (l.Trim().Length > 0) lines.Add(l);
             var screen = Screen.PrimaryScreen.Bounds;
             int w, h;
             if (!int.TryParse(Get("WIDTH", ""), out w)) w = screen.Width;
