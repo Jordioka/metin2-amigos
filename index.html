@@ -46,6 +46,18 @@
   .reino.r2 { color:#f0d070; border-color:#8a7436; background:#332b14; }
   .reino.r3 { color:#86b8f0; border-color:#3d5f8a; background:#16253a; }
   .empty { color:var(--muted); text-align:center; padding:18px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:22px; }
+  @media (max-width:720px){ .grid3 { grid-template-columns:1fr; } }
+  .grid3 .wide { grid-column:1 / -1; }
+  .emp { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #3a2b1e; }
+  .emp:last-child { border-bottom:0; }
+  .emp .reino { min-width:84px; text-align:center; }
+  .emp .stats { color:var(--muted); font-size:14px; }
+  .emp .stats b { color:var(--text); font-weight:600; }
+  .logro { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #3a2b1e; }
+  .logro:last-child { border-bottom:0; }
+  .logro span:first-child { color:var(--muted); }
+  .logro b { color:var(--gold); }
 </style>
 </head>
 <body>
@@ -102,6 +114,26 @@
     </div>
   </section>
 
+  <div class="grid3">
+    <section>
+      <h2>Reinos</h2>
+      <div id="empBody"><p class="empty">Cargando...</p></div>
+    </section>
+    <section>
+      <h2>Primeros logros</h2>
+      <div id="firstBody"><p class="empty">Cargando...</p></div>
+    </section>
+    <section class="wide">
+      <h2>Gremios</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th class="num">#</th><th>Gremio</th><th class="num">Nivel</th><th class="num">Miembros</th><th>Líder</th><th class="num">Puntos</th><th class="num">Guerras G/P</th></tr></thead>
+          <tbody id="guildBody"><tr><td colspan="7" class="empty">Cargando...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
   <footer>Proyecto privado sin ánimo de lucro, solo para amigos.</footer>
 </main>
 <script>
@@ -140,11 +172,62 @@
     tr.appendChild(td); body.appendChild(tr);
   }
 
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function fill(id, nodes, emptyText, isTable) {
+    var box = document.getElementById(id);
+    box.innerHTML = '';
+    if (!nodes.length) {
+      if (isTable) { var tr = el('tr'), td = el('td', 'empty', emptyText); td.colSpan = 7; tr.appendChild(td); box.appendChild(tr); }
+      else box.appendChild(el('p', 'empty', emptyText));
+      return;
+    }
+    nodes.forEach(function (n) { box.appendChild(n); });
+  }
+
+  function renderExtras(data) {
+    fill('empBody', (data.empires || []).map(function (r) {
+      var row = el('div', 'emp');
+      row.appendChild(el('span', 'reino r' + r.empire_id, r.empire));
+      var st = el('span', 'stats');
+      st.appendChild(el('b', '', r.players)); st.appendChild(document.createTextNode(' personajes · nivel máx. '));
+      st.appendChild(el('b', '', r.max_level)); st.appendChild(document.createTextNode(' · suma de niveles '));
+      st.appendChild(el('b', '', r.levels));
+      row.appendChild(st);
+      return row;
+    }), 'Todavía no hay personajes.');
+
+    fill('firstBody', (data.firsts || []).map(function (f) {
+      var row = el('div', 'logro');
+      row.appendChild(el('span', '', f.logro));
+      row.appendChild(el('b', '', f.name));
+      return row;
+    }), 'Nadie lo ha conseguido todavía: niveles 50, 75, 99 y 105, y jefes de mundo.');
+
+    fill('guildBody', (data.guilds || []).map(function (g, i) {
+      var tr = el('tr');
+      tr.appendChild(el('td', 'num pos', i + 1));
+      tr.appendChild(el('td', 'pj', g.name));
+      tr.appendChild(el('td', 'num', g.level));
+      tr.appendChild(el('td', 'num', g.members));
+      tr.appendChild(el('td', '', g.master));
+      tr.appendChild(el('td', 'num', g.points));
+      tr.appendChild(el('td', 'num', g.win + ' / ' + g.loss));
+      return tr;
+    }), 'Todavía no hay gremios.', true);
+  }
+
   function loadRanking() {
     if (!base) return;
     fetch(base + '/api/ranking', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
+        renderExtras(data);
         var list = data.ranking || [];
         if (!list.length) return rankMessage('Todavía no hay personajes.');
         var body = document.getElementById('rankBody');
@@ -165,7 +248,7 @@
           body.appendChild(tr);
         });
       })
-      .catch(function () { rankMessage('No se pudo cargar el ranking (servidor sin conexión).'); });
+      .catch(function () { rankMessage('No se pudo cargar el ranking (servidor sin conexión).'); fill('empBody', [], 'Servidor sin conexión.'); fill('firstBody', [], 'Servidor sin conexión.'); fill('guildBody', [], 'Servidor sin conexión.', true); });
   }
 
   loadConfig(0).then(function (cfg) {
@@ -176,7 +259,7 @@
     setInterval(loadRanking, 120000);
   }).catch(function () {
     setStatus('Servidor sin conexión', 'var(--bad)');
-    rankMessage('No se pudo cargar el ranking (servidor sin conexión).');
+    rankMessage('No se pudo cargar el ranking (servidor sin conexión).'); fill('empBody', [], 'Servidor sin conexión.'); fill('firstBody', [], 'Servidor sin conexión.'); fill('guildBody', [], 'Servidor sin conexión.', true);
   });
 
   var form = document.getElementById('reg');
