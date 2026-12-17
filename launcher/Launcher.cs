@@ -16,10 +16,152 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Metin2 Amigos Launcher")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 
 namespace Metin2Launcher
 {
+    // Ventana de opciones: edita metin2.cfg (resolucion, modo ventana, distancia de vision)
+    class OptionsForm : Form
+    {
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Ansi)]
+        struct DEVMODE
+        {
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+            public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
+            public int dmFields, dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
+            public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+            public short dmLogPixels;
+            public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+            public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
+        }
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Ansi)]
+        static extern bool EnumDisplaySettings(string deviceName, int modeNum, ref DEVMODE devMode);
+
+        class Mode { public int W, H, Hz; public override string ToString() { return W + " x " + H; } }
+
+        readonly string cfgPath;
+        readonly List<string> lines = new List<string>();
+        ComboBox cbRes, cbVis;
+        CheckBox chkWindow;
+
+        public OptionsForm(string cfgPath)
+        {
+            this.cfgPath = cfgPath;
+            Text = "Opciones del juego";
+            ClientSize = new Size(360, 230);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterParent;
+            BackColor = Color.FromArgb(24, 20, 18);
+            ForeColor = Color.FromArgb(230, 220, 200);
+            Font = new Font("Segoe UI", 9.5f);
+
+            Controls.Add(new Label { Text = "Resolucion", Location = new Point(20, 24), AutoSize = true });
+            cbRes = new ComboBox { Location = new Point(150, 20), Width = 180, DropDownStyle = ComboBoxStyle.DropDownList };
+            Controls.Add(cbRes);
+            chkWindow = new CheckBox { Text = "Jugar en ventana", Location = new Point(150, 60), AutoSize = true };
+            Controls.Add(chkWindow);
+            Controls.Add(new Label { Text = "Distancia de vision", Location = new Point(20, 104), AutoSize = true });
+            cbVis = new ComboBox { Location = new Point(150, 100), Width = 180, DropDownStyle = ComboBoxStyle.DropDownList };
+            cbVis.Items.AddRange(new object[] { "Corta (mas rapido)", "Media", "Larga" });
+            Controls.Add(cbVis);
+
+            var ok = new Button { Text = "Guardar", Location = new Point(150, 170), Size = new Size(85, 32), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(60, 42, 28) };
+            var cancel = new Button { Text = "Cancelar", Location = new Point(245, 170), Size = new Size(85, 32), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(60, 42, 28) };
+            ok.Click += delegate { Save(); DialogResult = DialogResult.OK; Close(); };
+            cancel.Click += delegate { Close(); };
+            Controls.Add(ok);
+            Controls.Add(cancel);
+            AcceptButton = ok;
+            CancelButton = cancel;
+
+            LoadValues();
+        }
+
+        List<Mode> GetModes()
+        {
+            var best = new Dictionary<string, Mode>();
+            var dm = new DEVMODE();
+            dm.dmSize = (short)System.Runtime.InteropServices.Marshal.SizeOf(typeof(DEVMODE));
+            for (int i = 0; EnumDisplaySettings(null, i, ref dm); i++)
+            {
+                if (dm.dmBitsPerPel != 32 || dm.dmPelsWidth < 800 || dm.dmPelsHeight < 600) continue;
+                string k = dm.dmPelsWidth + "x" + dm.dmPelsHeight;
+                Mode m;
+                if (!best.TryGetValue(k, out m) || dm.dmDisplayFrequency > m.Hz)
+                    best[k] = new Mode { W = dm.dmPelsWidth, H = dm.dmPelsHeight, Hz = dm.dmDisplayFrequency };
+            }
+            var list = new List<Mode>(best.Values);
+            if (list.Count == 0)
+            {
+                var b = Screen.PrimaryScreen.Bounds;
+                list.Add(new Mode { W = b.Width, H = b.Height, Hz = 60 });
+            }
+            list.Sort(delegate (Mode a, Mode b2) { return a.W != b2.W ? a.W.CompareTo(b2.W) : a.H.CompareTo(b2.H); });
+            return list;
+        }
+
+        string Get(string key, string def)
+        {
+            foreach (var l in lines)
+            {
+                var p = l.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+                if (p.Length >= 2 && p[0].Equals(key, StringComparison.OrdinalIgnoreCase)) return p[1];
+            }
+            return def;
+        }
+
+        void Set(string key, string value)
+        {
+            for (int i = 0; i < lines.Count; i++)
+            {
+                var p = lines[i].Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+                if (p.Length >= 1 && p[0].Equals(key, StringComparison.OrdinalIgnoreCase)) { lines[i] = key + "\t\t\t\t" + value; return; }
+            }
+            lines.Add(key + "\t\t\t\t" + value);
+        }
+
+        void LoadValues()
+        {
+            if (File.Exists(cfgPath)) lines.AddRange(File.ReadAllLines(cfgPath));
+            var screen = Screen.PrimaryScreen.Bounds;
+            int w, h;
+            if (!int.TryParse(Get("WIDTH", ""), out w)) w = screen.Width;
+            if (!int.TryParse(Get("HEIGHT", ""), out h)) h = screen.Height;
+            var modes = GetModes();
+            // En ventana la altura guardada puede ser algo menor que la de la pantalla
+            bool found = false;
+            foreach (var m in modes) { cbRes.Items.Add(m); if (m.W == w && m.H == h) { cbRes.SelectedItem = m; found = true; } }
+            if (!found)
+            {
+                var cur = new Mode { W = w, H = h, Hz = 60 };
+                cbRes.Items.Add(cur);
+                cbRes.SelectedItem = cur;
+            }
+            chkWindow.Checked = Get("WINDOWED", "1") == "1";
+            int vis;
+            if (!int.TryParse(Get("VISIBILITY", "3"), out vis) || vis < 1 || vis > 3) vis = 3;
+            cbVis.SelectedIndex = vis - 1;
+        }
+
+        void Save()
+        {
+            var m = (Mode)cbRes.SelectedItem;
+            if (lines.Count == 0)
+            {
+                // Valores por defecto del cliente para un metin2.cfg nuevo
+                lines.AddRange(new[] { "BPP\t\t\t\t32", "SOFTWARE_CURSOR\t\t\t0", "OBJECT_CULLING\t\t\t1", "MUSIC_VOLUME\t\t\t0.5", "VOICE_VOLUME\t\t\t1", "GAMMA\t\t\t\t1", "IS_SAVE_ID\t\t\t0", "SAVE_ID\t\t\t\t0", "PRE_LOADING_DELAY_TIME\t\t20", "DECOMPRESSED_TEXTURE\t\t0", "USE_DEFAULT_IME\t\t\t0", "SOFTWARE_TILING\t\t\t0", "SHADOW_LEVEL\t\t\t3" });
+            }
+            Set("WIDTH", m.W.ToString());
+            Set("HEIGHT", m.H.ToString());
+            Set("FREQUENCY", (m.Hz > 0 ? m.Hz : 60).ToString());
+            Set("WINDOWED", chkWindow.Checked ? "1" : "0");
+            Set("VISIBILITY", (cbVis.SelectedIndex + 1).ToString());
+            File.WriteAllLines(cfgPath, lines.ToArray());
+        }
+    }
+
     class ManifestFile
     {
         public string path;
@@ -36,7 +178,7 @@ namespace Metin2Launcher
         readonly string baseDir = AppDomain.CurrentDomain.BaseDirectory;
         Label lblTitle, lblServer, lblStatus, lblFile;
         ProgressBar barTotal, barFile;
-        Button btnPlay, btnWeb, btnRepair;
+        Button btnPlay, btnWeb, btnRepair, btnOptions;
         string webUrl = "https://github.com/Jordioka/metin2-amigos";
         volatile bool working;
 
@@ -63,12 +205,18 @@ namespace Metin2Launcher
             btnPlay.Font = new Font("Segoe UI", 12f, FontStyle.Bold);
             btnPlay.Enabled = false;
             btnPlay.Click += delegate { Play(); };
-            btnWeb = MakeButton("Web / Registro", new Point(28, 240), new Size(140, 32));
+            btnWeb = MakeButton("Web / Registro", new Point(28, 240), new Size(112, 32));
             btnWeb.Click += delegate { try { Process.Start(webUrl); } catch { } };
-            btnRepair = MakeButton("Reparar cliente", new Point(178, 240), new Size(140, 32));
+            btnOptions = MakeButton("Opciones", new Point(148, 240), new Size(112, 32));
+            btnOptions.Click += delegate
+            {
+                try { using (var f = new OptionsForm(Path.Combine(baseDir, "metin2.cfg"))) f.ShowDialog(this); }
+                catch (Exception ex) { MessageBox.Show("No se pudieron cambiar las opciones: " + ex.Message, Text); }
+            };
+            btnRepair = MakeButton("Reparar", new Point(268, 240), new Size(112, 32));
             btnRepair.Click += delegate { StartUpdate(true); };
 
-            Controls.AddRange(new Control[] { lblTitle, lblServer, lblStatus, barTotal, lblFile, barFile, btnPlay, btnWeb, btnRepair });
+            Controls.AddRange(new Control[] { lblTitle, lblServer, lblStatus, barTotal, lblFile, barFile, btnPlay, btnWeb, btnOptions, btnRepair });
             Shown += delegate { StartUpdate(false); };
         }
 
@@ -123,6 +271,7 @@ namespace Metin2Launcher
                     cfg = json.Deserialize<Dictionary<string, object>>(wc.DownloadString(ConfigUrl + "?t=" + DateTime.UtcNow.Ticks));
                 string baseUrl = ((string)cfg["base_url"]).TrimEnd('/');
                 if (cfg.ContainsKey("web_url")) webUrl = (string)cfg["web_url"];
+                if (!repair && TrySelfUpdate(cfg)) return;
 
                 CheckServer(baseUrl);
 
@@ -181,6 +330,39 @@ namespace Metin2Launcher
                 bool canPlay = ok || File.Exists(Path.Combine(baseDir, GameExe));
                 Ui(delegate { btnPlay.Enabled = canPlay; btnRepair.Enabled = true; });
                 working = false;
+            }
+        }
+
+        // Si config.json anuncia una version mas nueva del launcher, la descarga y se reinicia con ella.
+        bool TrySelfUpdate(Dictionary<string, object> cfg)
+        {
+            try
+            {
+                if (!cfg.ContainsKey("launcher_version") || !cfg.ContainsKey("launcher_url")) return false;
+                var remote = new Version((string)cfg["launcher_version"]);
+                var local = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+                if (remote <= local) return false;
+
+                SetStatus("Actualizando el launcher a la version " + remote + "...");
+                string exe = Application.ExecutablePath;
+                string tmp = exe + ".new";
+                using (var wc = NewClient()) wc.DownloadFile((string)cfg["launcher_url"], tmp);
+                if (new FileInfo(tmp).Length < 10000) { File.Delete(tmp); return false; }
+
+                string cmd = Path.Combine(Path.GetTempPath(), "metin2_launcher_update.cmd");
+                File.WriteAllText(cmd,
+                    "@echo off\r\n" +
+                    "ping -n 3 127.0.0.1 >nul\r\n" +
+                    "move /y \"" + tmp + "\" \"" + exe + "\" >nul\r\n" +
+                    "start \"\" \"" + exe + "\"\r\n" +
+                    "del \"%~f0\"\r\n", Encoding.Default);
+                Process.Start(new ProcessStartInfo("cmd.exe", "/c \"" + cmd + "\"") { WindowStyle = ProcessWindowStyle.Hidden, CreateNoWindow = true });
+                Ui(delegate { Close(); });
+                return true;
+            }
+            catch
+            {
+                return false; // si falla, se sigue con el launcher actual
             }
         }
 
