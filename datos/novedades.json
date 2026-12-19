@@ -1,5 +1,10 @@
 [
-  {"fecha": "2026-12-19", "titulo": "Recompensa diaria, fichas y eventos automáticos", "puntos": [
+  {"fecha": "2026-12-19", "titulo": "El Biólogo cuenta una historia y la alquimia llega a las heroicas", "puntos": [
+    "Las 10 misiones del Biólogo (niveles 30 a 94) ya no son entregar objetos: ahora son capítulos con historia, con cazas de élites, contrarrelojes, rituales con oleadas, pistas por la ciudad y jefes en grupo. Mismos premios permanentes y además yang, experiencia y fichas. Si ya las habías completado, conservas el premio.",
+    "Las mazmorras heroicas son ahora solo en grupo (todos de nivel 105).",
+    "Las heroicas dan Cor Draconis para la alquimia, y el canje de fichas incluye Cor Draconis afilado.",
+    "Nueva sección de Alquimia en la guía: cómo desbloquearla y cómo conseguir piedras de dragón."
+  ]},  {"fecha": "2026-12-19", "titulo": "Recompensa diaria, fichas y eventos automáticos", "puntos": [
     "Recompensa diaria al conectarte: yang y un objeto cada día. Si entras 7 días seguidos, premio especial (Bola Bendición y Perla Blanca).",
     "Fichas de mazmorra: cada mazmorra completada da fichas que se canjean en el Guardián de las Mazmorras por perlas, bolas y objetos de bonus.",
     "Eventos automáticos: experiencia doble todos los días de 21:00 a 22:00 y drop doble los sábados y domingos de 18:00 a 20:00.",
