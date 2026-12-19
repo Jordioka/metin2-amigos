@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki · Metin2 Amigos</title>
+<style>
+  :root { --bg:#17120f; --panel:#231b16; --panel2:#2b2119; --line:#5a4026; --gold:#d6aa5a; --text:#eadfca; --muted:#a8997f; --ok:#78d278; --bad:#e66e64; --blue:#86b8f0; --purple:#b48cf0; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:radial-gradient(ellipse at top,#2c2019 0%,var(--bg) 60%); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,sans-serif; min-height:100vh; }
+  a { color:var(--gold); }
+  header { text-align:center; padding:40px 20px 16px; }
+  header h1 { font-family:Georgia,serif; color:var(--gold); font-size:42px; letter-spacing:3px; margin:0; }
+  header p { color:var(--muted); margin:8px 0 0; }
+  .wrap { max-width:1180px; margin:0 auto; padding:20px; display:grid; grid-template-columns:250px minmax(0,1fr); gap:26px; align-items:start; }
+  @media (max-width:860px){ .wrap { grid-template-columns:minmax(0,1fr); } nav { position:static !important; max-height:none !important; } }
+  .wrap > * { min-width:0; }
+  nav { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 14px; }
+  nav b { display:block; color:var(--gold); font-family:Georgia,serif; margin:4px 0 8px; }
+  nav a { display:block; color:var(--text); text-decoration:none; padding:5px 8px; border-radius:6px; font-size:15px; }
+  nav a:hover { background:#2f241c; color:var(--gold); }
+  nav a.sub { padding-left:22px; font-size:14px; color:var(--muted); }
+  #q { width:100%; padding:9px 11px; margin-bottom:12px; border-radius:7px; border:1px solid var(--line); background:#140f0c; color:var(--text); font-size:15px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin-bottom:24px; }
+  h2 { margin:0 0 14px; font-family:Georgia,serif; color:var(--gold); font-size:28px; display:flex; align-items:center; gap:12px; }
+  h2 .big { font-size:34px; }
+  h3 { color:var(--gold); font-size:19px; margin:22px 0 8px; }
+  p { margin:8px 0; }
+  ul, ol { margin:6px 0; padding-left:22px; } li { margin:5px 0; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:15px; margin:10px 0; }
+  th, td { padding:7px 10px; text-align:left; border-bottom:1px solid #3a2b1e; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  tbody tr:hover { background:var(--panel2); }
+  .free { color:var(--ok); font-weight:700; }
+  .hint { color:var(--muted); font-size:14px; }
+  .tip, .warn, .idea { border-radius:8px; padding:12px 16px 12px 48px; margin:14px 0; position:relative; }
+  .tip::before, .warn::before, .idea::before { position:absolute; left:14px; top:10px; font-size:22px; }
+  .tip { background:#1d2a1d; border:1px solid #3f6a3f; } .tip::before { content:"✅"; }
+  .warn { background:#3a1d1a; border:1px solid #8a3d36; } .warn::before { content:"⚠️"; }
+  .idea { background:#2b2614; border:1px solid #7a6a2e; } .idea::before { content:"💡"; }
+  /* tarjetas */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:14px 0; }
+  .card { background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:16px; text-align:center; }
+  .card .ico { font-size:40px; line-height:1.1; display:block; margin-bottom:6px; }
+  .card b { color:var(--gold); display:block; margin-bottom:4px; }
+  .card span { color:var(--muted); font-size:14px; }
+  .card span b { display:inline; margin:0; }
+  .step { display:inline-flex; width:28px; height:28px; border-radius:50%; background:var(--gold); color:#1b140f; font-weight:800; align-items:center; justify-content:center; margin-bottom:6px; }
+  /* linea de niveles */
+  .timeline { overflow-x:auto; margin:10px 0 4px; }
+  .timeline svg { min-width:620px; width:100%; height:auto; display:block; }
+  /* mazmorras */
+  .dung { border:1px solid var(--line); border-radius:12px; margin:18px 0; overflow:hidden; background:var(--panel2); }
+  .dung .top { display:flex; align-items:center; gap:14px; padding:14px 18px; border-bottom:1px solid var(--line); }
+  .dung .lvl { min-width:62px; height:62px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; font-size:22px; color:#1b140f; }
+  .dung .lvl small { font-size:10px; font-weight:700; letter-spacing:1px; }
+  .dung .top h3 { margin:0; }
+  .dung .top .meta { color:var(--muted); font-size:14px; }
+  .dung .body { padding:12px 18px 16px; }
+  .phases { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:10px 0; }
+  .phase { background:#1d1612; border:1px solid #4a3522; border-radius:10px; padding:12px; position:relative; }
+  .phase .n { font-size:12px; font-weight:800; letter-spacing:1px; color:var(--gold); }
+  .phase p { margin:4px 0 0; font-size:15px; }
+  .l30 { background:#78d278; } .l60 { background:#f0a060; } .l75 { background:#b48cf0; } .l90 { background:#f07a5a; } .l105 { background:#f0c060; }
+  .loot { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .loot span { background:#1d1612; border:1px solid #4a3522; border-radius:16px; padding:3px 11px; font-size:14px; }
+  /* auras */
+  .auras { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .aura { display:flex; align-items:center; gap:14px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .orb { width:46px; height:46px; border-radius:50%; flex:none; }
+  .o-red { background:radial-gradient(circle,#ff7a5a 0%,#c0301a 55%,transparent 72%); box-shadow:0 0 18px #e04a2a; }
+  .o-shield { background:radial-gradient(circle,#cfe6ff 0%,#5a8ae0 50%,transparent 72%); box-shadow:0 0 18px #6aa0ff; }
+  .o-bless { background:radial-gradient(circle,#fff6c0 0%,#d6c060 50%,transparent 72%); box-shadow:0 0 18px #e8d070; }
+  .o-dark { background:radial-gradient(circle,#8a6ab0 0%,#2a1a40 55%,transparent 72%); box-shadow:0 0 18px #6a3aa0; }
+  .o-fire { background:radial-gradient(circle,#ffe07a 0%,#ff7a1a 50%,transparent 72%); box-shadow:0 0 18px #ff8a2a; }
+  .o-armor { background:radial-gradient(circle,#9a9a9a 0%,#2a2a2a 55%,transparent 72%); box-shadow:0 0 14px #555; }
+  .o-refl { background:radial-gradient(circle,#c0fff0 0%,#3ab8a0 50%,transparent 72%); box-shadow:0 0 18px #4ad0b8; }
+  /* tiendas */
+  details.shop { background:var(--panel2); border:1px solid var(--line); border-radius:10px; margin:8px 0; }
+  details.shop summary { cursor:pointer; padding:11px 14px; font-weight:600; list-style:none; display:flex; align-items:center; gap:10px; }
+  details.shop summary::-webkit-details-marker { display:none; }
+  details.shop summary::after { content:"▸"; margin-left:auto; color:var(--gold); transition:transform .2s; }
+  details.shop[open] summary::after { transform:rotate(90deg); }
+  details.shop .ico { font-size:22px; }
+  details.shop .cnt { color:var(--muted); font-weight:400; font-size:14px; }
+  details.shop .table-wrap, details.shop .hint { padding:0 14px 10px; }
+  /* faq */
+  details.faq { border-bottom:1px solid #3a2b1e; padding:10px 0; }
+  details.faq summary { cursor:pointer; font-weight:600; color:var(--text); }
+  details.faq p { color:var(--muted); }
+  .hidden { display:none !important; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 0 40px; }
+  .back { display:inline-block; margin-top:12px; padding:8px 16px; border:1px solid #9a7040; border-radius:6px; background:linear-gradient(#6b4a2c,#47301c); color:#f6e7c8; text-decoration:none; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 WIKI · GUÍA DEL JUGADOR</h1>
+  <p>Todo lo que necesitas saber para jugar en Metin2 Amigos, explicado paso a paso.</p>
+  <a class="back" href="index.html">← Volver a la portada</a>
+</header>
+
+<div class="wrap">
+  <nav>
+    <input id="q" placeholder="🔍 Buscar en la guía..." aria-label="Buscar">
+    <b>Contenido</b>
+    <a href="#rapido">🚀 Empieza en 5 minutos</a>
+    <a href="#empezar">1. Instalar y crear cuenta</a>
+    <a href="#inicio">2. Tus primeros minutos</a>
+    <a href="#progresion">3. Subir de nivel</a>
+    <a href="#recompensas" class="sub">Regalos de nivel 21, 41 y 61</a>
+    <a href="#equipo">4. Conseguir equipo</a>
+    <a href="#tiendas" class="sub">Qué hay en cada tienda</a>
+    <a href="#drops" class="sub">Qué sueltan los monstruos</a>
+    <a href="#mazmorras">5. Mazmorras</a>
+    <a href="#m30" class="sub">🐒 Rey Simio (30)</a>
+    <a href="#m60" class="sub">🕷️ Nido Carmesí (60)</a>
+    <a href="#m75" class="sub">💀 Segador (75)</a>
+    <a href="#m90" class="sub">🌋 Forja (90)</a>
+    <a href="#m105" class="sub">🐉 Dragón (105)</a>
+    <a href="#heroico" class="sub">🔥 Modo heroico</a>
+    <a href="#auras" class="sub">✨ Qué significa cada aura</a>
+    <a href="#jefes">6. Jefes y misiones</a>
+    <a href="#servidor">7. Avisos y reinicios</a>
+    <a href="#faq">8. Preguntas frecuentes</a>
+  </nav>
+
+  <div id="contenido">
+
+  <section id="rapido">
+    <h2><span class="big">🚀</span> Empieza en 5 minutos</h2>
+    <div class="cards">
+      <div class="card"><span class="step">1</span><span class="ico">📝</span><b>Crea tu cuenta</b><span>En la portada de esta web.</span></div>
+      <div class="card"><span class="step">2</span><span class="ico">⬇️</span><b>Baja el launcher</b><span>Él instala y actualiza el juego.</span></div>
+      <div class="card"><span class="step">3</span><span class="ico">🧙</span><b>Crea tu personaje</b><span>Elige reino y clase.</span></div>
+      <div class="card"><span class="step">4</span><span class="ico">🎁</span><b>Abre el baúl de inicio</b><span>Pociones, capa y más.</span></div>
+      <div class="card"><span class="step">5</span><span class="ico">⚔️</span><b>¡A cazar!</b><span>Al 21, 41 y 61 te regalan equipo.</span></div>
+    </div>
+  </section>
+
+  <section id="empezar">
+    <h2><span class="big">💻</span> 1. Instalar y crear cuenta</h2>
+    <h3>📝 La cuenta</h3>
+    <ol>
+      <li>Ve a la <a href="index.html">portada</a> y rellena «Crear cuenta».</li>
+      <li><b>Usuario:</b> de 4 a 16 letras o números. <b>Contraseña:</b> de 6 a 16 caracteres.</li>
+      <li><b>Código de borrado:</b> 7 números que tú eliges. ¡Apúntalo! El juego te lo pide para borrar un personaje.</li>
+    </ol>
+    <h3>⬇️ El launcher</h3>
+    <ol>
+      <li>Pulsa «Descargar launcher» en la portada y guarda <b>Launcher.exe</b> donde quieras (por ejemplo, en el Escritorio).</li>
+      <li>Ábrelo. La primera vez descarga el juego (unos 1,4 GB) en una carpeta <b>Metin2Amigos</b> a su lado.</li>
+      <li>Cuando termine, pulsa <b>JUGAR</b> y entra con tu usuario y contraseña.</li>
+    </ol>
+    <div class="warn">Windows puede decir que el programa no está firmado. Pulsa «Más información» y luego «Ejecutar de todas formas». Es normal en un servidor de amigos.</div>
+    <div class="tip">Entra <b>siempre desde el launcher</b>: así tienes las últimas novedades. Si entras con un juego viejo, verás monstruos raros o invisibles en las mazmorras.</div>
+    <div class="idea">El launcher guarda tus cuentas y deja abrir <b>varios juegos a la vez</b>.</div>
+
+    <h3>🧙 Tu personaje</h3>
+    <div class="cards">
+      <div class="card"><span class="ico">🗡️</span><b>Guerrero</b><span>Mucha vida y defensa. Espadas o armas a dos manos.</span></div>
+      <div class="card"><span class="ico">🏹</span><b>Ninja</b><span>Rápido. Dagas cuerpo a cuerpo o arco a distancia.</span></div>
+      <div class="card"><span class="ico">🔮</span><b>Sura</b><span>Espada y magia oscura. Mucho daño.</span></div>
+      <div class="card"><span class="ico">🔔</span><b>Chamán</b><span>Campanas o abanicos. Cura y potencia al grupo.</span></div>
+    </div>
+    <p>Eliges también <b>reino</b>: 🔴 rojo, 🟡 amarillo o 🔵 azul. Juega en el mismo reino que tus amigos.</p>
+    <div class="warn">Al llegar a <b>nivel 5</b> elige tu <b>grupo de habilidades</b> (el maestro de tu clase en la ciudad). Sin él no recibirás los regalos de nivel.</div>
+  </section>
+
+  <section id="inicio">
+    <h2><span class="big">🎁</span> 2. Tus primeros minutos</h2>
+    <div class="cards">
+      <div class="card"><span class="ico">🎁</span><b>Baúl de inicio</b><span>Lo tienes en el inventario al empezar: pociones, rocíos y ayudas.</span></div>
+      <div class="card"><span class="ico">🧣</span><b>Capa del valor</b><span>Atrae a los monstruos cercanos hacia ti. <b>Es infinita</b>: no se gasta.</span></div>
+      <div class="card"><span class="ico">✉️</span><b>Carta de recompensas</b><span>Al conectarte te explica los regalos de los niveles 21, 41 y 61.</span></div>
+      <div class="card"><span class="ico">🐎</span><b>Caballo</b><span>El caballo militar y sus habilidades se ajustan solos.</span></div>
+    </div>
+    <div class="idea">Truco para subir rápido: usa la <b>Capa del valor</b> rodeado de monstruos y mátalos todos a la vez.</div>
+  </section>
+
+  <section id="progresion">
+    <h2><span class="big">📈</span> 3. Subir de nivel</h2>
+    <p>El nivel máximo es el <b>105</b>. Este es el camino:</p>
+    <div class="timeline">
+      <svg viewBox="0 0 900 150" role="img" aria-label="Camino de niveles">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#78d278"/><stop offset=".5" stop-color="#d6aa5a"/><stop offset="1" stop-color="#e66e64"/></linearGradient></defs>
+        <rect x="40" y="62" width="820" height="10" rx="5" fill="url(#g)"/>
+        <g font-family="Segoe UI,sans-serif" text-anchor="middle">
+          <circle cx="40" cy="67" r="16" fill="#2b2119" stroke="#d6aa5a" stroke-width="3"/><text x="40" y="72" fill="#eadfca" font-size="13" font-weight="700">1</text><text x="40" y="112" fill="#a8997f" font-size="13">Baúl de inicio</text>
+          <circle cx="120" cy="67" r="16" fill="#2b2119" stroke="#d6aa5a" stroke-width="3"/><text x="120" y="72" fill="#eadfca" font-size="13" font-weight="700">5</text><text x="120" y="40" fill="#a8997f" font-size="13">Grupo de habilidades</text>
+          <circle cx="230" cy="67" r="20" fill="#d6aa5a"/><text x="230" y="72" fill="#1b140f" font-size="14" font-weight="800">21</text><text x="230" y="112" fill="#eadfca" font-size="13">🎁 Equipo +9 · Hab. M</text>
+          <circle cx="300" cy="67" r="16" fill="#2b2119" stroke="#78d278" stroke-width="3"/><text x="300" y="72" fill="#eadfca" font-size="13" font-weight="700">30</text><text x="300" y="40" fill="#78d278" font-size="13">🐒 Mazmorra</text>
+          <circle cx="400" cy="67" r="20" fill="#d6aa5a"/><text x="400" y="72" fill="#1b140f" font-size="14" font-weight="800">41</text><text x="400" y="112" fill="#eadfca" font-size="13">🎁 Equipo +9 · Hab. G</text>
+          <circle cx="490" cy="67" r="16" fill="#2b2119" stroke="#f0a060" stroke-width="3"/><text x="490" y="72" fill="#eadfca" font-size="13" font-weight="700">60</text><text x="490" y="40" fill="#f0a060" font-size="13">🕷️ Mazmorra</text>
+          <circle cx="560" cy="67" r="20" fill="#d6aa5a"/><text x="560" y="72" fill="#1b140f" font-size="14" font-weight="800">61</text><text x="560" y="112" fill="#eadfca" font-size="13">🎁 Equipo +9 · Hab. P</text>
+          <circle cx="650" cy="67" r="16" fill="#2b2119" stroke="#b48cf0" stroke-width="3"/><text x="650" y="72" fill="#eadfca" font-size="13" font-weight="700">75</text><text x="650" y="40" fill="#b48cf0" font-size="13">💀 Mazmorra</text>
+          <circle cx="750" cy="67" r="16" fill="#2b2119" stroke="#f07a5a" stroke-width="3"/><text x="750" y="72" fill="#eadfca" font-size="13" font-weight="700">90</text><text x="750" y="112" fill="#f07a5a" font-size="13">🌋 Mazmorra</text>
+          <circle cx="860" cy="67" r="20" fill="#e66e64"/><text x="860" y="72" fill="#1b140f" font-size="13" font-weight="800">105</text><text x="860" y="40" fill="#f0c060" font-size="13">🐉 + 🔥 Heroico</text>
+        </g>
+      </svg>
+    </div>
+
+    <h3 id="recompensas">🎁 Regalos de nivel 21, 41 y 61</h3>
+    <p>Al llegar a esos niveles se abre una <b>misión</b> (el libro que parpadea en la pantalla). Ábrela y recibirás, de golpe:</p>
+    <div class="cards">
+      <div class="card"><span class="ico">🥉</span><b>Nivel 21</b><span>Equipo completo +9 de tu clase, con el arma de nivel 30 (y flechas si usas arco). Habilidades a <b>M</b>.</span></div>
+      <div class="card"><span class="ico">🥈</span><b>Nivel 41</b><span>Equipo completo +9 de nivel 41. Habilidades a <b>G</b>.</span></div>
+      <div class="card"><span class="ico">🥇</span><b>Nivel 61</b><span>Equipo completo +9 de nivel 61, con las armas de nivel 65. Habilidades a <b>P</b>.</span></div>
+    </div>
+    <p>Todo el equipo viene preparado para subir de nivel:</p>
+    <ul>
+      <li>💥 Más daño contra las razas de monstruos de tu zona, críticos y penetración.</li>
+      <li>❤️ Robo de vida, vida extra y regeneración.</li>
+      <li>⚡ Velocidad de ataque y de movimiento.</li>
+      <li>⭐ Más experiencia y más drop.</li>
+      <li>🔹 Bonus 6 y 7 incluidos, y <b>piedras +4</b> ya puestas en armas y armaduras.</li>
+    </ul>
+    <div class="tip">¿Ya tienes más nivel? Recibes directamente el regalo más alto que te toque (si eres nivel 70, el del 61).</div>
+  </section>
+
+  <section id="equipo">
+    <h2><span class="big">🛒</span> 4. Conseguir equipo</h2>
+    <div class="cards">
+      <div class="card"><span class="ico">🏪</span><b>Nivel 1 a 64</b><span>Se <b>compra</b> en las tiendas de la ciudad, ya a +9.</span></div>
+      <div class="card"><span class="ico">⚔️</span><b>Nivel 65 o más</b><span>Se consigue <b>cazando</b>, en jefes y mazmorras.</span></div>
+      <div class="card"><span class="ico">🎁</span><b>21, 41 y 61</b><span>Te lo <b>regalan</b> con bonus perfectos.</span></div>
+    </div>
+
+    <h3 id="tiendas">🏪 Qué hay en cada tienda</h3>
+    <p>Haz clic en cada tienda para ver todo lo que vende, con su nivel y su precio.</p>
+    <h3>⚔️ Armero</h3><p>Al hablar con él eliges la categoría:</p>
+<details class="shop"><summary><span class="ico">🗡️</span> Espadas +9 <span class="cnt">14 objetos</span></summary><p class="hint">Para Guerrero, Ninja y Sura.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Espada +9</td><td class="num">0</td><td class="num">1</td><td class="num">750 yang</td></tr><tr><td>Espada Larga +9</td><td class="num">5</td><td class="num">1</td><td class="num">3.000 yang</td></tr><tr><td>Espada Creciente +9</td><td class="num">10</td><td class="num">1</td><td class="num">4.500 yang</td></tr><tr><td>Espada de Bamb&#250; +9</td><td class="num">15</td><td class="num">1</td><td class="num">6.000 yang</td></tr><tr><td>Espada Ancha +9</td><td class="num">20</td><td class="num">1</td><td class="num">23.000 yang</td></tr><tr><td>Espada de Plata +9</td><td class="num">25</td><td class="num">1</td><td class="num">38.500 yang</td></tr><tr><td>Espada Luna Llena +9</td><td class="num">30</td><td class="num">1</td><td class="num">231.000 yang</td></tr><tr><td>Espada de Orqu&#237;dea +9</td><td class="num">32</td><td class="num">1</td><td class="num">61.500 yang</td></tr><tr><td>Espada Bastarda +9</td><td class="num">36</td><td class="num">1</td><td class="num">115.500 yang</td></tr><tr><td>Espada B&#225;rbara +9</td><td class="num">40</td><td class="num">1</td><td class="num">154.000 yang</td></tr><tr><td>Espada Sangrienta +9</td><td class="num">45</td><td class="num">1</td><td class="num">615.000 yang</td></tr><tr><td>Gran Espada +9</td><td class="num">50</td><td class="num">1</td><td class="num">845.000 yang</td></tr><tr><td>Espada Brujo Volador +9</td><td class="num">55</td><td class="num">1</td><td class="num">1.075.000 yang</td></tr><tr><td>Espada Media Luna +9</td><td class="num">60</td><td class="num">1</td><td class="num">1.385.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🔪</span> Dagas +9 <span class="cnt">14 objetos</span></summary><p class="hint">Para Ninja.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Daga +9</td><td class="num">0</td><td class="num">1</td><td class="num">750 yang</td></tr><tr><td>Amija +9</td><td class="num">5</td><td class="num">1</td><td class="num">3.000 yang</td></tr><tr><td>Daga Cobra +9</td><td class="num">10</td><td class="num">1</td><td class="num">4.500 yang</td></tr><tr><td>Nueve Hojas +9</td><td class="num">15</td><td class="num">1</td><td class="num">6.000 yang</td></tr><tr><td>Daga Tijera +9</td><td class="num">20</td><td class="num">1</td><td class="num">23.000 yang</td></tr><tr><td>Cuchillo Corto +9</td><td class="num">25</td><td class="num">1</td><td class="num">38.500 yang</td></tr><tr><td>Dirk Hoja Negra +9</td><td class="num">30</td><td class="num">1</td><td class="num">231.000 yang</td></tr><tr><td>Daga Afortunada +9</td><td class="num">32</td><td class="num">1</td><td class="num">61.500 yang</td></tr><tr><td>Daga Mordisco de Gato +9</td><td class="num">36</td><td class="num">1</td><td class="num">115.500 yang</td></tr><tr><td>Daga M&#225;scara Diablo +9</td><td class="num">40</td><td class="num">1</td><td class="num">154.000 yang</td></tr><tr><td>Daga Pu&#241;o Diablo +9</td><td class="num">45</td><td class="num">1</td><td class="num">615.000 yang</td></tr><tr><td>Daga Sangrienta +9</td><td class="num">50</td><td class="num">1</td><td class="num">845.000 yang</td></tr><tr><td>Daga Costilla +9</td><td class="num">55</td><td class="num">1</td><td class="num">1.075.000 yang</td></tr><tr><td>Chakram +9</td><td class="num">60</td><td class="num">1</td><td class="num">1.385.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🏹</span> Arcos y flechas +9 <span class="cnt">16 objetos</span></summary><p class="hint">Para Ninja de arco.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Arco +9</td><td class="num">0</td><td class="num">1</td><td class="num">750 yang</td></tr><tr><td>Flecha de Madera</td><td class="num">0</td><td class="num">200</td><td class="num">5 yang</td></tr><tr><td>Arco Largo +9</td><td class="num">5</td><td class="num">1</td><td class="num">3.000 yang</td></tr><tr><td>Arco Compuesto +9</td><td class="num">10</td><td class="num">1</td><td class="num">4.500 yang</td></tr><tr><td>Arco de Batalla +9</td><td class="num">15</td><td class="num">1</td><td class="num">6.000 yang</td></tr><tr><td>Arco Largo de  Montar +9</td><td class="num">20</td><td class="num">1</td><td class="num">23.000 yang</td></tr><tr><td>Arco de Bat. de Monta +9</td><td class="num">25</td><td class="num">1</td><td class="num">38.500 yang</td></tr><tr><td>Arco Cuerno +9</td><td class="num">30</td><td class="num">1</td><td class="num">231.000 yang</td></tr><tr><td>Arco Cobre Artesanal +9</td><td class="num">32</td><td class="num">1</td><td class="num">61.500 yang</td></tr><tr><td>Arco Ruina Negra +9</td><td class="num">36</td><td class="num">1</td><td class="num">115.500 yang</td></tr><tr><td>Arco Ojo Rojo +9</td><td class="num">40</td><td class="num">1</td><td class="num">154.000 yang</td></tr><tr><td>Arco Hoja Espina +9</td><td class="num">45</td><td class="num">1</td><td class="num">615.000 yang</td></tr><tr><td>Arco Cuerno de Toro +9</td><td class="num">50</td><td class="num">1</td><td class="num">845.000 yang</td></tr><tr><td>Arco Unicornio +9</td><td class="num">55</td><td class="num">1</td><td class="num">1.075.000 yang</td></tr><tr><td>Arco Fantasma +9</td><td class="num">56</td><td class="num">1</td><td class="num">615.000 yang</td></tr><tr><td>Arco Ala Gigante +9</td><td class="num">60</td><td class="num">1</td><td class="num">1.385.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🪓</span> Armas a dos manos +9 (nivel 0 a 30) <span class="cnt">7 objetos</span></summary><p class="hint">Para Guerrero.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Glaive +9</td><td class="num">0</td><td class="num">1</td><td class="num">750 yang</td></tr><tr><td>Lanza +9</td><td class="num">5</td><td class="num">1</td><td class="num">3.000 yang</td></tr><tr><td>Guillotina +9</td><td class="num">10</td><td class="num">1</td><td class="num">4.500 yang</td></tr><tr><td>Lanza Ara&#241;a +9</td><td class="num">15</td><td class="num">1</td><td class="num">6.000 yang</td></tr><tr><td>Gisarme +9</td><td class="num">20</td><td class="num">1</td><td class="num">23.000 yang</td></tr><tr><td>Guada&#241;a de Guerra +9</td><td class="num">25</td><td class="num">1</td><td class="num">38.500 yang</td></tr><tr><td>Hierro Rojo +9</td><td class="num">30</td><td class="num">1</td><td class="num">231.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🪓</span> Armas a dos manos +9 (nivel 32 a 60) <span class="cnt">7 objetos</span></summary><p class="hint">Para Guerrero.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Horca de Batalla +9</td><td class="num">32</td><td class="num">1</td><td class="num">61.500 yang</td></tr><tr><td>Halberd +9</td><td class="num">36</td><td class="num">1</td><td class="num">115.500 yang</td></tr><tr><td>Hacha Gigante +9</td><td class="num">40</td><td class="num">1</td><td class="num">154.000 yang</td></tr><tr><td>Pico Glacial +9</td><td class="num">45</td><td class="num">1</td><td class="num">615.000 yang</td></tr><tr><td>Espada Doce Esp&#237;ritus +9</td><td class="num">50</td><td class="num">1</td><td class="num">845.000 yang</td></tr><tr><td>Hoja Salvaci&#243;n +9</td><td class="num">55</td><td class="num">1</td><td class="num">1.075.000 yang</td></tr><tr><td>Le&#243;n Asesino +9</td><td class="num">60</td><td class="num">1</td><td class="num">1.385.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🔔</span> Campanas y abanicos +9 <span class="cnt">24 objetos</span></summary><p class="hint">Para Chamán.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Fan +9</td><td class="num">0</td><td class="num">1</td><td class="num">750 yang</td></tr><tr><td>Fan de Hierro +9</td><td class="num">5</td><td class="num">1</td><td class="num">3.000 yang</td></tr><tr><td>Campana de Cobre +9</td><td class="num">10</td><td class="num">1</td><td class="num">4.500 yang</td></tr><tr><td>Fan Tigre Negro +9</td><td class="num">10</td><td class="num">1</td><td class="num">4.500 yang</td></tr><tr><td>Campana de Plata +9</td><td class="num">15</td><td class="num">1</td><td class="num">6.000 yang</td></tr><tr><td>Fan Ala Grulla +9</td><td class="num">15</td><td class="num">1</td><td class="num">6.000 yang</td></tr><tr><td>Campana Dorada +9</td><td class="num">20</td><td class="num">1</td><td class="num">23.000 yang</td></tr><tr><td>Fan Pavo Real +9</td><td class="num">20</td><td class="num">1</td><td class="num">23.000 yang</td></tr><tr><td>Fan Acu&#225;tico +9</td><td class="num">25</td><td class="num">1</td><td class="num">38.500 yang</td></tr><tr><td>Campana Antigua +9</td><td class="num">30</td><td class="num">1</td><td class="num">231.000 yang</td></tr><tr><td>Fan Viento de Oto&#241;o +9</td><td class="num">30</td><td class="num">1</td><td class="num">231.000 yang</td></tr><tr><td>Campana de Jade +9</td><td class="num">32</td><td class="num">1</td><td class="num">61.500 yang</td></tr><tr><td>Fan de Piedra +9</td><td class="num">32</td><td class="num">1</td><td class="num">61.500 yang</td></tr><tr><td>Campana Fuente +9</td><td class="num">36</td><td class="num">1</td><td class="num">115.500 yang</td></tr><tr><td>Fan Oc&#233;ano +9</td><td class="num">36</td><td class="num">1</td><td class="num">115.500 yang</td></tr><tr><td>Campana Albaricoque +9</td><td class="num">40</td><td class="num">1</td><td class="num">154.000 yang</td></tr><tr><td>Fan Picadura +9</td><td class="num">40</td><td class="num">1</td><td class="num">154.000 yang</td></tr><tr><td>Fan F&#233;nix +9</td><td class="num">45</td><td class="num">1</td><td class="num">615.000 yang</td></tr><tr><td>Campana M&#225;gica +9</td><td class="num">50</td><td class="num">1</td><td class="num">845.000 yang</td></tr><tr><td>Triple Fan +9</td><td class="num">50</td><td class="num">1</td><td class="num">845.000 yang</td></tr><tr><td>Campana Insecto Dorado+9</td><td class="num">55</td><td class="num">1</td><td class="num">1.075.000 yang</td></tr><tr><td>Fan Ceja +9</td><td class="num">55</td><td class="num">1</td><td class="num">1.075.000 yang</td></tr><tr><td>Campana Insecto Acero +9</td><td class="num">60</td><td class="num">1</td><td class="num">1.385.000 yang</td></tr><tr><td>Fan Sol +9</td><td class="num">60</td><td class="num">1</td><td class="num">1.385.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🏪</span> Tienda habitual del armero <span class="cnt">3 objetos</span></summary><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Flecha de Madera</td><td class="num">0</td><td class="num">200</td><td class="num">5 yang</td></tr><tr><td>Campana Cielo y Tierra+9</td><td class="num">65</td><td class="num">1</td><td class="num">2.770.000 yang</td></tr><tr><td>Fan Salvaci&#243;n +9</td><td class="num">65</td><td class="num">1</td><td class="num">2.770.000 yang</td></tr></tbody></table></div></details>
+<h3>🛡️ Armería</h3><p>Eliges «Armaduras y cascos» y luego tu clase, o las joyas:</p>
+<details class="shop"><summary><span class="ico">🛡️</span> Armaduras, cascos y escudos · Guerrero <span class="cnt">21 objetos</span></summary><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Armadura de Monje +9</td><td class="num">0</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Casco Tradicional +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Escudo de Batalla +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Arm. Placas de Hierro+9</td><td class="num">9</td><td class="num">1</td><td class="num">135.000 yang</td></tr><tr><td>Arm. Placas de Tigre +9</td><td class="num">18</td><td class="num">1</td><td class="num">215.000 yang</td></tr><tr><td>Casco de Hierro +9</td><td class="num">21</td><td class="num">1</td><td class="num">315.000 yang</td></tr><tr><td>Escudo Pent&#225;gono +9</td><td class="num">21</td><td class="num">1</td><td class="num">150.000 yang</td></tr><tr><td>Arm. Placas de Le&#243;n +9</td><td class="num">26</td><td class="num">1</td><td class="num">50.000 yang</td></tr><tr><td>Arm.  Placas Mortales +9</td><td class="num">34</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Escudo Negro Redondo +9</td><td class="num">41</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Sallet M&#225;scara Fant. +9</td><td class="num">41</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Arm. Placas de Drag&#243;n +9</td><td class="num">42</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Esc. Tres Emperadores +9</td><td class="num">45</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Armadura Escama Azul +9</td><td class="num">48</td><td class="num">1</td><td class="num">345.000 yang</td></tr><tr><td>Arm. Placas Dorada +9</td><td class="num">54</td><td class="num">1</td><td class="num">430.000 yang</td></tr><tr><td>M&#225;scara Terror&#237;fica +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Armadura Dios Drag&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr><tr><td>Escudo Escama Drag&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Halc&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo L&#237;mite Le&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Tigre +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🛡️</span> Armaduras, cascos y escudos · Ninja <span class="cnt">21 objetos</span></summary><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Capucha de cuero +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Escudo de Batalla +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Traje Azul +9</td><td class="num">0</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Traje de Marfil +9</td><td class="num">9</td><td class="num">1</td><td class="num">135.000 yang</td></tr><tr><td>Traje Carmes&#237; +9</td><td class="num">18</td><td class="num">1</td><td class="num">215.000 yang</td></tr><tr><td>Capucha de cadena +9</td><td class="num">21</td><td class="num">1</td><td class="num">315.000 yang</td></tr><tr><td>Escudo Pent&#225;gono +9</td><td class="num">21</td><td class="num">1</td><td class="num">150.000 yang</td></tr><tr><td>Traje de Hormiga Roja +9</td><td class="num">26</td><td class="num">1</td><td class="num">50.000 yang</td></tr><tr><td>Traje de Hormiga Le&#243;n +9</td><td class="num">34</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Capucha de Acero +9</td><td class="num">41</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Escudo Negro Redondo +9</td><td class="num">41</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Traje de Asesino +9</td><td class="num">42</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Esc. Tres Emperadores +9</td><td class="num">45</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Traje de Drag&#243;n Joven +9</td><td class="num">48</td><td class="num">1</td><td class="num">345.000 yang</td></tr><tr><td>Traje Viento Asesino +9</td><td class="num">54</td><td class="num">1</td><td class="num">430.000 yang</td></tr><tr><td>Capucha de Orco +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Escudo Escama Drag&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Halc&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo L&#237;mite Le&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Tigre +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Traje Fucsia +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🛡️</span> Armaduras, cascos y escudos · Sura <span class="cnt">21 objetos</span></summary><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Arm. Placas R&#233;quiem +9</td><td class="num">0</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Escudo de Batalla +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Yelmo Sangriento +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Arm. Placas de Brujo +9</td><td class="num">9</td><td class="num">1</td><td class="num">135.000 yang</td></tr><tr><td>Armadura de Desgracia +9</td><td class="num">18</td><td class="num">1</td><td class="num">215.000 yang</td></tr><tr><td>Escudo Pent&#225;gono +9</td><td class="num">21</td><td class="num">1</td><td class="num">150.000 yang</td></tr><tr><td>Yelmo Burl&#243;n +9</td><td class="num">21</td><td class="num">1</td><td class="num">315.000 yang</td></tr><tr><td>Arm. Placas Fantasma +9</td><td class="num">26</td><td class="num">1</td><td class="num">50.000 yang</td></tr><tr><td>Armadura Yin-Yang +9</td><td class="num">34</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Escudo Negro Redondo +9</td><td class="num">41</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Yelmo de Castillo +9</td><td class="num">41</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Arm. Placas M&#237;stica +9</td><td class="num">42</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Esc. Tres Emperadores +9</td><td class="num">45</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Arm. Placas de Niebla +9</td><td class="num">48</td><td class="num">1</td><td class="num">345.000 yang</td></tr><tr><td>Arm. M&#225;scara Fantasma +9</td><td class="num">54</td><td class="num">1</td><td class="num">430.000 yang</td></tr><tr><td>Casco con cuernos +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Arm. Placas Esp&#237;ritu +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr><tr><td>Escudo Escama Drag&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Halc&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo L&#237;mite Le&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Tigre +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🛡️</span> Armaduras, cascos y escudos · Chamán <span class="cnt">21 objetos</span></summary><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Escudo de Batalla +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Ropaje Azul +9</td><td class="num">0</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Sombrero de Monje +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Ropaje Turquesa +9</td><td class="num">9</td><td class="num">1</td><td class="num">135.000 yang</td></tr><tr><td>Ropaje Rosa +9</td><td class="num">18</td><td class="num">1</td><td class="num">215.000 yang</td></tr><tr><td>Escudo Pent&#225;gono +9</td><td class="num">21</td><td class="num">1</td><td class="num">150.000 yang</td></tr><tr><td>Sombrero F&#233;nix +9</td><td class="num">21</td><td class="num">1</td><td class="num">315.000 yang</td></tr><tr><td>Ropaje Amoroso +9</td><td class="num">26</td><td class="num">1</td><td class="num">50.000 yang</td></tr><tr><td>Vestido Divino +9</td><td class="num">34</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Escudo Negro Redondo +9</td><td class="num">41</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Sombrero Luz del Sol +9</td><td class="num">41</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Ropaje Solar +9</td><td class="num">42</td><td class="num">1</td><td class="num">65.000 yang</td></tr><tr><td>Esc. Tres Emperadores +9</td><td class="num">45</td><td class="num">1</td><td class="num">80.000 yang</td></tr><tr><td>Ropaje de Moralidad +9</td><td class="num">48</td><td class="num">1</td><td class="num">345.000 yang</td></tr><tr><td>Vestido Gato Naranja +9</td><td class="num">54</td><td class="num">1</td><td class="num">430.000 yang</td></tr><tr><td>Sombrero de Cardenal +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Escudo Escama Drag&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Halc&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo L&#237;mite Le&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Escudo Tigre +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Vestido de Baronesa +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">📿</span> Brazaletes y collares +9 <span class="cnt">24 objetos</span></summary><p class="hint">Para todas las clases.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Brazalete de Madera +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Collar de Madera +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Brazalete de Cobre +9</td><td class="num">8</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Collar de Cobre +9</td><td class="num">8</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Brazalete de Plata +9</td><td class="num">15</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Collar de Plata +9</td><td class="num">15</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Brazalete de Oro +9</td><td class="num">22</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Collar de Oro +9</td><td class="num">22</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Brazalete de Jade +9</td><td class="num">28</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Collar de Jade +9</td><td class="num">28</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Brazalete de &#201;bano +9</td><td class="num">33</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Collar de &#201;bano +9</td><td class="num">33</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Brazalete de Perlas +9</td><td class="num">38</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Collar de Perlas +9</td><td class="num">38</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Brazalete Oro Blanco +9</td><td class="num">42</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Collar de Oro Blanco +9</td><td class="num">42</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Brazalete de Cristal +9</td><td class="num">46</td><td class="num">1</td><td class="num">800.000 yang</td></tr><tr><td>Collar de Cristal +9</td><td class="num">46</td><td class="num">1</td><td class="num">500.000 yang</td></tr><tr><td>Brazalete de Amatista +9</td><td class="num">50</td><td class="num">1</td><td class="num">800.000 yang</td></tr><tr><td>Collar de Amatista +9</td><td class="num">50</td><td class="num">1</td><td class="num">500.000 yang</td></tr><tr><td>Brazalete Lagr. Cielo +9</td><td class="num">54</td><td class="num">1</td><td class="num">800.000 yang</td></tr><tr><td>Collar Lagr. de Cielo +9</td><td class="num">54</td><td class="num">1</td><td class="num">500.000 yang</td></tr><tr><td>Brazalete Cr. del Al. +9</td><td class="num">58</td><td class="num">1</td><td class="num">800.000 yang</td></tr><tr><td>Collar Cris. del Alma +9</td><td class="num">60</td><td class="num">1</td><td class="num">800.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">👢</span> Zapatos y pendientes +9 <span class="cnt">24 objetos</span></summary><p class="hint">Para todas las clases.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Pendientes de Madera +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Zapatos de Cuero +9</td><td class="num">0</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Pendientes de Cobre +9</td><td class="num">8</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Zapatos Corteza Bamb&#250; +9</td><td class="num">9</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Pendientes de Plata +9</td><td class="num">15</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Zapatos de Madera +9</td><td class="num">17</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Pendientes de Oro +9</td><td class="num">22</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Zapatos Adorno Oro +9</td><td class="num">23</td><td class="num">1</td><td class="num">20.000 yang</td></tr><tr><td>Pendientes de Jade +9</td><td class="num">28</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Botas de Cuero +9</td><td class="num">29</td><td class="num">1</td><td class="num">240.000 yang</td></tr><tr><td>Pendientes de &#201;bano +9</td><td class="num">33</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Zapatos Dorados +9</td><td class="num">34</td><td class="num">1</td><td class="num">240.000 yang</td></tr><tr><td>Pendientes de Perlas +9</td><td class="num">38</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Botas de Bronce +9</td><td class="num">39</td><td class="num">1</td><td class="num">240.000 yang</td></tr><tr><td>Pendientes Oro Blanco +9</td><td class="num">42</td><td class="num">1</td><td class="num">250.000 yang</td></tr><tr><td>Zapatos de Jade +9</td><td class="num">43</td><td class="num">1</td><td class="num">240.000 yang</td></tr><tr><td>Pendientes de Cristal +9</td><td class="num">46</td><td class="num">1</td><td class="num">500.000 yang</td></tr><tr><td>Zapatos &#201;xtasis +9</td><td class="num">47</td><td class="num">1</td><td class="num">700.000 yang</td></tr><tr><td>Pendientes de Amatista+9</td><td class="num">50</td><td class="num">1</td><td class="num">500.000 yang</td></tr><tr><td>Botas de Nimbo +9</td><td class="num">51</td><td class="num">1</td><td class="num">700.000 yang</td></tr><tr><td>Pendientes Lagr.Cielo +9</td><td class="num">54</td><td class="num">1</td><td class="num">500.000 yang</td></tr><tr><td>Zapatos de F&#233;nix +9</td><td class="num">55</td><td class="num">1</td><td class="num">700.000 yang</td></tr><tr><td>Zapatos P&#225;jaro Fuego +9</td><td class="num">59</td><td class="num">1</td><td class="num">700.000 yang</td></tr><tr><td>Pendientes Cr. del Al.+9</td><td class="num">62</td><td class="num">1</td><td class="num">800.000 yang</td></tr></tbody></table></div></details>
+<details class="shop"><summary><span class="ico">🏪</span> Tienda habitual de la armería <span class="cnt">13 objetos</span></summary><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Brazalete Cr. del Al. +9</td><td class="num">58</td><td class="num">1</td><td class="num">800.000 yang</td></tr><tr><td>Zapatos P&#225;jaro Fuego +9</td><td class="num">59</td><td class="num">1</td><td class="num">700.000 yang</td></tr><tr><td>Capucha de Orco +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Casco con cuernos +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Collar Cris. del Alma +9</td><td class="num">60</td><td class="num">1</td><td class="num">800.000 yang</td></tr><tr><td>M&#225;scara Terror&#237;fica +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Sombrero de Cardenal +9</td><td class="num">60</td><td class="num">1</td><td class="num">890.000 yang</td></tr><tr><td>Arm. Placas Esp&#237;ritu +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr><tr><td>Armadura Dios Drag&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr><tr><td>Escudo Escama Drag&#243;n +9</td><td class="num">61</td><td class="num">1</td><td class="num">300.000 yang</td></tr><tr><td>Traje Fucsia +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr><tr><td>Vestido de Baronesa +9</td><td class="num">61</td><td class="num">1</td><td class="num">515.000 yang</td></tr><tr><td>Pendientes Cr. del Al.+9</td><td class="num">62</td><td class="num">1</td><td class="num">800.000 yang</td></tr></tbody></table></div></details>
+<h3>🧪 Vendedora de pociones</h3>
+<details class="shop"><summary><span class="ico">🧪</span> Pociones, rocíos, pergaminos y objetos del baúl de inicio <span class="cnt">37 objetos</span></summary><p class="hint">Lo marcado como «Gratis» no cuesta nada: cógelo cuando lo necesites.</p><div class="table-wrap"><table><thead><tr><th>Objeto</th><th class="num">Nivel</th><th class="num">Cantidad</th><th class="num">Precio</th></tr></thead><tbody><tr><td>Anillo de experiencia</td><td class="num">0</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Ataque del Dios Drag&#243;n</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Cabo valor</td><td class="num">0</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Defensa del Dios Drag&#243;n</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Elixir de la Luna (E)</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Elixir del Sol (E)</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Fruta de la Vida</td><td class="num">0</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Guantes de Ladr&#243;n</td><td class="num">0</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Intel. del Dios Drag&#243;n</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Lectura Concentrada</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Le&#243;n Blanco</td><td class="num">0</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Lucha Cr&#237;tica</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Lucha Perforadora</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Paquete</td><td class="num">0</td><td class="num">1</td><td class="num">500 yang</td></tr><tr><td>Pergamino Bendici&#243;n</td><td class="num">0</td><td class="num">1</td><td class="num">5.000 yang</td></tr><tr><td>Pergamino de Exorcismo</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Pergamino Drag&#243;n</td><td class="num">0</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Poci&#243;n Azul(G)</td><td class="num">0</td><td class="num">20</td><td class="num">700 yang</td></tr><tr><td>Poci&#243;n Azul(G)</td><td class="num">0</td><td class="num">5</td><td class="num">700 yang</td></tr><tr><td>Poci&#243;n Azul(G)</td><td class="num">0</td><td class="num">200</td><td class="num">700 yang</td></tr><tr><td>Poci&#243;n de Prisa</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Poci&#243;n Morada(G)</td><td class="num">0</td><td class="num">200</td><td class="num">3.000 yang</td></tr><tr><td>Poci&#243;n Morada(G)</td><td class="num">0</td><td class="num">20</td><td class="num">3.000 yang</td></tr><tr><td>Poci&#243;n Roja(G)</td><td class="num">0</td><td class="num">200</td><td class="num">150 yang</td></tr><tr><td>Poci&#243;n Roja(G)</td><td class="num">0</td><td class="num">20</td><td class="num">150 yang</td></tr><tr><td>Poci&#243;n Roja(G)</td><td class="num">0</td><td class="num">5</td><td class="num">150 yang</td></tr><tr><td>Poci&#243;n Verde(G)</td><td class="num">0</td><td class="num">200</td><td class="num">3.000 yang</td></tr><tr><td>Poci&#243;n Verde(G)</td><td class="num">0</td><td class="num">20</td><td class="num">3.000 yang</td></tr><tr><td>Vida del Dios Drag&#243;n</td><td class="num">0</td><td class="num">10</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Zapatos Viento</td><td class="num">0</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Anillo de Teletransporte</td><td class="num">30</td><td class="num">1</td><td class="num"><span class="free">Gratis</span></td></tr><tr><td>Roc&#237;o amarillo</td><td class="num">55</td><td class="num">10</td><td class="num">50 yang</td></tr><tr><td>Roc&#237;o azul</td><td class="num">55</td><td class="num">10</td><td class="num">50 yang</td></tr><tr><td>Roc&#237;o blanco</td><td class="num">55</td><td class="num">10</td><td class="num">50 yang</td></tr><tr><td>Roc&#237;o rojo</td><td class="num">55</td><td class="num">10</td><td class="num">50 yang</td></tr><tr><td>Roc&#237;o rosa</td><td class="num">55</td><td class="num">10</td><td class="num">50 yang</td></tr><tr><td>Roc&#237;o verde</td><td class="num">55</td><td class="num">10</td><td class="num">50 yang</td></tr></tbody></table></div></details>
+
+    <h3 id="drops">🎲 Qué sueltan los monstruos</h3>
+    <ul>
+      <li>❌ Equipo de nivel <b>64 o menos</b>: ya no cae (lo tienes en las tiendas).</li>
+      <li>✅ Equipo de nivel <b>65 o más</b>: sí cae.</li>
+      <li>❌ Pociones rojas y azules pequeñas: ya no caen. Compra las grandes en la vendedora.</li>
+      <li>💎 Los <b>metines</b> pueden soltar <b>Objeto Encantado</b> (cambia los bonus) y <b>Objeto de Coacción</b> (añade un bonus).</li>
+    </ul>
+  </section>
+
+  <section id="mazmorras">
+    <h2><span class="big">🏰</span> 5. Mazmorras</h2>
+    <p>Busca al <b>Guardián de las Mazmorras</b>, junto a la vendedora de pociones de la ciudad, y elige mazmorra.</p>
+    <div class="cards">
+      <div class="card"><span class="ico">🧍</span><b>Solitario</b><span>Tú solo. Menos monstruos.</span></div>
+      <div class="card"><span class="ico">👥</span><b>Grupo</b><span>2 o más. El líder entra y los demás tienen que estar a su lado.</span></div>
+      <div class="card"><span class="ico">⏳</span><b>Espera</b><span>2 horas por mazmorra y modo, desde que entras.</span></div>
+      <div class="card"><span class="ico">🗿</span><b>Botín</b><span>Al ganar sale un <b>Monolito</b>: haz clic en él. Si acabas rápido, botín extra.</span></div>
+    </div>
+    <div class="warn">Si se acaba el tiempo, os echa. Avisa a los 5 minutos y a 1 minuto. Al ganar tenéis 60 segundos para recoger el botín.</div>
+
+    <div class="dung" id="m30">
+      <div class="top"><div class="lvl l30"><small>NIVEL</small>30</div><div><h3>🐒 Santuario del Rey Simio</h3><div class="meta">⏱️ 20 minutos · ⚡ Botín extra en menos de 12</div></div></div>
+      <div class="body">
+        <div class="phases">
+          <div class="phase"><div class="n">FASE 1</div><p>Mata a los simios del sendero y al <b>Guardia del Rey</b>.</p></div>
+          <div class="phase"><div class="n">FASE 2</div><p>Rompe los <b>4 tótems</b>. Al caer el primero tienes <b>60 s</b> para los otros o se levantan.</p></div>
+          <div class="phase"><div class="n">FASE 3</div><p>El <b>Rey Simio</b> pone un escudo al 50 %: mata a sus guardias. Al 20 % se enfurece.</p></div>
+        </div>
+        <div class="loot"><span>💰 200.000 yang</span><span>💍 Anillo de experiencia</span><span>🧪 Elixir del Sol</span><span>🔵 Bola de bendición (a veces)</span><span>⚪ Perla blanca (a veces)</span></div>
+      </div>
+    </div>
+
+    <div class="dung" id="m60">
+      <div class="top"><div class="lvl l60"><small>NIVEL</small>60</div><div><h3>🕷️ Nido Carmesí</h3><div class="meta">⏱️ 25 minutos · ⚡ Botín extra en menos de 15</div></div></div>
+      <div class="body">
+        <div class="phases">
+          <div class="phase"><div class="n">FASE 1</div><p>4 cámaras: huevos, una <b>Guardiana que cura los huevos</b>, un enjambre de crías y sacos que paren crías.</p></div>
+          <div class="phase"><div class="n">FASE 2</div><p>La <b>Reina</b> se mete en un capullo al 75, 50 y 25 %: rompe sus sacos en <b>20 s</b> o se cura.</p></div>
+          <div class="phase"><div class="n">FURIA</div><p>A los 10 minutos de pelea, la Reina se enfurece.</p></div>
+        </div>
+        <div class="loot"><span>💰 600.000 yang</span><span>🧪 Elixires del Sol y la Luna</span><span>📗 Poción de sabiduría</span><span>⚪🔵 Perlas</span><span>📜 Pergamino del dragón</span></div>
+      </div>
+    </div>
+
+    <div class="dung" id="m75">
+      <div class="top"><div class="lvl l75"><small>NIVEL</small>75</div><div><h3>💀 Catacumbas del Segador</h3><div class="meta">⏱️ 30 minutos · ⚡ Botín extra en menos de 18</div></div></div>
+      <div class="body">
+        <div class="phases">
+          <div class="phase"><div class="n">FASE 1</div><p>Mata a los <b>5 sacerdotes</b> en sus capillas. Son duros y alzan esqueletos sin parar.</p></div>
+          <div class="phase"><div class="n">FASE 2</div><p>4 guardianes, pero <b>solo muere el que lleva la llama</b> (aura de Reflejar). La llama cambia cada 24 s.</p></div>
+          <div class="phase"><div class="n">FASE 3</div><p>El <b>Segador</b> llama almas: mátalas a tiempo o le curan. Al 50 % es inmune hasta que mates a sus 2 guardianes casi a la vez.</p></div>
+        </div>
+        <div class="tip">En solitario las almas salen pegadas al Segador y tienes 25 s para matarlas.</div>
+        <div class="loot"><span>💰 1.200.000 yang</span><span>🧪 Elixires</span><span>📗 Poción de sabiduría</span><span>🔴 Perla de sangre (a veces)</span></div>
+      </div>
+    </div>
+
+    <div class="dung" id="m90">
+      <div class="top"><div class="lvl l90"><small>NIVEL</small>90</div><div><h3>🌋 Consejo de la Forja</h3><div class="meta">⏱️ 35 minutos · ⚡ Botín extra en menos de 20</div></div></div>
+      <div class="body">
+        <div class="phases">
+          <div class="phase"><div class="n">FASE 1</div><p>Rompe los <b>6 núcleos</b> en el orden que dice la forja. Si fallas, explota y sale otra vez.</p></div>
+          <div class="phase"><div class="n">FASE 2</div><p>El <b>Consejo</b> (3 jefes) comparte la vida. Si cae uno, los otros se enfurecen.</p></div>
+          <div class="phase"><div class="n">FASE 3</div><p>El <b>Coloso de Magma</b> se parte al 60 y 30 %: mata los fragmentos. Rompe sus núcleos o se cura.</p></div>
+        </div>
+        <div class="loot"><span>💰 2.500.000 yang</span><span>📗 2 pociones de sabiduría</span><span>🧪 Elixires</span><span>⚪🔵🔴 Perlas</span></div>
+      </div>
+    </div>
+
+    <div class="dung" id="m105">
+      <div class="top"><div class="lvl l105"><small>NIVEL</small>105</div><div><h3>🐉 Trono del Dragón Antiguo</h3><div class="meta">⏱️ 40 minutos · ⚡ Botín extra en menos de 25</div></div></div>
+      <div class="body">
+        <div class="phases">
+          <div class="phase"><div class="n">FASE 1</div><p>Aguanta <b>3 oleadas</b> de draconianos y mata a su comandante.</p></div>
+          <div class="phase"><div class="n">FASE 2</div><p>Los <b>Cristales de Sangre</b> curan al dragón: rómpelos. Sus espíritus le dan fuerza si siguen vivos.</p></div>
+          <div class="phase"><div class="n">VUELO</div><p>Al 50 % el dragón vuela y es inmune: mata a sus 2 comandantes. Al 20 % se enfurece.</p></div>
+        </div>
+        <div class="loot"><span>💰 5.000.000 yang</span><span>📗 3 pociones de sabiduría</span><span>🔵 Bola de bendición segura</span><span>⚪🔵🔴 Perlas</span></div>
+      </div>
+    </div>
+
+    <h3 id="heroico">🔥 Modo heroico</h3>
+    <div class="cards">
+      <div class="card"><span class="ico">🔒</span><b>Solo nivel 105</b><span>En grupo, todos tienen que ser 105.</span></div>
+      <div class="card"><span class="ico">👹</span><b>Monstruos 105–110</b><span>El doble de monstruos y jefes mucho más duros.</span></div>
+      <div class="card"><span class="ico">💰</span><b>Botín doble</b><span>Y una <b>Perla de sangre</b> segura.</span></div>
+      <div class="card"><span class="ico">⏳</span><b>Espera aparte</b><span>2 horas, distinta de la normal.</span></div>
+    </div>
+    <p>Elígelo en el Guardián: «HEROICO en solitario» o «HEROICO en grupo». Sirve para las 5 mazmorras.</p>
+
+    <h3 id="auras">✨ Qué significa cada aura</h3>
+    <p>En las mazmorras, los monstruos importantes llevan un aura para que sepas qué hacer:</p>
+    <div class="auras">
+      <div class="aura"><div class="orb o-red"></div><div><b>Aura roja</b><br><span class="hint">Está en <b>furia</b>: pega más fuerte. ¡Cuidado!</span></div></div>
+      <div class="aura"><div class="orb o-shield"></div><div><b>Escudo azul</b><br><span class="hint">Es <b>inmune</b>. Haz el objetivo de la fase para quitárselo.</span></div></div>
+      <div class="aura"><div class="orb o-bless"></div><div><b>Luz dorada</b><br><span class="hint"><b>Cura al jefe</b>. Mátalo primero.</span></div></div>
+      <div class="aura"><div class="orb o-dark"></div><div><b>Aura oscura</b><br><span class="hint"><b>Objetivo</b>: hay que destruirlo (tótems, sacos, sacerdotes, espíritus).</span></div></div>
+      <div class="aura"><div class="orb o-fire"></div><div><b>Fuego</b><br><span class="hint">Núcleos de magma de la Forja.</span></div></div>
+      <div class="aura"><div class="orb o-armor"></div><div><b>Armadura oscura</b><br><span class="hint">Guardianes que protegen al jefe inmune.</span></div></div>
+      <div class="aura"><div class="orb o-refl"></div><div><b>Reflejar</b><br><span class="hint">El guardián con la llama (el único que muere).</span></div></div>
+    </div>
+  </section>
+
+  <section id="jefes">
+    <h2><span class="big">👑</span> 6. Jefes y misiones</h2>
+    <div class="cards">
+      <div class="card"><span class="ico">📜</span><b>Misiones de jefes</b><span>A los niveles 30, 40, 50, 60, 75, 90 y 100 te piden matar un jefe. Dan yang, experiencia y objetos. En grupo cuenta para todos los del mapa.</span></div>
+      <div class="card"><span class="ico">🌍</span><b>Jefes de mundo</b><span>Aparecen por el mapa con botín especial.</span></div>
+      <div class="card"><span class="ico">🔬</span><b>Biólogo</b><span>Sus misiones de recolección siguen activas y dan bonus permanentes.</span></div>
+      <div class="card"><span class="ico">🏆</span><b>Primeros logros</b><span>La portada muestra quién llegó antes a nivel 50, 75, 99 y 105, y quién mató primero a cada jefe de mundo.</span></div>
+    </div>
+  </section>
+
+  <section id="servidor">
+    <h2><span class="big">📢</span> 7. Avisos y reinicios</h2>
+    <p>Antes de reiniciar el servidor sale un <b>aviso 2 minutos antes</b>. Cuando lo veas:</p>
+    <ol>
+      <li>Termina el combate o sal de la mazmorra.</li>
+      <li>Espera en la ciudad hasta que vuelva el servidor (suele tardar 1 o 2 minutos).</li>
+    </ol>
+    <div class="warn">Si estás dentro de una mazmorra cuando se reinicia, pierdes esa partida.</div>
+    <p>El estado del servidor (en línea o apagado) se ve arriba en la <a href="index.html">portada</a>.</p>
+  </section>
+
+  <section id="faq">
+    <h2><span class="big">❓</span> 8. Preguntas frecuentes</h2>
+    <details class="faq"><summary>El launcher no descarga o el juego no se abre</summary><p>Cierra todos los juegos y vuelve a abrir el launcher: revisa los ficheros y repone los que falten. Mira también en la portada si el servidor está en línea.</p></details>
+    <details class="faq"><summary>No me deja entrar en una mazmorra</summary><p>Mira el nivel mínimo y la espera de 2 horas (el Guardián te dice cuánto falta). En grupo, todos tienen que tener el nivel y estar al lado del líder.</p></details>
+    <details class="faq"><summary>No me han dado el equipo de nivel 21, 41 o 61</summary><p>Tienes que haber elegido tu grupo de habilidades. Cuando lo elijas, abre la misión y te lo dará.</p></details>
+    <details class="faq"><summary>¿Dónde consigo equipo de nivel 65 o más?</summary><p>Cazando, en los jefes y en las mazmorras. En las tiendas solo hay hasta el nivel 64 (más un par de armas de nivel 65 en el armero).</p></details>
+    <details class="faq"><summary>He perdido la Capa del valor</summary><p>La vendedora de pociones la da gratis.</p></details>
+    <details class="faq"><summary>Veo monstruos invisibles o raros en una mazmorra</summary><p>Tu juego está desactualizado. Ciérralo y entra desde el launcher.</p></details>
+    <details class="faq"><summary>¿Puedo jugar con varios personajes a la vez?</summary><p>Sí, el launcher permite abrir varios juegos.</p></details>
+  </section>
+
+  <p id="sinres" class="hidden" style="text-align:center;color:var(--muted)">No hay resultados para esa búsqueda.</p>
+  </div>
+</div>
+<footer>Proyecto privado sin ánimo de lucro, solo para amigos.</footer>
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('#contenido section'));
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase(), n = 0;
+    secs.forEach(function (s) {
+      var ok = !t || s.textContent.toLowerCase().indexOf(t) >= 0;
+      s.classList.toggle('hidden', !ok);
+      if (ok) {
+        n++;
+        Array.prototype.forEach.call(s.querySelectorAll('details'), function (d) {
+          if (t && d.textContent.toLowerCase().indexOf(t) >= 0) d.open = true;
+        });
+      }
+    });
+    document.getElementById('sinres').classList.toggle('hidden', n > 0);
+  });
+})();
+</script>
+</body>
+</html>
