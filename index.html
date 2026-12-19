@@ -58,14 +58,43 @@
   .logro:last-child { border-bottom:0; }
   .logro span:first-child { color:var(--muted); }
   .logro b { color:var(--gold); }
+  .navbtns { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:-14px 0 22px; }
+  .navbtns a { display:inline-block; padding:10px 18px; border:1px solid #9a7040; border-radius:6px; background:linear-gradient(#6b4a2c,#47301c); color:#f6e7c8; font-weight:700; text-decoration:none; }
+  .status { margin-bottom:10px; }
+  .chips { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:24px; min-height:4px; }
+  .chip { padding:3px 12px; border-radius:14px; font-size:14px; border:1px solid var(--line); background:#231b16; color:var(--muted); }
+  .chip b { color:var(--text); }
+  .chip.ev { border-color:#3f7a46; background:#1d3320; color:#a6e3a6; font-weight:600; }
+  .banner { display:none; text-align:center; margin:-10px 0 22px; padding:10px 14px; border-radius:8px; font-weight:600; }
+  .banner.warn { display:block; background:#3a2d14; border:1px solid #8a7436; color:#f0d070; }
+  .banner.bad { display:block; background:#3a1d1a; border:1px solid #8a3d36; color:#f08a7e; }
+  .mz-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; }
+  .mz { border:1px solid #3a2b1e; border-radius:8px; padding:12px 14px; background:#1c1612; }
+  .mz h3 { margin:0 0 2px; font-size:16px; color:var(--gold); font-family:Georgia,serif; }
+  .mz .nv { font-size:12px; color:var(--muted); }
+  .mz h4 { margin:10px 0 4px; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); }
+  .mz h4.her { color:#f08a7e; }
+  .mz ol { margin:0; padding-left:22px; font-size:14px; }
+  .mz li { margin:2px 0; }
+  .mz li span { float:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .mz .vacio { font-size:13px; color:#7d705c; margin:0; }
+  .nov { border-bottom:1px solid #3a2b1e; padding:10px 0; }
+  .nov:last-child { border-bottom:0; }
+  .nov .f { color:var(--muted); font-size:13px; }
+  .nov h3 { margin:2px 0 6px; font-size:17px; }
+  .nov .pend { font-size:12px; margin-left:8px; padding:1px 8px; border-radius:10px; background:#332b14; border:1px solid #8a7436; color:#f0d070; vertical-align:middle; }
+  .nov ul { margin:0; padding-left:20px; font-size:15px; }
+  .mas { background:none; border:0; color:var(--gold); width:auto; padding:6px 0; margin-top:6px; font-weight:600; }
 </style>
 </head>
 <body>
 <main>
   <h1>METIN2 AMIGOS</h1>
   <p class="sub">Servidor privado para jugar entre amigos</p>
-  <p style="text-align:center;margin:-14px 0 22px"><a href="wiki.html" style="display:inline-block;padding:10px 22px;border:1px solid #9a7040;border-radius:6px;background:linear-gradient(#6b4a2c,#47301c);color:#f6e7c8;font-weight:700;text-decoration:none">📖 Wiki · Guía del jugador</a></p>
+  <nav class="navbtns"><a href="wiki.html">📖 Guía del jugador</a><a href="wiki.html#buscador">🔍 Buscador</a><a href="#novedades">📰 Novedades</a><a href="ayuda.html">🛠️ Ayuda launcher</a></nav>
   <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusText">Comprobando servidor...</span></div>
+  <div class="chips" id="chips"></div>
+  <div class="banner" id="banner"></div>
 
   <div class="grid">
     <section>
@@ -116,6 +145,14 @@
     </div>
   </section>
 
+  <section class="ranking">
+    <div class="rank-head">
+      <h2>🏰 Récords de mazmorras</h2>
+      <p class="hint">Mejor tiempo de cada personaje · sin GM</p>
+    </div>
+    <div class="mz-grid" id="mzBody"><p class="empty">Cargando...</p></div>
+  </section>
+
   <div class="grid3">
     <section>
       <h2>Reinos</h2>
@@ -136,6 +173,11 @@
     </section>
   </div>
 
+  <section class="ranking" id="novedades">
+    <h2>📰 Novedades</h2>
+    <div id="novBody"><p class="empty">Cargando...</p></div>
+  </section>
+
   <footer>Proyecto privado sin ánimo de lucro, solo para amigos.</footer>
 </main>
 <script>
@@ -155,16 +197,117 @@
     document.getElementById('dot').style.background = color;
   }
 
+  function hace(seg) {
+    if (seg < 3600) return Math.max(1, Math.round(seg / 60)) + ' min';
+    if (seg < 172800) return Math.round(seg / 3600) + ' h';
+    return Math.round(seg / 86400) + ' días';
+  }
+
+  function chips(list) {
+    var box = document.getElementById('chips');
+    box.innerHTML = '';
+    list.forEach(function (c) {
+      var s = el('span', 'chip' + (c.ev ? ' ev' : ''));
+      if (c.b !== undefined) { s.appendChild(el('b', '', c.b)); s.appendChild(document.createTextNode(' ' + c.t)); }
+      else s.textContent = c.t;
+      box.appendChild(s);
+    });
+  }
+
+  function banner(text, cls) {
+    var b = document.getElementById('banner');
+    b.textContent = text || '';
+    b.className = 'banner' + (text ? ' ' + cls : '');
+  }
+
   function checkStatus() {
     if (!base) return;
     fetch(base + '/api/status', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (s) {
-        if (s.online) setStatus('Servidor EN LÍNEA · ' + s.accounts + ' cuentas', 'var(--ok)');
-        else setStatus('Servidor APAGADO', 'var(--bad)');
+        var list = [];
+        if (s.state === 'averiado') {
+          setStatus('Servidor con PROBLEMAS', 'var(--bad)');
+          banner('Algún mapa del servidor no funciona ahora mismo. El administrador ya está avisado; prueba dentro de un rato.', 'bad');
+        } else if (s.online) {
+          setStatus('Servidor EN LÍNEA', 'var(--ok)');
+          banner(s.restart ? '⚠️ ' + s.restart : '', 'warn');
+        } else {
+          setStatus('Servidor APAGADO', 'var(--bad)');
+          banner('El servidor está apagado (mantenimiento o reinicio). Vuelve a mirar en unos minutos.', 'bad');
+        }
+        if (s.online && typeof s.players === 'number') list.push({ b: s.players, t: s.players === 1 ? 'jugador conectado' : 'jugadores conectados' });
+        if (s.online && s.since) list.push({ t: 'en marcha desde hace ' + hace(Date.now() / 1000 - s.since) });
+        list.push({ b: s.accounts, t: 'cuentas' });
+        (s.events || []).forEach(function (e) { list.push({ t: '🎉 ' + e + ' activa', ev: true }); });
+        chips(list);
       })
-      .catch(function () { setStatus('Servidor sin conexión', 'var(--bad)'); });
+      .catch(function () {
+        setStatus('Servidor APAGADO', 'var(--bad)');
+        chips([]);
+        banner('Ahora mismo no se puede contactar con el servidor: estará apagado. El registro de cuentas tampoco funciona hasta que vuelva.', 'bad');
+      });
   }
+
+  function mmss(s) { var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+
+  function loadMazmorras() {
+    if (!base) return;
+    fetch(base + '/api/mazmorras', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        fill('mzBody', (data.dungeons || []).map(function (d) {
+          var card = el('div', 'mz');
+          card.appendChild(el('h3', '', d.name));
+          card.appendChild(el('div', 'nv', 'Nivel ' + d.level));
+          function lista(titulo, cls, rows) {
+            card.appendChild(el('h4', cls, titulo));
+            if (!rows.length) { card.appendChild(el('p', 'vacio', 'Nadie todavía. ¿Serás el primero?')); return; }
+            var ol = el('ol');
+            rows.slice(0, 3).forEach(function (r) {
+              var li = el('li', '', r.name + ' ');
+              li.appendChild(el('span', '', mmss(r.seconds)));
+              ol.appendChild(li);
+            });
+            card.appendChild(ol);
+          }
+          lista('Normal', '', d.normal || []);
+          lista('🔥 Heroico', 'her', d.heroic || []);
+          if ((d.heroes || []).length) card.appendChild(el('p', 'vacio', 'Heroico completado por: ' + d.heroes.join(', ')));
+          return card;
+        }), 'Sin datos.');
+      })
+      .catch(function () { fill('mzBody', [], 'Servidor sin conexión.'); });
+  }
+
+  function loadNovedades() {
+    fetch('datos/novedades.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        var box = document.getElementById('novBody');
+        box.innerHTML = '';
+        list.forEach(function (n, i) {
+          var d = el('div', 'nov');
+          if (i >= 3) d.style.display = 'none';
+          var f = n.fecha.split('-');
+          d.appendChild(el('div', 'f', f[2] + '/' + f[1] + '/' + f[0]));
+          var h = el('h3', '', n.titulo);
+          if (n.pendiente) h.appendChild(el('span', 'pend', 'llega con el próximo reinicio'));
+          d.appendChild(h);
+          var ul = el('ul');
+          n.puntos.forEach(function (p) { ul.appendChild(el('li', '', p)); });
+          d.appendChild(ul);
+          box.appendChild(d);
+        });
+        if (list.length > 3) {
+          var b = el('button', 'mas', 'Ver todas las novedades (' + list.length + ')');
+          b.onclick = function () { box.querySelectorAll('.nov').forEach(function (x) { x.style.display = ''; }); b.remove(); };
+          box.appendChild(b);
+        }
+      })
+      .catch(function () { document.getElementById('novBody').innerHTML = ''; });
+  }
+  loadNovedades();
 
   function rankMessage(text) {
     var body = document.getElementById('rankBody');
@@ -257,10 +400,13 @@
     base = String(cfg.base_url || '').replace(/\/+$/, '');
     checkStatus();
     loadRanking();
+    loadMazmorras();
     setInterval(checkStatus, 30000);
     setInterval(loadRanking, 120000);
+    setInterval(loadMazmorras, 120000);
   }).catch(function () {
-    setStatus('Servidor sin conexión', 'var(--bad)');
+    setStatus('Servidor APAGADO', 'var(--bad)');
+    fill('mzBody', [], 'Servidor sin conexión.');
     rankMessage('No se pudo cargar el ranking (servidor sin conexión).'); fill('empBody', [], 'Servidor sin conexión.'); fill('firstBody', [], 'Servidor sin conexión.'); fill('guildBody', [], 'Servidor sin conexión.', true);
   });
 

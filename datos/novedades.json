@@ -1,0 +1,28 @@
+[
+  {"fecha": "2026-12-19", "titulo": "Recompensa diaria, fichas y eventos automáticos", "pendiente": true, "puntos": [
+    "Recompensa diaria al conectarte: yang y un objeto cada día. Si entras 7 días seguidos, premio especial (Bola Bendición y Perla Blanca).",
+    "Fichas de mazmorra: cada mazmorra completada da fichas que se canjean en el Guardián de las Mazmorras por perlas, bolas y objetos de bonus.",
+    "Eventos automáticos: experiencia doble todos los días de 21:00 a 22:00 y drop doble los sábados y domingos de 18:00 a 20:00.",
+    "Récords de mazmorras: los mejores tiempos de cada mazmorra salen ahora en la web."
+  ]},
+  {"fecha": "2026-12-19", "titulo": "Web nueva", "puntos": [
+    "La portada muestra los jugadores conectados, los eventos activos y los avisos de reinicio.",
+    "Buscador en la guía: escribe un objeto o un monstruo y te dice quién lo suelta y qué tienda lo vende.",
+    "Página de ayuda para los problemas más comunes con el launcher."
+  ]},
+  {"fecha": "2026-12-19", "titulo": "Modo heroico y mejoras en las mazmorras", "puntos": [
+    "Modo HEROICO en las 5 mazmorras (solo nivel 105): el doble de monstruos, jefes más duros y botín doble con Perla Sangre.",
+    "Los monstruos de las mazmorras muestran auras según su papel: furia, escudo, reflejo, bendición...",
+    "Catacumbas del Segador (nv 75): sacerdotes más duros y almas más cerca cuando vas en solitario.",
+    "Los avisos de reinicio salen en grande arriba de la pantalla.",
+    "Las tiendas del Armero y la Armería se ordenan por menús y ya no venden armas ni armaduras de nivel 66 o más."
+  ]},
+  {"fecha": "2026-12-18", "titulo": "Mazmorras del reino", "puntos": [
+    "5 mazmorras nuevas (niveles 30, 60, 75, 90 y 105) en el Guardián de las Mazmorras, junto a la vendedora de pociones.",
+    "Cada una se puede hacer en solitario o en grupo, con fases, jefes con mecánicas y botín extra si la haces rápido."
+  ]},
+  {"fecha": "2026-12-17", "titulo": "Launcher y ranking", "puntos": [
+    "Launcher propio: descarga el juego, lo mantiene actualizado y tiene opciones de resolución y ventana.",
+    "Ranking de personajes, reinos, gremios y primeros logros en la web."
+  ]}
+]

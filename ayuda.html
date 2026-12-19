@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda con el launcher · Metin2 Amigos</title>
+<style>
+  :root { --bg:#17120f; --panel:#231b16; --line:#5a4026; --gold:#d6aa5a; --text:#eadfca; --muted:#a8997f; --ok:#78d278; --bad:#e66e64; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(ellipse at top,#2c2019 0%,var(--bg) 60%); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,sans-serif; min-height:100vh; }
+  main { max-width:820px; margin:0 auto; padding:36px 20px 60px; }
+  h1 { font-family:Georgia,serif; color:var(--gold); font-size:36px; margin:0; text-align:center; }
+  .sub { text-align:center; color:var(--muted); margin:6px 0 24px; }
+  .nav { text-align:center; margin-bottom:26px; }
+  .nav a { color:var(--gold); margin:0 10px; text-decoration:none; font-weight:600; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:10px; margin:12px 0; }
+  summary { cursor:pointer; padding:16px 20px; font-weight:700; font-size:17px; list-style:none; display:flex; gap:12px; align-items:center; }
+  summary::-webkit-details-marker { display:none; }
+  summary .ico { font-size:22px; }
+  summary::after { content:"▸"; margin-left:auto; color:var(--gold); transition:transform .2s; }
+  details[open] summary::after { transform:rotate(90deg); }
+  .cuerpo { padding:0 22px 18px 56px; }
+  .cuerpo ol, .cuerpo ul { padding-left:20px; margin:6px 0; }
+  li { margin:6px 0; }
+  b.k { background:#3a2b1e; border:1px solid var(--line); border-radius:4px; padding:0 6px; font-weight:600; }
+  .nota { background:#1d2a33; border:1px solid #3d5f8a; border-radius:8px; padding:10px 14px; margin-top:10px; font-size:15px; }
+  .aviso { background:#3a1d1a; border:1px solid #8a3d36; border-radius:8px; padding:10px 14px; margin-top:10px; font-size:15px; }
+  .buscar { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:#140f0c; color:var(--text); font-size:16px; margin-bottom:8px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:34px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🛠️ Ayuda con el launcher</h1>
+  <p class="sub">Soluciones paso a paso a los problemas más comunes</p>
+  <p class="nav"><a href="index.html">← Inicio</a><a href="wiki.html">📖 Guía del jugador</a></p>
+  <input class="buscar" id="q" placeholder="🔍 Describe tu problema (por ejemplo: no abre, conectando, antivirus...)">
+
+  <details>
+    <summary><span class="ico">🛡️</span> Windows dice «Windows protegió su PC» al abrir el launcher</summary>
+    <div class="cuerpo">
+      <p>Es normal: el launcher no está firmado (firmar programas cuesta dinero y esto es un proyecto entre amigos).</p>
+      <ol><li>Pulsa <b class="k">Más información</b>.</li><li>Pulsa <b class="k">Ejecutar de todas formas</b>.</li></ol>
+      <p>Solo te lo pregunta la primera vez.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">🦠</span> El antivirus borra el launcher o el juego</summary>
+    <div class="cuerpo">
+      <p>Algunos antivirus desconfían de programas poco conocidos. Añade una excepción:</p>
+      <ol>
+        <li>Abre <b class="k">Seguridad de Windows</b> → <b class="k">Protección contra virus y amenazas</b>.</li>
+        <li>En «Configuración de antivirus y protección contra amenazas», pulsa <b class="k">Administrar la configuración</b>.</li>
+        <li>Baja hasta <b class="k">Exclusiones</b> → <b class="k">Agregar o quitar exclusiones</b> → <b class="k">Agregar una exclusión</b> → <b class="k">Carpeta</b>.</li>
+        <li>Elige la carpeta donde guardaste el launcher (la que contiene <b>Launcher.exe</b> y <b>Metin2Amigos</b>).</li>
+        <li>Vuelve a abrir el launcher y pulsa <b class="k">Reparar</b> para recuperar lo que se haya borrado.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">⏳</span> La descarga va muy lenta o se queda parada</summary>
+    <div class="cuerpo">
+      <ul>
+        <li>La primera vez descarga unos 1,4 GB: puede tardar un rato según tu conexión.</li>
+        <li>Si se queda quieta varios minutos, cierra el launcher y vuelve a abrirlo: sigue por donde iba, no empieza de cero.</li>
+        <li>Si sale <b>«Error: ...»</b> mira arriba en la web si el servidor está <b>EN LÍNEA</b>. Si está apagado, la descarga tampoco funciona: prueba más tarde.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">🔴</span> El launcher dice «Servidor: APAGADO» o «sin conexión»</summary>
+    <div class="cuerpo">
+      <ul>
+        <li><b>APAGADO</b>: el servidor está parado (mantenimiento o reinicio). Espera unos minutos.</li>
+        <li><b>sin conexión</b>: el launcher no llega al servidor. Comprueba tu internet y que el antivirus o el cortafuegos no bloqueen el launcher.</li>
+        <li>La portada de la web dice en todo momento si el servidor está en línea y cuántos jugadores hay.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">🎮</span> Pulso JUGAR y no se abre nada</summary>
+    <div class="cuerpo">
+      <ol>
+        <li>Espera unos segundos: el juego tarda un poco en salir la primera vez.</li>
+        <li>Pulsa <b class="k">Reparar</b> (con el juego cerrado). Revisa todos los archivos y descarga los que falten o estén dañados.</li>
+        <li>Si sigue igual, el antivirus puede haber bloqueado <b>Metin2Distribute.exe</b>: mira el apartado del antivirus.</li>
+        <li>Instala los programas que el juego necesita: <b>Visual C++ Redistributable (x86)</b> y <b>DirectX End-User Runtime</b>, los dos gratuitos de la web de Microsoft.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">📁</span> Sale «No se encuentra Metin2Distribute.exe» o «Archivo corrupto»</summary>
+    <div class="cuerpo">
+      <p>Falta o se ha dañado un archivo del juego. Cierra todos los clientes y pulsa <b class="k">Reparar</b>. Si el antivirus lo vuelve a borrar, añade la excepción (apartado del antivirus).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">🔑</span> Se queda en «Conectando» o dice que la cuenta o la contraseña no son correctas</summary>
+    <div class="cuerpo">
+      <ul>
+        <li>Comprueba en la web que el servidor está <b>EN LÍNEA</b>.</li>
+        <li>El usuario y la contraseña distinguen mayúsculas y minúsculas.</li>
+        <li>¿Acabas de crear la cuenta? Asegúrate de que la web dijo «Cuenta creada».</li>
+        <li>Si justo había un reinicio, espera 2 minutos a que arranquen todos los mapas.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">🖥️</span> El juego se ve mal, muy pequeño o va lento</summary>
+    <div class="cuerpo">
+      <p>Pulsa <b class="k">Opciones</b> en el launcher:</p>
+      <ul>
+        <li><b>Resolución</b>: elige la de tu pantalla.</li>
+        <li><b>Jugar en ventana</b>: útil si quieres usar otras cosas a la vez.</li>
+        <li><b>Distancia de visión</b>: «Corta» hace que vaya más rápido en ordenadores modestos.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="ico">👥</span> Quiero abrir dos personajes a la vez</summary>
+    <div class="cuerpo"><p>Con el juego abierto, pulsa <b class="k">JUGAR</b> otra vez: se abre otro cliente. El launcher te dice cuántos tienes abiertos.</p></div>
+  </details>
+
+  <details>
+    <summary><span class="ico">🔄</span> Me ha echado del juego de repente</summary>
+    <div class="cuerpo">
+      <p>Probablemente fue un reinicio: siempre se avisa antes con un mensaje grande arriba de la pantalla. Espera 2 minutos y vuelve a entrar. Si te pasa a menudo sin aviso, díselo al administrador.</p>
+    </div>
+  </details>
+
+  <div class="nota">¿No está tu problema? Pregunta en el grupo de amigos e indica qué mensaje exacto sale (una captura de pantalla ayuda mucho).</div>
+  <footer>Proyecto privado sin ánimo de lucro, solo para amigos.</footer>
+</main>
+<script>
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    var t = q.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    document.querySelectorAll('details').forEach(function (d) {
+      var txt = d.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var ok = !t || t.split(/\s+/).some(function (w) { return w.length > 2 && txt.indexOf(w) >= 0; });
+      d.style.display = ok ? '' : 'none';
+      d.open = !!t && ok;
+    });
+  });
+</script>
+</body>
+</html>

@@ -92,6 +92,16 @@
   details.faq summary { cursor:pointer; font-weight:600; color:var(--text); }
   details.faq p { color:var(--muted); }
   .hidden { display:none !important; }
+  .bus-in { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:#140f0c; color:var(--text); font-size:16px; }
+  .bus-tabs { display:flex; gap:8px; margin:10px 0; }
+  .bus-tabs button { padding:6px 14px; border-radius:16px; border:1px solid var(--line); background:#1d1612; color:var(--muted); cursor:pointer; font-weight:600; }
+  .bus-tabs button.on { background:#47301c; color:#f6e7c8; border-color:#9a7040; }
+  .res { border:1px solid #3a2b1e; border-radius:10px; padding:10px 14px; margin:8px 0; background:#1c1612; }
+  .res b.n { color:var(--gold); font-size:16px; }
+  .res .meta { color:var(--muted); font-size:13px; margin-left:6px; }
+  .res div { font-size:14px; margin-top:4px; }
+  .res div i { font-style:normal; color:var(--muted); }
+  .fichas td.num { white-space:nowrap; }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 0 40px; }
   .back { display:inline-block; margin-top:12px; padding:8px 16px; border:1px solid #9a7040; border-radius:6px; background:linear-gradient(#6b4a2c,#47301c); color:#f6e7c8; text-decoration:none; font-weight:700; }
 </style>
@@ -115,6 +125,7 @@
     <a href="#equipo">4. Conseguir equipo</a>
     <a href="#tiendas" class="sub">Qué hay en cada tienda</a>
     <a href="#drops" class="sub">Qué sueltan los monstruos</a>
+    <a href="#buscador" class="sub">🔍 Buscador de objetos</a>
     <a href="#mazmorras">5. Mazmorras</a>
     <a href="#m30" class="sub">🐒 Rey Simio (30)</a>
     <a href="#m60" class="sub">🕷️ Nido Carmesí (60)</a>
@@ -123,9 +134,12 @@
     <a href="#m105" class="sub">🐉 Dragón (105)</a>
     <a href="#heroico" class="sub">🔥 Modo heroico</a>
     <a href="#auras" class="sub">✨ Qué significa cada aura</a>
+    <a href="#fichas" class="sub">🪙 Fichas de mazmorra</a>
     <a href="#jefes">6. Jefes y misiones</a>
-    <a href="#servidor">7. Avisos y reinicios</a>
-    <a href="#faq">8. Preguntas frecuentes</a>
+    <a href="#diario">7. Premios diarios y eventos</a>
+    <a href="#servidor">8. Avisos y reinicios</a>
+    <a href="#faq">9. Preguntas frecuentes</a>
+    <a href="ayuda.html">🛠️ Ayuda con el launcher</a>
   </nav>
 
   <div id="contenido">
@@ -257,6 +271,12 @@
       <li>❌ Pociones rojas y azules pequeñas: ya no caen. Compra las grandes en la vendedora.</li>
       <li>💎 Los <b>metines</b> pueden soltar <b>Objeto Encantado</b> (cambia los bonus) y <b>Objeto de Coacción</b> (añade un bonus).</li>
     </ul>
+
+    <h3 id="buscador">🔍 Buscador de objetos y monstruos</h3>
+    <p>Escribe el nombre de un objeto o de un monstruo: te dice quién lo suelta, en qué tienda se vende y de qué nivel es.</p>
+    <input class="bus-in" id="bq" placeholder="Por ejemplo: perla, espada, lobo, bola bendición..." autocomplete="off">
+    <div class="bus-tabs"><button data-t="items" class="on">Objetos</button><button data-t="mobs">Monstruos</button></div>
+    <div id="bres"><p class="hint">Empieza a escribir para buscar (mínimo 3 letras).</p></div>
   </section>
 
   <section id="mazmorras">
@@ -351,6 +371,26 @@
       <div class="aura"><div class="orb o-armor"></div><div><b>Armadura oscura</b><br><span class="hint">Guardianes que protegen al jefe inmune.</span></div></div>
       <div class="aura"><div class="orb o-refl"></div><div><b>Reflejar</b><br><span class="hint">El guardián con la llama (el único que muere).</span></div></div>
     </div>
+
+    <h3 id="fichas">🪙 Fichas de mazmorra <span class="hint">(llega con el próximo reinicio)</span></h3>
+    <p>Cada vez que recoges el botín de una mazmorra ganas <b>fichas</b>. Se guardan en tu personaje y las canjeas en el <b>Guardián de las Mazmorras</b> → «Canjear fichas».</p>
+    <div class="cards">
+      <div class="card"><span class="ico">🐒</span><b>Nivel 30</b><span>1 ficha</span></div>
+      <div class="card"><span class="ico">🕷️</span><b>Nivel 60</b><span>2 fichas</span></div>
+      <div class="card"><span class="ico">💀</span><b>Nivel 75</b><span>3 fichas</span></div>
+      <div class="card"><span class="ico">🌋</span><b>Nivel 90</b><span>4 fichas</span></div>
+      <div class="card"><span class="ico">🐉</span><b>Nivel 105</b><span>5 fichas</span></div>
+    </div>
+    <p>🔥 En <b>heroico</b> ganas el doble, y si la haces <b>rápido</b> (botín extra), una ficha más.</p>
+    <div class="table-wrap"><table class="fichas"><thead><tr><th>Premio</th><th class="num">Fichas</th></tr></thead><tbody>
+      <tr><td>🔵 Bola Bendición</td><td class="num">3</td></tr>
+      <tr><td>⚪ Perla Blanca</td><td class="num">5</td></tr>
+      <tr><td>🔷 Perla Azul</td><td class="num">10</td></tr>
+      <tr><td>🔴 Perla Sangre</td><td class="num">20</td></tr>
+      <tr><td>✨ 10 Objetos Encantados (cambian los bonus)</td><td class="num">2</td></tr>
+      <tr><td>➕ 5 Objetos de Coacción (añaden un bonus)</td><td class="num">3</td></tr>
+    </tbody></table></div>
+    <p>Además, al terminar una mazmorra se guarda tu <b>mejor tiempo</b>: los más rápidos salen en los <a href="index.html">récords de la portada</a>.</p>
   </section>
 
   <section id="jefes">
@@ -363,8 +403,30 @@
     </div>
   </section>
 
+  <section id="diario">
+    <h2><span class="big">📅</span> 7. Premios diarios y eventos <span class="hint">(llega con el próximo reinicio)</span></h2>
+    <h3>🎁 Recompensa diaria</h3>
+    <p>La primera vez que entras cada día te dan <b>yang</b> (más cuanto más nivel tienes) y un <b>objeto</b>. Si entras días seguidos, la recompensa mejora. Si fallas un día, vuelves al día 1.</p>
+    <div class="table-wrap"><table><thead><tr><th>Día</th><th>Premio</th></tr></thead><tbody>
+      <tr><td>1</td><td>5 Objetos Encantados</td></tr>
+      <tr><td>2</td><td>Lectura Concentrada</td></tr>
+      <tr><td>3</td><td>3 Objetos de Coacción</td></tr>
+      <tr><td>4</td><td>Vida y Ataque del Dios Dragón</td></tr>
+      <tr><td>5</td><td>Pergamino Bendición</td></tr>
+      <tr><td>6</td><td>10 Objetos Encantados</td></tr>
+      <tr><td>7 ⭐</td><td><b>Bola Bendición + Perla Blanca + el triple de yang</b>. Después empieza otra racha.</td></tr>
+    </tbody></table></div>
+    <p class="hint">Cada personaje tiene su propia racha. Deja hueco en el inventario antes de entrar.</p>
+    <h3>🎉 Eventos con hora fija</h3>
+    <div class="cards">
+      <div class="card"><span class="ico">📈</span><b>Experiencia doble</b><span>Todos los días de <b>21:00 a 22:00</b>.</span></div>
+      <div class="card"><span class="ico">🎲</span><b>Drop doble</b><span>Sábados y domingos de <b>18:00 a 20:00</b>.</span></div>
+    </div>
+    <p>10 minutos antes sale un aviso grande en pantalla. Mientras dura, la <a href="index.html">portada</a> muestra el evento activo.</p>
+  </section>
+
   <section id="servidor">
-    <h2><span class="big">📢</span> 7. Avisos y reinicios</h2>
+    <h2><span class="big">📢</span> 8. Avisos y reinicios</h2>
     <p>Antes de reiniciar el servidor sale un <b>aviso 2 minutos antes</b>. Cuando lo veas:</p>
     <ol>
       <li>Termina el combate o sal de la mazmorra.</li>
@@ -375,8 +437,8 @@
   </section>
 
   <section id="faq">
-    <h2><span class="big">❓</span> 8. Preguntas frecuentes</h2>
-    <details class="faq"><summary>El launcher no descarga o el juego no se abre</summary><p>Cierra todos los juegos y vuelve a abrir el launcher: revisa los ficheros y repone los que falten. Mira también en la portada si el servidor está en línea.</p></details>
+    <h2><span class="big">❓</span> 9. Preguntas frecuentes</h2>
+    <details class="faq"><summary>El launcher no descarga o el juego no se abre</summary><p>Cierra todos los juegos, abre el launcher y pulsa «Reparar»: revisa los ficheros y repone los que falten. Mira también en la portada si el servidor está en línea. Tienes más soluciones en la <a href="ayuda.html">ayuda del launcher</a>.</p></details>
     <details class="faq"><summary>No me deja entrar en una mazmorra</summary><p>Mira el nivel mínimo y la espera de 2 horas (el Guardián te dice cuánto falta). En grupo, todos tienen que tener el nivel y estar al lado del líder.</p></details>
     <details class="faq"><summary>No me han dado el equipo de nivel 21, 41 o 61</summary><p>Tienes que haber elegido tu grupo de habilidades. Cuando lo elijas, abre la misión y te lo dará.</p></details>
     <details class="faq"><summary>¿Dónde consigo equipo de nivel 65 o más?</summary><p>Cazando, en los jefes y en las mazmorras. En las tiendas solo hay hasta el nivel 64 (más un par de armas de nivel 65 en el armero).</p></details>
@@ -406,6 +468,77 @@
       }
     });
     document.getElementById('sinres').classList.toggle('hidden', n > 0);
+  });
+})();
+
+// Buscador de objetos y monstruos (datos/buscador.json, generado desde el servidor)
+(function () {
+  var bq = document.getElementById('bq'), box = document.getElementById('bres');
+  var datos = null, cargando = false, tipo = 'items';
+  var EXTRA = {
+    27992: ['Botín de mazmorras', 'Canje de fichas (5)', 'Recompensa diaria (día 7)'],
+    27993: ['Botín de mazmorras', 'Canje de fichas (10)'],
+    27994: ['Botín de mazmorras (seguro en heroico)', 'Canje de fichas (20)'],
+    70024: ['Botín de mazmorras', 'Canje de fichas (3)', 'Recompensa diaria (día 7)'],
+    71084: ['Metines', 'Canje de fichas (10 por 2)', 'Recompensa diaria (días 1 y 6)'],
+    71085: ['Metines', 'Canje de fichas (5 por 3)', 'Recompensa diaria (día 3)'],
+    71032: ['Botín de mazmorras'], 71153: ['Botín de mazmorras'], 71015: ['Botín de mazmorras'],
+    72723: ['Botín de mazmorras'], 72726: ['Botín de mazmorras'], 72730: ['Botín de mazmorras'],
+    71094: ['Recompensa diaria (día 2)'], 71027: ['Recompensa diaria (día 4)'], 71028: ['Recompensa diaria (día 4)'],
+    25040: ['Recompensa diaria (día 5)']
+  };
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function linea(etq, txt) { var d = el('div'); d.appendChild(el('i', '', etq + ' ')); d.appendChild(document.createTextNode(txt)); return d; }
+  function yang(n) { return n.toLocaleString('es-ES') + ' yang'; }
+
+  var pendiente = null;
+  function cargar(cb) {
+    if (datos) return cb();
+    pendiente = cb;
+    if (cargando) return;
+    cargando = true;
+    box.innerHTML = '<p class="hint">Cargando datos...</p>';
+    fetch('datos/buscador.json').then(function (r) { return r.json(); }).then(function (d) {
+      d.items.forEach(function (x) { x.k = norm(x.n); });
+      d.mobs.forEach(function (x) { x.k = norm(x.n); });
+      datos = d; cargando = false; if (pendiente) pendiente();
+    }).catch(function () { cargando = false; box.innerHTML = '<p class="hint">No se pudieron cargar los datos del buscador.</p>'; });
+  }
+
+  function buscar() {
+    var t = norm(bq.value.trim());
+    box.innerHTML = '';
+    if (t.length < 3) { box.appendChild(el('p', 'hint', 'Empieza a escribir para buscar (mínimo 3 letras).')); return; }
+    var lista = datos[tipo].filter(function (x) { return x.k.indexOf(t) >= 0; });
+    lista.sort(function (a, b) { return (a.k.indexOf(t) === 0 ? 0 : 1) - (b.k.indexOf(t) === 0 ? 0 : 1) || a.l - b.l || (a.k < b.k ? -1 : 1); });
+    if (!lista.length) { box.appendChild(el('p', 'hint', 'No hay resultados. Prueba con otra palabra.')); return; }
+    lista.slice(0, 40).forEach(function (x) {
+      var r = el('div', 'res');
+      r.appendChild(el('b', 'n', x.n));
+      if (tipo === 'items') {
+        r.appendChild(el('span', 'meta', [x.t, x.l ? 'nivel ' + x.l : ''].filter(Boolean).join(' · ')));
+        if (x.m) r.appendChild(linea('👹 Lo sueltan:', x.m.map(function (m) { return m[0] + ' (nv ' + m[1] + ')'; }).join(', ') + (x.mm ? ' y ' + x.mm + ' más' : '')));
+        if (x.c) r.appendChild(linea('🎲 Cae de cualquier monstruo de nivel', x.c[0] + ' a ' + x.c[1]));
+        if (x.s) r.appendChild(linea('🏪 Se vende en:', x.s.join(', ') + (x.p ? ' — ' + yang(x.p) : '')));
+        if (EXTRA[x.v]) r.appendChild(linea('🎁 También en:', EXTRA[x.v].join(', ')));
+      } else {
+        r.appendChild(el('span', 'meta', 'nivel ' + x.l + (x.r ? ' · ' + x.r : '')));
+        r.appendChild(linea('🎒 Suelta:', x.d.join(', ')));
+      }
+      box.appendChild(r);
+    });
+    if (lista.length > 40) box.appendChild(el('p', 'hint', 'Y ' + (lista.length - 40) + ' resultados más: escribe algo más concreto.'));
+  }
+
+  bq.addEventListener('input', function () { cargar(buscar); });
+  bq.addEventListener('focus', function () { cargar(function () {}); });
+  Array.prototype.forEach.call(document.querySelectorAll('.bus-tabs button'), function (b) {
+    b.addEventListener('click', function () {
+      tipo = b.getAttribute('data-t');
+      Array.prototype.forEach.call(document.querySelectorAll('.bus-tabs button'), function (o) { o.classList.toggle('on', o === b); });
+      if (datos) buscar();
+    });
   });
 })();
 </script>
