@@ -1,5 +1,11 @@
 [
-  {"fecha": "2026-12-19", "titulo": "Llega el set PvP del Gladiador", "puntos": [
+  {"fecha": "2026-12-20", "titulo": "Autocaza y Cambia bonus gratis", "puntos": [
+    "Autocaza (tecla K): ataca sola a los monstruos cercanos, recoge objetos, bebe pociones y vuelve a su zona si se aleja demasiado.",
+    "Cambia bonus (tecla U): arrastra un objeto, elige hasta 5 bonus con su valor mínimo y gastará Objetos encantados hasta conseguirlos.",
+    "Arreglado el Dragón Guerrero: ya no se lleva un trozo de pierna con el brazo y el aliento de fuego va hacia ti.",
+    "Nueva guía de subida del 1 al 105 en la wiki.",
+    "Actualiza el juego con el lanzador."
+  ]},  {"fecha": "2026-12-19", "titulo": "Llega el set PvP del Gladiador", "puntos": [
     "35 piezas nuevas con aspecto propio (carmesí y oro): armas, armaduras de las 4 clases, cascos, escudos, botas y joyas. Un 10 % más de ataque o defensa que la pieza base.",
     "Solo salen de las mazmorras heroicas: 25 % de conseguir una pieza al azar y siempre Esencias de Gladiador para mejorarlas de +0 a +9.",
     "Actualiza el juego con el lanzador para ver las piezas nuevas."

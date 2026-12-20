@@ -104,6 +104,7 @@
   .fichas td.num { white-space:nowrap; }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 0 40px; }
   .back { display:inline-block; margin-top:12px; padding:8px 16px; border:1px solid #9a7040; border-radius:6px; background:linear-gradient(#6b4a2c,#47301c); color:#f6e7c8; text-decoration:none; font-weight:700; }
+table.guia{width:100%;border-collapse:collapse;margin:10px 0}table.guia th,table.guia td{border:1px solid rgba(214,170,90,.25);padding:7px 9px;text-align:left;vertical-align:top}table.guia th{background:rgba(214,170,90,.12)}.tablewrap{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -121,6 +122,7 @@
     <a href="#empezar">1. Instalar y crear cuenta</a>
     <a href="#inicio">2. Tus primeros minutos</a>
     <a href="#progresion">3. Subir de nivel</a>
+    <a href="#guia" class="sub">🗺️ Guía del 1 al 105</a>
     <a href="#recompensas" class="sub">Regalos de nivel 21, 41 y 61</a>
     <a href="#equipo">4. Conseguir equipo</a>
     <a href="#tiendas" class="sub">Qué hay en cada tienda</a>
@@ -137,6 +139,7 @@
     <a href="#fichas" class="sub">🪙 Fichas de mazmorra</a>
     <a href="#alquimia" class="sub">🐲 Alquimia (piedras de dragón)</a>
     <a href="#gladiador" class="sub">⚔️ Set PvP del Gladiador</a>
+    <a href="#ayudas">🤖 Autocaza y Cambia bonus</a>
     <a href="#jefes">6. Jefes y misiones</a>
     <a href="#diario">7. Premios diarios y eventos</a>
     <a href="#servidor">8. Avisos y reinicios</a>
@@ -219,6 +222,30 @@
       </svg>
     </div>
 
+    <h3 id="guia">🗺️ Guía de subida del 1 al 105</h3>
+    <p>Dónde subir en cada tramo. Los niveles de las zonas altas salen de los monstruos que hay de verdad en nuestro servidor.</p>
+    <div class="tablewrap"><table class="guia">
+      <tr><th>Nivel</th><th>Dónde</th><th>Qué hacer</th></tr>
+      <tr><td><b>1 – 10</b></td><td>Mapa 1 de tu reino</td><td>Abre el <b>baúl de inicio</b> y haz las misiones del libro. Caza lobos, jabalíes y perros salvajes. En el 5 elige grupo de habilidades.</td></tr>
+      <tr><td><b>10 – 20</b></td><td>Mapa 1 (zona alta) y mapa 2</td><td>Lobos alfa y lobos azules. Empieza las misiones del <b>Biólogo</b>.</td></tr>
+      <tr><td><b>21</b></td><td>—</td><td>🎁 Abre el <b>regalo de nivel 21</b>: equipo +9 completo y habilidades a M. A partir de aquí sube muy rápido.</td></tr>
+      <tr><td><b>20 – 30</b></td><td>Valle de los Orcos · Desierto · Monte Sohan</td><td>Orcos y soldados del Viento Negro.</td></tr>
+      <tr><td><b>30 – 40</b></td><td>🐒 Mazmorra del Rey Simio · Monte Sohan · Templo Hwang</td><td>Haz la <b>mazmorra del 30</b> cada vez que puedas (cada 2 horas). Desbloquea la <b>Alquimia</b>.</td></tr>
+      <tr><td><b>41</b></td><td>—</td><td>🎁 <b>Regalo de nivel 41</b>: equipo +9 y habilidades a G.</td></tr>
+      <tr><td><b>40 – 60</b></td><td>Torre Demoníaca (50–60) · Tierra de Fuego · Cueva de la Araña (56)</td><td>Sube la Torre Demoníaca piso a piso: demonios lanceros, arqueros y chamanes.</td></tr>
+      <tr><td><b>60 – 75</b></td><td>🕷️ Nido Carmesí (60) · Bosque Fantasma (65–70) · Bosque Rojo (67–74) · Tierras de Hielo (63–73)</td><td>🎁 Abre el <b>regalo de nivel 61</b> (habilidades a P). Haz la <b>mazmorra del 60</b>.</td></tr>
+      <tr><td><b>75 – 90</b></td><td>💀 Segador (75) · Catacumba del Diablo (70–82) · Cueva del Exilio (80–97)</td><td>La <b>mazmorra del 75</b> da muy buena experiencia en grupo.</td></tr>
+      <tr><td><b>90 – 105</b></td><td>🌋 Forja (90) · Bosque de la Neblina (96–110) · Bahía Arena Negra (96–104) · Monte Trueno (96–106) · Cabo Cabeza de Dragón (95–105)</td><td>Haz la <b>mazmorra del 90</b> y, en el 105, la del <b>Dragón</b> y el <b>modo heroico</b> en grupo.</td></tr>
+    </table></div>
+    <div class="tip">💡 Trucos para subir más rápido:
+      <ul>
+        <li>Usa la <b>Autocaza</b> (tecla <b>K</b>) en la zona de tu nivel.</li>
+        <li>Haz las mazmorras cada 2 horas.</li>
+        <li>Completa los capítulos del <b>Biólogo</b>: dan bonus para siempre.</li>
+        <li>Recoge el <b>premio diario</b>.</li>
+        <li>Caza en grupo, que se reparte más experiencia.</li>
+      </ul>
+    </div>
     <h3 id="recompensas">🎁 Regalos de nivel 21, 41 y 61</h3>
     <p>Al llegar a esos niveles se abre una <b>misión</b> (el libro que parpadea en la pantalla). Ábrela y recibirás, de golpe:</p>
     <div class="cards">
@@ -426,6 +453,26 @@
     </ul>
   </section>
 
+  <section id="ayudas">
+    <h2><span class="big">🤖</span> Autocaza y Cambia bonus (gratis)</h2>
+    <p>Dos ayudas incluidas en el cliente, gratis para todos. Se abren con una tecla dentro del juego.</p>
+    <h3 id="autocaza">🗡️ Autocaza — tecla <b>K</b></h3>
+    <p>Tu personaje busca solo los monstruos cercanos, va hacia ellos y los ataca uno detrás de otro.</p>
+    <div class="cards">
+      <div class="card"><span class="ico">🎯</span><b>Busca y ataca</b><span>Elige la distancia de búsqueda: corta, media o larga. Puedes decidir si ataca también a los metines.</span></div>
+      <div class="card"><span class="ico">💰</span><b>Recoge objetos</b><span>Recoge lo que cae cerca.</span></div>
+      <div class="card"><span class="ico">🧪</span><b>Pociones</b><span>Bebe pociones rojas con menos del 50% de vida y azules con menos del 30% de maná. Usa las más grandes que tengas.</span></div>
+      <div class="card"><span class="ico">🏠</span><b>Vuelve a su zona</b><span>Recuerda dónde la encendiste. Si se aleja demasiado persiguiendo monstruos, vuelve andando a ese sitio.</span></div>
+    </div>
+    <div class="tip">Se para sola si mueres. Para pararla tú, pulsa <b>K</b> y luego <b>Parar</b>.</div>
+    <h3 id="cambiabonus">🔁 Cambia bonus — tecla <b>U</b></h3>
+    <ol>
+      <li>Abre la ventana con <b>U</b> y <b>arrastra el objeto</b> desde el inventario a la casilla.</li>
+      <li>Elige hasta <b>5 bonus</b> con las flechas <b>&lt; &gt;</b> y pon el <b>valor mínimo</b> de cada uno.</li>
+      <li>Pulsa <b>Empezar</b>. Usará tus <b>Objetos encantados</b> uno a uno hasta que salgan todos los bonus que pediste.</li>
+    </ol>
+    <div class="warn">Necesitas tener <b>Objetos encantados</b> en el inventario; se gastan de verdad. Para cuando lo consigue, cuando se te acaban o cuando pulsas <b>Parar</b>.</div>
+  </section>
   <section id="jefes">
     <h2><span class="big">👑</span> 6. Jefes y misiones</h2>
     <div class="cards">
