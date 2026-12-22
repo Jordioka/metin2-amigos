@@ -1,4 +1,10 @@
 [
+  {"fecha": "2026-12-22", "titulo": "Sombras que siguen al sol y a la luna", "puntos": [
+    "Las sombras de personajes, monstruos y monturas cambian de lado y de largo según la hora.",
+    "Con sol son marcadas; con nubes o de noche, suaves.",
+    "Tienen el borde suave, llegan más lejos y caen también sobre la hierba y las rocas.",
+    "Actualiza el juego con el lanzador (unos 3 MB)."
+  ]},
   {"fecha": "2026-12-22", "titulo": "Cámara más suave y árboles que no tapan", "puntos": [
     "Los árboles que quedan entre la cámara y tu personaje se desvanecen: ya se ve la pelea dentro del bosque.",
     "El giro y el zoom de la cámara arrancan y frenan suave.",
