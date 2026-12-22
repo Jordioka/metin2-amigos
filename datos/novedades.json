@@ -1,4 +1,11 @@
 [
+  {"fecha": "2026-12-22", "titulo": "Monstruos con texturas nuevas y nombres más limpios", "puntos": [
+    "Perros, lobos, jabalíes, osos y tigres con pelo más detallado y colores naturales.",
+    "También más nítidos Lykos, Scrofa, Bera, Tigris, Mahon y los soldados del Juramento Blanco, Viento Negro y Tormenta Negra.",
+    "Los nombres de los monstruos son más pequeños, no se pisan y se desvanecen con la distancia.",
+    "El monstruo que atacas lleva una barrita de vida debajo del nombre.",
+    "Actualiza el juego con el lanzador (unos 180 MB)."
+  ]},
   {"fecha": "2026-12-22", "titulo": "Interfaz nueva y modo foto", "puntos": [
     "Pantallas de entrada, selección, creación y carga nuevas.",
     "Interfaz nueva en negro y oro: barras, minimapa, inventario, ficha del personaje y letra más nítida.",
