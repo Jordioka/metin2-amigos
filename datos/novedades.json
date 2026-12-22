@@ -1,4 +1,11 @@
 [
+  {"fecha": "2026-12-22", "titulo": "Juega en 12 idiomas y luce tu bandera", "puntos": [
+    "El cliente está en español, inglés, alemán, turco, rumano, polaco, italiano, francés, portugués, checo, húngaro y griego.",
+    "Se elige con las banderas de la pantalla de entrada. La primera vez se pone solo según el país de tu Windows.",
+    "La bandera de tu país sale a la izquierda de tu nivel y la ven los demás jugadores.",
+    "Las misiones y los avisos del servidor siguen en español.",
+    "Actualiza el juego con el lanzador."
+  ]},
   {"fecha": "2026-12-22", "titulo": "Gráficos renovados, día y noche, y clima", "puntos": [
     "El mundo se ve nuevo: suelos y caminos con relieve, hierba y piedras en 3D, acantilados de roca, mejor luz e interfaz renovada.",
     "Día y noche: un día completo dura hora y media, con amanecer, atardecer, luna y estrellas.",
