@@ -1,4 +1,11 @@
 [
+  {"fecha": "2026-12-22", "titulo": "Agua nueva, suelos que se mezclan y estelas de armas", "puntos": [
+    "Ríos, lagos y playas con agua nueva: olas, reflejo del cielo, transparencia en la orilla y espuma.",
+    "Donde se juntan arena, tierra, piedras y hierba ya no hay un velo: las piedras asoman y la tierra rellena los huecos.",
+    "El suelo ya no repite el mismo dibujo a lo lejos.",
+    "Los golpes dejan una estela en arco: blanca hasta +6, azul en +7, violeta en +8 y dorada en +9.",
+    "Actualiza el juego con el lanzador (unos 3 MB)."
+  ]},
   {"fecha": "2026-12-22", "titulo": "Letras corregidas", "puntos": [
     "Las letras de menús y botones ya no bailan: van todas en la misma línea.",
     "Quitado el punto que salía debajo de las «a».",
