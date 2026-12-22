@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiki · Metin2 Amigos</title>
 <style>
-  :root { --bg:#17120f; --panel:#231b16; --panel2:#2b2119; --line:#5a4026; --gold:#d6aa5a; --text:#eadfca; --muted:#a8997f; --ok:#78d278; --bad:#e66e64; --blue:#86b8f0; --purple:#b48cf0; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:radial-gradient(ellipse at top,#2c2019 0%,var(--bg) 60%); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,sans-serif; min-height:100vh; }
@@ -106,42 +105,43 @@
   .back { display:inline-block; margin-top:12px; padding:8px 16px; border:1px solid #9a7040; border-radius:6px; background:linear-gradient(#6b4a2c,#47301c); color:#f6e7c8; text-decoration:none; font-weight:700; }
 table.guia{width:100%;border-collapse:collapse;margin:10px 0}table.guia th,table.guia td{border:1px solid rgba(214,170,90,.25);padding:7px 9px;text-align:left;vertical-align:top}table.guia th{background:rgba(214,170,90,.12)}.tablewrap{overflow-x:auto}
 </style>
+<link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body class="interior">
+<nav class="barra" aria-label="Principal"><a class="marca" href="index.html">METIN2 <i>AMIGOS</i></a><div class="enlaces"><a href="index.html#jugar">Jugar</a><a href="index.html#novedades">Novedades</a><a href="index.html#clasificacion">Clasificación</a><a class="aqui" href="wiki.html">Guía</a><a href="ayuda.html">Ayuda</a></div></nav>
 <header>
-  <h1>📖 WIKI · GUÍA DEL JUGADOR</h1>
+  <h1>Guía del jugador</h1>
   <p>Todo lo que necesitas saber para jugar en Metin2 Amigos, explicado paso a paso.</p>
-  <a class="back" href="index.html">← Volver a la portada</a>
 </header>
 
 <div class="wrap">
   <nav>
-    <input id="q" placeholder="🔍 Buscar en la guía..." aria-label="Buscar">
+    <input id="q" placeholder="Buscar en la guía..." aria-label="Buscar">
     <b>Contenido</b>
-    <a href="#rapido">🚀 Empieza en 5 minutos</a>
+    <a href="#rapido">Empieza en 5 minutos</a>
     <a href="#empezar">1. Instalar y crear cuenta</a>
     <a href="#inicio">2. Tus primeros minutos</a>
     <a href="#progresion">3. Subir de nivel</a>
-    <a href="#guia" class="sub">🗺️ Guía del 1 al 105</a>
+    <a href="#guia" class="sub">Guía del 1 al 105</a>
     <a href="#recompensas" class="sub">Regalos de nivel 21, 41 y 61</a>
     <a href="#equipo">4. Conseguir equipo</a>
     <a href="#tiendas" class="sub">Qué hay en cada tienda</a>
     <a href="#drops" class="sub">Qué sueltan los monstruos</a>
-    <a href="#buscador" class="sub">🔍 Buscador de objetos</a>
+    <a href="#buscador" class="sub">Buscador de objetos</a>
     <a href="#mazmorras">5. Mazmorras</a>
-    <a href="#m30" class="sub">🐒 Rey Simio (30)</a>
-    <a href="#m60" class="sub">🕷️ Nido Carmesí (60)</a>
-    <a href="#m75" class="sub">💀 Segador (75)</a>
-    <a href="#m90" class="sub">🌋 Forja (90)</a>
-    <a href="#m105" class="sub">🐉 Dragón (105)</a>
-    <a href="#heroico" class="sub">🔥 Modo heroico</a>
-    <a href="#auras" class="sub">✨ Qué significa cada aura</a>
-    <a href="#fichas" class="sub">🪙 Fichas de mazmorra</a>
-    <a href="#alquimia" class="sub">🐲 Alquimia (piedras de dragón)</a>
-    <a href="#gladiador" class="sub">⚔️ Set PvP del Gladiador</a>
-    <a href="#ayudas">🤖 Autocaza y Cambia bonus</a>
-    <a href="#graficos">🌦️ Gráficos, clima y noche</a>
-    <a href="#rendimiento" class="sub">⚙️ Si el juego va lento</a>
+    <a href="#m30" class="sub">Rey Simio (30)</a>
+    <a href="#m60" class="sub">Nido Carmesí (60)</a>
+    <a href="#m75" class="sub">Segador (75)</a>
+    <a href="#m90" class="sub">Forja (90)</a>
+    <a href="#m105" class="sub">Dragón (105)</a>
+    <a href="#heroico" class="sub">Modo heroico</a>
+    <a href="#auras" class="sub">Qué significa cada aura</a>
+    <a href="#fichas" class="sub">Fichas de mazmorra</a>
+    <a href="#alquimia" class="sub">Alquimia (piedras de dragón)</a>
+    <a href="#gladiador" class="sub">Set PvP del Gladiador</a>
+    <a href="#ayudas">Autocaza y Cambia bonus</a>
+    <a href="#graficos">Gráficos, clima y noche</a>
+    <a href="#rendimiento" class="sub">Si el juego va lento</a>
     <a href="#jefes">6. Jefes y misiones</a>
     <a href="#diario">7. Premios diarios y eventos</a>
     <a href="#servidor">8. Avisos y reinicios</a>

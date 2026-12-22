@@ -1,0 +1,65 @@
+/* Estilo comun de la web de Metin2 Amigos */
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&display=swap");
+:root { --bg:#0e0d0f; --panel:#17161a; --panel2:#1e1c21; --line:#322e35; --gold:#e3b566; --brasa:#e8793a; --text:#f1ece4; --muted:#a59da0; --ok:#7bd389; --bad:#f07a6a; --blue:#86b8f0; --purple:#b48cf0;
+  --titulo:"Marcellus",Georgia,serif; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:84px; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+a { color:var(--gold); }
+h1, h2, h3 { text-wrap:balance; }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+input { font:inherit; }
+
+/* barra de arriba */
+.barra { position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:28px; padding:0 max(20px,calc((100vw - 1200px)/2)); height:64px; background:rgba(14,13,15,.86); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+.barra .marca { font-family:var(--titulo); font-size:20px; letter-spacing:.08em; color:var(--text); text-decoration:none; white-space:nowrap; }
+.barra .marca i { font-style:normal; color:var(--gold); }
+.barra .enlaces { display:flex; gap:22px; margin-left:auto; overflow-x:auto; scrollbar-width:none; }
+.barra .enlaces a { color:var(--muted); text-decoration:none; font-size:15px; white-space:nowrap; padding:8px 0; }
+.barra .enlaces a:hover, .barra .enlaces a.aqui { color:var(--text); }
+@media (max-width:640px) { .barra { gap:18px; } .barra .marca { font-size:17px; } .barra .enlaces { gap:16px; } .barra .enlaces a { font-size:14px; } }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 26px; border-radius:6px; border:1px solid transparent; font:600 16px/1.2 inherit; font-family:inherit; font-weight:600; font-size:16px; cursor:pointer; text-decoration:none; transition:background .15s,border-color .15s; }
+.btn.fuerte { background:var(--gold); color:#1c1408; }
+.btn.fuerte:hover { background:#f2ca82; }
+.btn.suave { border-color:rgba(255,255,255,.35); color:var(--text); background:rgba(14,13,15,.45); }
+.btn.suave:hover { border-color:var(--text); }
+.btn:disabled { opacity:.6; cursor:wait; }
+.pie { border-top:1px solid var(--line); margin-top:80px; padding:28px 20px 44px; text-align:center; color:var(--muted); font-size:14px; }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } html { scroll-behavior:auto; } }
+
+/* guia y ayuda: mismo aire que la portada */
+.interior { background:var(--bg); }
+.interior > header, .interior .cabecera { text-align:left; max-width:1200px; margin:0 auto; padding:56px 20px 20px; }
+.interior header h1, .interior .cabecera h1 { font-family:var(--titulo); font-weight:400; color:var(--text); font-size:clamp(34px,5vw,52px); line-height:1.1; letter-spacing:0; margin:0; text-align:left; }
+.interior header p, .interior .sub { color:var(--muted); text-align:left; margin:12px 0 0; max-width:60ch; }
+.interior h2 { font-family:var(--titulo); font-weight:400; color:var(--text); }
+.interior h2 .big { display:none; }
+.interior h3 { font-weight:600; }
+.interior .wrap { max-width:1200px; padding-top:16px; }
+.interior .wrap > nav { top:80px; max-height:calc(100vh - 96px); border-radius:8px; }
+.interior .wrap > nav b { font-family:inherit; font-size:14px; color:var(--muted); font-weight:600; }
+.interior .wrap > nav a:hover { background:var(--panel2); }
+.interior section, .interior details { border-radius:8px; }
+.interior .card, .interior .dung, .interior .aura, .interior details.shop { border-radius:8px; }
+.interior .phase, .interior .loot span, .interior .res, .interior .bus-tabs button { background:var(--bg); border-color:var(--line); }
+.interior .bus-tabs button.on { background:var(--gold); border-color:var(--gold); color:#1c1408; }
+.interior #q, .interior .bus-in, .interior .buscar { background:var(--bg); border-color:var(--line); border-radius:6px; }
+.interior .wrap > nav #q { background:var(--bg); }
+.interior th, .interior td, .interior details.faq { border-bottom-color:var(--line); }
+.interior th { text-transform:none; letter-spacing:0; font-size:14px; }
+.interior b.k { background:var(--panel2); }
+@media (max-width:860px) { .interior section { padding:20px 16px; } .interior .wrap > nav a { padding:9px 8px; } }
+:root { color-scheme:dark; }
+.interior nav.barra { position:sticky; top:0; max-height:none; overflow:visible; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:0 max(20px,calc((100vw - 1200px)/2)); background:rgba(14,13,15,.86); }
+.interior nav.barra a { font-size:15px; padding:8px 0; color:var(--muted); }
+.interior nav.barra a:hover, .interior nav.barra a.aqui { background:none; color:var(--text); }
+.interior nav.barra a.marca { font-size:20px; color:var(--text); }
+.interior .wrap > nav a.sub { margin:0; }
+.interior .card .step { color:#1c1408; }
+.interior .card .ico, .interior summary .ico { display:none; }
+.interior main > h1 { font-family:var(--titulo); font-weight:400; color:var(--text); font-size:clamp(34px,5vw,52px); line-height:1.1; text-align:left; }
+.interior main > .sub { margin-bottom:26px; }
+.interior .cuerpo { padding-left:22px; }
+@media (max-width:860px) { .interior .wrap > nav { max-height:46vh !important; } }
+@media (max-width:640px) { .interior nav.barra a.marca { font-size:17px; } .interior nav.barra a { font-size:14px; } }
