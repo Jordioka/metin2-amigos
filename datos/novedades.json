@@ -1,4 +1,10 @@
 [
+  {"fecha": "2026-12-22", "titulo": "Cámara más suave y árboles que no tapan", "puntos": [
+    "Los árboles que quedan entre la cámara y tu personaje se desvanecen: ya se ve la pelea dentro del bosque.",
+    "El giro y el zoom de la cámara arrancan y frenan suave.",
+    "La cámara ya no bota con los baches del terreno.",
+    "Actualiza el juego con el lanzador (unos 3 MB)."
+  ]},
   {"fecha": "2026-12-22", "titulo": "Monstruos con texturas nuevas y nombres más limpios", "puntos": [
     "Perros, lobos, jabalíes, osos y tigres con pelo más detallado y colores naturales.",
     "También más nítidos Lykos, Scrofa, Bera, Tigris, Mahon y los soldados del Juramento Blanco, Viento Negro y Tormenta Negra.",
