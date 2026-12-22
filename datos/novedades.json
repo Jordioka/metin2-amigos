@@ -1,4 +1,13 @@
 [
+  {"fecha": "2026-12-22", "titulo": "Interfaz nueva y modo foto", "puntos": [
+    "Pantallas de entrada, selección, creación y carga nuevas.",
+    "Interfaz nueva en negro y oro: barras, minimapa, inventario, ficha del personaje y letra más nítida.",
+    "La vida del enemigo sale arriba en el centro, con el número exacto.",
+    "Personajes, armaduras y monstruos con más relieve y sin el velo claro que tenían.",
+    "Modo foto con F11: una vez quita la interfaz, otra quita tu personaje y otra lo devuelve todo.",
+    "La cámara abre más el campo de visión.",
+    "Actualiza el juego con el lanzador."
+  ]},
   {"fecha": "2026-12-22", "titulo": "Euskera, buscador de grupo y personajes con mejor luz", "puntos": [
     "Nuevo idioma: euskera, con la ikurriña en la pantalla de entrada y junto a tu nivel.",
     "Personajes, armaduras y monstruos con luz y relieve nuevos. Las piezas de +7 a +9 brillan más.",
