@@ -1,4 +1,9 @@
 [
+  {"fecha": "2026-12-22", "titulo": "Letras corregidas", "puntos": [
+    "Las letras de menús y botones ya no bailan: van todas en la misma línea.",
+    "Quitado el punto que salía debajo de las «a».",
+    "Actualiza el juego con el lanzador (unos 3 MB)."
+  ]},
   {"fecha": "2026-12-22", "titulo": "Sombras que siguen al sol y a la luna", "puntos": [
     "Las sombras de personajes, monstruos y monturas cambian de lado y de largo según la hora.",
     "Con sol son marcadas; con nubes o de noche, suaves.",
