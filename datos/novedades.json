@@ -1,4 +1,10 @@
 [
+  {"fecha": "2026-12-23", "titulo": "Las 5 mazmorras, con mapa propio", "puntos": [
+    "Santuario del Rey Simio, Nido Carmesí, Catacumbas del Segador, Consejo de la Forja y Trono del Dragón Antiguo: cada una en su propio mapa.",
+    "Los jefes avisan: marcas en el suelo de las que hay que salir y refugios a los que correr.",
+    "Panel con objetivo y reloj, barra del jefe y de su ataque, barreras entre salas y flechas hasta el siguiente punto.",
+    "Hace falta el juego al día: ciérralo y entra por el lanzador."
+  ]},
   {"fecha": "2026-12-23", "titulo": "Correcciones de la tarde", "puntos": [
     "Las habilidades en área golpean a todos los enemigos alcanzados, y con grupos grandes ya no hay tirones.",
     "A caballo el ataque es continuo y las auras se ven en su sitio.",
