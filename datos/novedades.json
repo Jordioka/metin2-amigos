@@ -1,4 +1,10 @@
 [
+  {"fecha": "2026-12-23", "titulo": "Personajes, monstruos y armas más redondos", "puntos": [
+    "Todos los personajes, armaduras, armas, monturas, monstruos y vecinos tienen hasta cuatro veces más detalle en su forma: se acabaron los brazos y las patas con esquinas.",
+    "No hay que descargar los modelos de nuevo: solo se actualiza el juego.",
+    "Si tu ordenador va justo, en calidad baja se usan los modelos de antes.",
+    "Arreglado un fallo que a veces hacía que no apareciera alguna misión al cambiar de mapa."
+  ]},
   {"fecha": "2026-12-23", "titulo": "Euskera completo y nombres en tu idioma", "puntos": [
     "Las habilidades y casi todos los objetos y monstruos ya están en euskera.",
     "En los demás idiomas, los personajes de las ciudades ya salen con su nombre traducido.",
