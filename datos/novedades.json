@@ -1,4 +1,10 @@
 [
+  {"fecha": "2026-12-23", "titulo": "Correcciones de la tarde", "puntos": [
+    "Las habilidades en área golpean a todos los enemigos alcanzados, y con grupos grandes ya no hay tirones.",
+    "A caballo el ataque es continuo y las auras se ven en su sitio.",
+    "Los puntos de atributo se reflejan al momento.",
+    "Anillo de Teletransporte sin nivel mínimo, y uno de regalo en el Baúl de Aprendiz I."
+  ]},
   {"fecha": "2026-12-23", "titulo": "Un juego nuevo, hecho desde cero", "puntos": [
     "El cliente antiguo se jubila: ahora se juega con uno completamente nuevo. Tus personajes, objetos y gremio son los mismos.",
     "Mapas rehechos: bosques, matorrales, flores, montañas a lo lejos, faroles, pájaros, mariposas y luciérnagas.",
