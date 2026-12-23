@@ -41,6 +41,17 @@ for ($i = 0; $i -lt 60 -and -not $url; $i++) {
 if (-not $url) { throw "No se obtuvo la direccion del tunel. Revisa $LogFile" }
 Write-Host "Direccion del tunel: $url" -ForegroundColor Green
 
+# Cloudflare a veces da una direccion que no llega a existir: no se publica hasta que responde (23/12/2026)
+$bien = $false
+for ($i = 0; $i -lt 100 -and -not $bien; $i++) {
+    Start-Sleep 5
+    try {
+        $r = Invoke-RestMethod "https://cloudflare-dns.com/dns-query?name=$(([uri]$url).Host)&type=A" -Headers @{accept = "application/dns-json"} -TimeoutSec 5
+        $bien = $r.Status -eq 0 -and $r.Answer
+    } catch { }
+}
+if (-not $bien) { Stop-Process -Id $proc.Id -Force; Write-Host "Cloudflare no ha activado la direccion. Vuelve a probar en unos minutos." -ForegroundColor Yellow; exit 2 }
+
 # Actualizar config.json y publicarlo
 $cfgPath = Join-Path $RepoDir 'config.json'
 $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json
