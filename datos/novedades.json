@@ -1,4 +1,11 @@
 [
+  {"fecha": "2026-12-24", "titulo": "Dragoon más ágil y atributos corregidos", "puntos": [
+    "Los golpes normales del Dragoon dan en área y se encadenan con más fluidez.",
+    "El último golpe del combo ya no sale volando: es un lanzazo a ras de suelo.",
+    "El Salto del Dragón cae sobre el enemigo que tengas marcado.",
+    "Mirada del Dragón enciende un aura dorada alrededor del personaje.",
+    "Los atributos ya no parecen pasar de 90: al llegar al máximo, el juego avisa y no gasta el punto."
+  ]},
   {"fecha": "2026-12-24", "titulo": "Maestros del Dragoon y botón del casco", "puntos": [
     "La Maestra del Cielo y el Maestro de la Escama están ya en las tres ciudades: a nivel 5, el que elijas te enseña su senda.",
     "Con la tecla Y, o el botón del inventario, el Dragoon oculta o muestra su casco, y lo ven todos."
