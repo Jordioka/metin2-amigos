@@ -1,4 +1,4 @@
-// Launcher de Metin2 Amigos
+﻿// Launcher de Metin2 Amigos
 // - Lee config.json desde GitHub (direccion actual del servidor de descargas)
 // - Compara el cliente local con manifest.json (tamano + SHA1) y descarga lo que falte o haya cambiado
 // - Muestra si el servidor esta en linea y arranca el juego
@@ -16,156 +16,10 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Metin2 Amigos Launcher")]
-[assembly: System.Reflection.AssemblyVersion("1.4.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.5.0.0")]
 
 namespace Metin2Launcher
 {
-    // Ventana de opciones: edita metin2.cfg (resolucion, modo ventana, distancia de vision)
-    class OptionsForm : Form
-    {
-        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Ansi)]
-        struct DEVMODE
-        {
-            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
-            public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
-            public int dmFields, dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
-            public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
-            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
-            public short dmLogPixels;
-            public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
-            public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
-        }
-        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Ansi)]
-        static extern bool EnumDisplaySettings(string deviceName, int modeNum, ref DEVMODE devMode);
-
-        class Mode { public int W, H, Hz; public override string ToString() { return W + " x " + H; } }
-
-        readonly string cfgPath;
-        readonly List<string> lines = new List<string>();
-        ComboBox cbRes, cbVis;
-        CheckBox chkWindow;
-
-        public OptionsForm(string cfgPath)
-        {
-            this.cfgPath = cfgPath;
-            Text = "Opciones del juego";
-            ClientSize = new Size(360, 230);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = MinimizeBox = false;
-            StartPosition = FormStartPosition.CenterParent;
-            BackColor = Color.FromArgb(24, 20, 18);
-            ForeColor = Color.FromArgb(230, 220, 200);
-            Font = new Font("Segoe UI", 9.5f);
-
-            Controls.Add(new Label { Text = "Resolucion", Location = new Point(20, 24), AutoSize = true });
-            cbRes = new ComboBox { Location = new Point(150, 20), Width = 180, DropDownStyle = ComboBoxStyle.DropDownList };
-            Controls.Add(cbRes);
-            chkWindow = new CheckBox { Text = "Jugar en ventana", Location = new Point(150, 60), AutoSize = true };
-            Controls.Add(chkWindow);
-            Controls.Add(new Label { Text = "Distancia de vision", Location = new Point(20, 104), AutoSize = true });
-            cbVis = new ComboBox { Location = new Point(150, 100), Width = 180, DropDownStyle = ComboBoxStyle.DropDownList };
-            cbVis.Items.AddRange(new object[] { "Corta (mas rapido)", "Media", "Larga" });
-            Controls.Add(cbVis);
-
-            var ok = new Button { Text = "Guardar", Location = new Point(150, 170), Size = new Size(85, 32), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(60, 42, 28) };
-            var cancel = new Button { Text = "Cancelar", Location = new Point(245, 170), Size = new Size(85, 32), FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(60, 42, 28) };
-            ok.Click += delegate { Save(); DialogResult = DialogResult.OK; Close(); };
-            cancel.Click += delegate { Close(); };
-            Controls.Add(ok);
-            Controls.Add(cancel);
-            AcceptButton = ok;
-            CancelButton = cancel;
-
-            LoadValues();
-        }
-
-        List<Mode> GetModes()
-        {
-            var best = new Dictionary<string, Mode>();
-            var dm = new DEVMODE();
-            dm.dmSize = (short)System.Runtime.InteropServices.Marshal.SizeOf(typeof(DEVMODE));
-            for (int i = 0; EnumDisplaySettings(null, i, ref dm); i++)
-            {
-                if (dm.dmBitsPerPel != 32 || dm.dmPelsWidth < 800 || dm.dmPelsHeight < 600) continue;
-                string k = dm.dmPelsWidth + "x" + dm.dmPelsHeight;
-                Mode m;
-                if (!best.TryGetValue(k, out m) || dm.dmDisplayFrequency > m.Hz)
-                    best[k] = new Mode { W = dm.dmPelsWidth, H = dm.dmPelsHeight, Hz = dm.dmDisplayFrequency };
-            }
-            var list = new List<Mode>(best.Values);
-            if (list.Count == 0)
-            {
-                var b = Screen.PrimaryScreen.Bounds;
-                list.Add(new Mode { W = b.Width, H = b.Height, Hz = 60 });
-            }
-            list.Sort(delegate (Mode a, Mode b2) { return a.W != b2.W ? a.W.CompareTo(b2.W) : a.H.CompareTo(b2.H); });
-            return list;
-        }
-
-        string Get(string key, string def)
-        {
-            foreach (var l in lines)
-            {
-                var p = l.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-                if (p.Length >= 2 && p[0].Equals(key, StringComparison.OrdinalIgnoreCase)) return p[1];
-            }
-            return def;
-        }
-
-        void Set(string key, string value)
-        {
-            for (int i = 0; i < lines.Count; i++)
-            {
-                var p = lines[i].Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-                if (p.Length >= 1 && p[0].Equals(key, StringComparison.OrdinalIgnoreCase)) { lines[i] = key + "\t\t\t\t" + value; return; }
-            }
-            lines.Add(key + "\t\t\t\t" + value);
-        }
-
-        void LoadValues()
-        {
-            // El cliente deja de leer metin2.cfg en la primera linea vacia: se descartan para que
-            // ningun valor (como WINDOWED) quede detras de una y sea ignorado.
-            if (File.Exists(cfgPath))
-                foreach (var l in File.ReadAllLines(cfgPath))
-                    if (l.Trim().Length > 0) lines.Add(l);
-            var screen = Screen.PrimaryScreen.Bounds;
-            int w, h;
-            if (!int.TryParse(Get("WIDTH", ""), out w)) w = screen.Width;
-            if (!int.TryParse(Get("HEIGHT", ""), out h)) h = screen.Height;
-            var modes = GetModes();
-            // En ventana la altura guardada puede ser algo menor que la de la pantalla
-            bool found = false;
-            foreach (var m in modes) { cbRes.Items.Add(m); if (m.W == w && m.H == h) { cbRes.SelectedItem = m; found = true; } }
-            if (!found)
-            {
-                var cur = new Mode { W = w, H = h, Hz = 60 };
-                cbRes.Items.Add(cur);
-                cbRes.SelectedItem = cur;
-            }
-            chkWindow.Checked = Get("WINDOWED", "1") == "1";
-            int vis;
-            if (!int.TryParse(Get("VISIBILITY", "3"), out vis) || vis < 1 || vis > 3) vis = 3;
-            cbVis.SelectedIndex = vis - 1;
-        }
-
-        void Save()
-        {
-            var m = (Mode)cbRes.SelectedItem;
-            if (lines.Count == 0)
-            {
-                // Valores por defecto del cliente para un metin2.cfg nuevo
-                lines.AddRange(new[] { "BPP\t\t\t\t32", "SOFTWARE_CURSOR\t\t\t0", "OBJECT_CULLING\t\t\t1", "MUSIC_VOLUME\t\t\t0.5", "VOICE_VOLUME\t\t\t1", "GAMMA\t\t\t\t1", "IS_SAVE_ID\t\t\t0", "SAVE_ID\t\t\t\t0", "PRE_LOADING_DELAY_TIME\t\t20", "DECOMPRESSED_TEXTURE\t\t0", "USE_DEFAULT_IME\t\t\t0", "SOFTWARE_TILING\t\t\t0", "SHADOW_LEVEL\t\t\t3" });
-            }
-            Set("WIDTH", m.W.ToString());
-            Set("HEIGHT", m.H.ToString());
-            Set("FREQUENCY", (m.Hz > 0 ? m.Hz : 60).ToString());
-            Set("WINDOWED", chkWindow.Checked ? "1" : "0");
-            Set("VISIBILITY", (cbVis.SelectedIndex + 1).ToString());
-            File.WriteAllLines(cfgPath, lines.ToArray());
-        }
-    }
-
     class ManifestFile
     {
         public string path;
@@ -176,18 +30,18 @@ namespace Metin2Launcher
     class MainForm : Form
     {
         const string ConfigUrl = "https://raw.githubusercontent.com/Jordioka/metin2-amigos/main/config.json";
-        const string GameExe = "Metin2Distribute.exe";
+        const string GameExe = "Metin2.exe";
         const string CacheFile = "launcher_cache.dat";
 
         // El juego se instala en una subcarpeta junto al launcher, para no mezclarse con otros archivos
-        const string GameFolder = "Metin2Amigos";
+        const string GameFolder = "Metin2Nuevo";
+        // Carpeta del cliente antiguo (launcher 1.4 y anteriores)
+        const string OldFolder = "Metin2Amigos", OldExe = "Metin2Distribute.exe";
         static readonly string launcherDir = AppDomain.CurrentDomain.BaseDirectory;
         readonly string baseDir = Path.Combine(launcherDir, GameFolder);
-        // Archivos propios del jugador que se trasladan si venia de una instalacion antigua
-        static readonly string[] UserFiles = { "metin2.cfg", "channel.inf", "mouse.cfg", "login_guardado.cfg", "launcher_cache.dat", "syserr.txt" };
         Label lblTitle, lblServer, lblStatus, lblFile;
         ProgressBar barTotal, barFile;
-        Button btnPlay, btnWeb, btnRepair, btnOptions;
+        Button btnPlay, btnWeb, btnRepair;
         string webUrl = "https://github.com/Jordioka/metin2-amigos";
         volatile bool working;
 
@@ -216,16 +70,10 @@ namespace Metin2Launcher
             btnPlay.Click += delegate { Play(); };
             btnWeb = MakeButton("Web / Registro", new Point(28, 240), new Size(112, 32));
             btnWeb.Click += delegate { try { Process.Start(webUrl); } catch { } };
-            btnOptions = MakeButton("Opciones", new Point(148, 240), new Size(112, 32));
-            btnOptions.Click += delegate
-            {
-                try { Directory.CreateDirectory(baseDir); using (var f = new OptionsForm(Path.Combine(baseDir, "metin2.cfg"))) f.ShowDialog(this); }
-                catch (Exception ex) { MessageBox.Show("No se pudieron cambiar las opciones: " + ex.Message, Text); }
-            };
-            btnRepair = MakeButton("Reparar", new Point(268, 240), new Size(112, 32));
+            btnRepair = MakeButton("Reparar", new Point(148, 240), new Size(112, 32));
             btnRepair.Click += delegate { StartUpdate(true); };
 
-            Controls.AddRange(new Control[] { lblTitle, lblServer, lblStatus, barTotal, lblFile, barFile, btnPlay, btnWeb, btnOptions, btnRepair });
+            Controls.AddRange(new Control[] { lblTitle, lblServer, lblStatus, barTotal, lblFile, barFile, btnPlay, btnWeb, btnRepair });
             Shown += delegate { StartUpdate(false); };
         }
 
@@ -277,7 +125,7 @@ namespace Metin2Launcher
 
         void UpdateWorker(bool repair)
         {
-            bool ok = false;
+            bool ok = false, tocado = false;
             try
             {
                 SetStatus("Leyendo configuracion...");
@@ -301,8 +149,9 @@ namespace Metin2Launcher
                         files.Add(new ManifestFile { path = (string)f["path"], size = Convert.ToInt64(f["size"]), sha1 = ((string)f["sha1"]).ToLowerInvariant() });
                 }
 
+                if (!files.Exists(delegate (ManifestFile f) { return f.path == GameExe; }))
+                    throw new IOException("el cliente nuevo se esta subiendo; vuelve a probar en unos minutos.");
                 Directory.CreateDirectory(baseDir);
-                MigrateOldInstall(files);
 
                 var cache = repair ? new Dictionary<string, string>() : LoadCache();
                 var todo = new List<ManifestFile>();
@@ -321,6 +170,10 @@ namespace Metin2Launcher
 
                 if (todo.Count > 0)
                 {
+                    long libre = new DriveInfo(Path.GetPathRoot(baseDir)).AvailableFreeSpace;
+                    if (libre < todoBytes + (300L << 20))
+                        throw new IOException(string.Format("no hay sitio en el disco: hacen falta {0:N1} GB libres.", (todoBytes + (300L << 20)) / 1073741824.0));
+                    tocado = true;
                     long done = 0;
                     int n = 0;
                     foreach (var f in todo)
@@ -328,70 +181,73 @@ namespace Metin2Launcher
                         n++;
                         string local = Path.Combine(baseDir, f.path.Replace('/', Path.DirectorySeparatorChar));
                         SetStatus(string.Format("Descargando {0} de {1} ({2:N0} de {3:N0} MB)", n, todo.Count, done / 1048576, todoBytes / 1048576));
-                        Download(baseUrl + "/files/" + EscapePath(f.path), local, f, done, todoBytes);
+                        for (int intento = 1; ; intento++)
+                        {
+                            try { Download(baseUrl + "/files/" + EscapePath(f.path), local, f, done, todoBytes); break; }
+                            catch (Exception ex)
+                            {
+                                if (intento >= 5) throw;
+                                SetStatus("Se ha cortado la descarga, reintentando (" + ex.Message + ")");
+                                Thread.Sleep(2000 * intento);
+                            }
+                        }
                         done += f.size;
                         var fi = new FileInfo(local);
                         cache[f.path] = fi.Length + "|" + fi.LastWriteTimeUtc.Ticks + "|" + f.sha1;
                         SaveCache(cache);
                     }
                 }
+                BorraPaquetesViejos(files);
                 Ui(delegate { barTotal.Value = 100; barFile.Value = 100; lblFile.Text = ""; });
                 SetStatus(todo.Count > 0 ? "Cliente actualizado. ¡Listo para jugar!" : "El cliente esta al dia. ¡Listo para jugar!");
                 ok = true;
+                Ui(OfreceBorrarAntiguo);
             }
             catch (Exception ex)
             {
                 SetStatus("Error: " + ex.Message);
-                Ui(delegate { lblFile.Text = "No se pudo actualizar. Si el juego ya esta instalado puedes jugar igualmente."; });
+                Ui(delegate { lblFile.Text = "No se pudo actualizar. Pulsa Reparar para volver a intentarlo."; });
             }
             finally
             {
-                bool canPlay = ok || File.Exists(Path.Combine(baseDir, GameExe));
+                // A medio actualizar no se deja jugar: habria paquetes de dos versiones.
+                bool canPlay = ok || (!tocado && File.Exists(Path.Combine(baseDir, GameExe)) && !File.Exists(Path.Combine(baseDir, "a_medias")));
+                try { string marca = Path.Combine(baseDir, "a_medias"); if (ok) File.Delete(marca); else if (tocado) File.WriteAllText(marca, ""); } catch { }
                 Ui(delegate { btnPlay.Enabled = canPlay; btnRepair.Enabled = true; });
                 working = false;
             }
         }
 
-        // Versiones 1.0/1.1 instalaban el juego junto al launcher. Si se detecta, se mueven a la
-        // subcarpeta solo los archivos que coinciden en ruta y tamano con el manifest (y los del jugador).
-        void MigrateOldInstall(List<ManifestFile> files)
+        // Los paquetes que ya no estan en la lista sobran: se borran solo los de recursos\p (*.paq), que son todos del launcher.
+        void BorraPaquetesViejos(List<ManifestFile> files)
         {
-            if (File.Exists(Path.Combine(baseDir, GameExe)) || !File.Exists(Path.Combine(launcherDir, GameExe))) return;
-            SetStatus("Moviendo el juego a la carpeta " + GameFolder + "...");
-            var dirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var f in files)
+            try
             {
-                if (!SafePath(f.path)) continue;
-                string rel = f.path.Replace('/', Path.DirectorySeparatorChar);
-                string src = Path.Combine(launcherDir, rel);
-                string dst = Path.Combine(baseDir, rel);
-                try
-                {
-                    var fi = new FileInfo(src);
-                    if (!fi.Exists || fi.Length != f.size || File.Exists(dst)) continue;
-                    Directory.CreateDirectory(Path.GetDirectoryName(dst));
-                    File.Move(src, dst);
-                    string d = Path.GetDirectoryName(src);
-                    while (d != null && d.Length > launcherDir.TrimEnd('\\').Length) { dirs.Add(d); d = Path.GetDirectoryName(d); }
-                }
-                catch { }
+                string dir = Path.Combine(baseDir, "recursos", "p");
+                if (!Directory.Exists(dir)) return;
+                var buenos = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var f in files) buenos.Add(f.path);
+                foreach (var f in Directory.GetFiles(dir, "*.paq")) if (!buenos.Contains("recursos/p/" + Path.GetFileName(f))) File.Delete(f);
+                foreach (var f in Directory.GetFiles(dir, "*.part")) File.Delete(f);
             }
-            foreach (var u in UserFiles)
+            catch { }
+        }
+
+        // El cliente antiguo ocupa unos 5 GB y ya no se usa: se pregunta una sola vez si se borra.
+        void OfreceBorrarAntiguo()
+        {
+            try
             {
-                try
-                {
-                    string src = Path.Combine(launcherDir, u), dst = Path.Combine(baseDir, u);
-                    if (File.Exists(src) && !File.Exists(dst)) File.Move(src, dst);
-                }
-                catch { }
+                string vieja = Path.Combine(launcherDir, OldFolder), marca = Path.Combine(baseDir, "antiguo_preguntado");
+                if (!File.Exists(Path.Combine(vieja, OldExe)) || File.Exists(marca)) return;
+                File.WriteAllText(marca, "");
+                if (Process.GetProcessesByName(Path.GetFileNameWithoutExtension(OldExe)).Length > 0) return;
+                var r = MessageBox.Show(this, "El juego nuevo ya esta instalado.\n\nEl cliente antiguo sigue en tu disco (unos 5 GB) y ya no hace falta:\n" + vieja + "\n\n¿Quieres borrarlo?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+                if (r != DialogResult.Yes) return;
+                var t = new Thread(delegate () { try { Directory.Delete(vieja, true); SetStatus("Cliente antiguo borrado. ¡Listo para jugar!"); } catch (Exception ex) { SetStatus("No se pudo borrar del todo el cliente antiguo: " + ex.Message); } });
+                t.IsBackground = true; t.Start();
             }
-            // Borrar las carpetas que hayan quedado vacias (las mas profundas primero)
-            var list = new List<string>(dirs);
-            list.Sort(delegate (string a, string b) { return b.Length.CompareTo(a.Length); });
-            foreach (var d in list)
-            {
-                try { if (Directory.Exists(d) && Directory.GetFileSystemEntries(d).Length == 0) Directory.Delete(d); } catch { }
-            }
+            catch { }
         }
 
         // Si config.json anuncia una version mas nueva del launcher, la descarga y se reinicia con ella.
