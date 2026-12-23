@@ -104,6 +104,8 @@
   footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 0 40px; }
   .back { display:inline-block; margin-top:12px; padding:8px 16px; border:1px solid #9a7040; border-radius:6px; background:linear-gradient(#6b4a2c,#47301c); color:#f6e7c8; text-decoration:none; font-weight:700; }
 table.guia{width:100%;border-collapse:collapse;margin:10px 0}table.guia th,table.guia td{border:1px solid rgba(214,170,90,.25);padding:7px 9px;text-align:left;vertical-align:top}table.guia th{background:rgba(214,170,90,.12)}.tablewrap{overflow-x:auto}
+  #graficos .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:16px 0; }
+  #graficos .fotos img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; display:block; }
 </style>
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -173,12 +175,12 @@ table.guia{width:100%;border-collapse:collapse;margin:10px 0}table.guia th,table
     <h3>⬇️ El launcher</h3>
     <ol>
       <li>Pulsa «Descargar launcher» en la portada y guarda <b>Launcher.exe</b> donde quieras (por ejemplo, en el Escritorio).</li>
-      <li>Ábrelo. La primera vez descarga el juego (unos 4,3 GB) en una carpeta <b>Metin2Amigos</b> a su lado.</li>
+      <li>Ábrelo. La primera vez descarga el juego (unos 3 GB) en una carpeta <b>Metin2Nuevo</b> a su lado.</li>
       <li>Cuando termine, pulsa <b>JUGAR</b> y entra con tu usuario y contraseña.</li>
     </ol>
     <div class="warn">Windows puede decir que el programa no está firmado. Pulsa «Más información» y luego «Ejecutar de todas formas». Es normal en un servidor de amigos.</div>
     <div class="tip">Entra <b>siempre desde el launcher</b>: así tienes las últimas novedades. Si entras con un juego viejo, verás monstruos raros o invisibles en las mazmorras.</div>
-    <div class="idea">El launcher guarda tus cuentas y deja abrir <b>varios juegos a la vez</b>.</div>
+    <div class="idea">El juego puede <a href="#cuentas">guardar tus cuentas</a>, y el launcher deja abrir <b>varios juegos a la vez</b>. Si tenías el cliente antiguo, el launcher te pregunta si quieres borrarlo.</div>
 
     <h3>🧙 Tu personaje</h3>
     <div class="cards">
@@ -470,15 +472,35 @@ table.guia{width:100%;border-collapse:collapse;margin:10px 0}table.guia th,table
     <div class="tip">Se para sola si mueres. Para pararla tú, pulsa <b>K</b> y luego <b>Parar</b>.</div>
     <h3 id="cambiabonus">🔁 Cambia bonus — tecla <b>U</b></h3>
     <ol>
-      <li>Abre la ventana con <b>U</b> y <b>arrastra hasta 6 objetos</b> desde el inventario. Haz clic en uno para elegir cuál configurar.</li>
-      <li>Elige hasta <b>5 bonus</b> por objeto con <b>&lt; &gt;</b> y el <b>valor mínimo</b> con <b>- +</b>. Solo aparecen los bonus y valores que pueden salir en ese tipo de objeto.</li>
-      <li>Pulsa <b>Empezar</b>. Gasta tus <b>Objetos encantados</b> muy rápido, objeto por objeto, y marca <b>LISTO</b> en cada uno que consigue.</li>
+      <li>Abre la ventana con <b>U</b> y <b>arrastra el objeto</b> desde el inventario.</li>
+      <li>Elige en las listas hasta <b>5 bonus</b> y el <b>valor mínimo</b> de cada uno. Solo aparecen los bonus y valores que pueden salir en ese tipo de objeto.</li>
+      <li>Pulsa <b>Empezar</b>. Gasta tus <b>Objetos encantados</b> uno tras otro y se para al conseguir todos los bonus elegidos.</li>
     </ol>
     <div class="warn">Necesitas tener <b>Objetos encantados</b> en el inventario; se gastan de verdad. Para cuando lo consigue, cuando se te acaban o cuando pulsas <b>Parar</b>.</div>
   </section>
   <section id="graficos">
-    <h2><span class="big">🌦️</span> Gráficos nuevos, clima y noche</h2>
-    <p>El mundo se ve renovado: suelos y caminos con relieve, hierba y piedras en 3D, acantilados de roca, efectos más limpios e interfaz nueva. Llega solo al abrir el launcher (la actualización ocupa unos <b>800 MB</b>).</p>
+    <h2><span class="big">🌦️</span> El juego nuevo: gráficos, clima y noche</h2>
+    <p>Desde el 23 de diciembre de 2026 se juega con un <b>cliente hecho desde cero</b>. Tus personajes, objetos y amigos son los mismos: el servidor no cambia. Llega solo al abrir el launcher (son unos <b>3 GB</b>).</p>
+    <div class="fotos">
+      <img src="img/bosque.jpg" alt="Un valle con vegetación" loading="lazy">
+      <img src="img/volcan.jpg" alt="Las tierras del volcán" loading="lazy">
+      <img src="img/noche.jpg" alt="Pyungmoo de noche" loading="lazy">
+      <img src="img/ventanas.jpg" alt="Ventanas del juego" loading="lazy">
+    </div>
+    <h3 id="cuentas">🔑 Tus cuentas</h3>
+    <ul>
+      <li>Al entrar puedes marcar <b>«Guardar esta cuenta en este ordenador»</b>. La próxima vez sale en «Tus cuentas» y entras con <b>un clic</b>. La <b>✕</b> la quita de la lista.</li>
+      <li>La contraseña se guarda cifrada y solo se abre en tu ordenador con tu usuario de Windows.</li>
+      <li>Las cuentas guardadas en el cliente antiguo no pasan: escríbelas una vez.</li>
+    </ul>
+    <h3 id="teclas">⌨️ Teclas</h3>
+    <ul>
+      <li><b>W A S D</b> andar · <b>Espacio</b> atacar · <b>Tab</b> siguiente enemigo · <b>Z</b> recoger · <b>F</b> hablar.</li>
+      <li><b>1-8</b> y <b>F1-F4</b> usan la barra; <b>Mayús + 1-4</b> cambia de barra.</li>
+      <li><b>C</b> personaje · <b>V</b> habilidades · <b>I</b> inventario · <b>N</b> misiones · <b>M</b> mapa · <b>G</b> gremio · <b>H</b> amigos · <b>P</b> buscar grupo.</li>
+      <li><b>B</b> gestos · <b>O</b> alquimia · <b>K</b> autocaza · <b>U</b> cambia bonus · <b>X</b> subir o bajar del caballo.</li>
+      <li>La lista completa está en <b>Opciones → Ayuda</b>.</li>
+    </ul>
     <h3 id="clima">🌙 Día, noche y clima</h3>
     <p>La hora y el clima los manda el servidor: <b>todos veis lo mismo a la vez</b>. Un día completo dura <b>1 hora y media</b> (unos 58 minutos de día y 32 de noche) y el clima cambia al azar cada 8 a 18 minutos.</p>
     <div class="cards">
@@ -491,54 +513,46 @@ table.guia{width:100%;border-collapse:collapse;margin:10px 0}table.guia th,table
     <p class="hint">El clima es solo visual: no cambia el daño, la experiencia ni el botín. Dentro de las mazmorras no hay clima. Solo un GM puede cambiarlo.</p>
     <h3 id="luces">🏮 Luces y combate</h3>
     <ul>
-      <li>De noche se encienden las farolas, antorchas y hogueras, e iluminan el suelo y a los personajes.</li>
-      <li>Personajes, armaduras y monstruos tienen luz y relieve nuevos. Las piezas de <b>+7 a +9</b> brillan más.</li>
-      <li>Los golpes sueltan chispas, y los fuertes mueven un poco la cámara.</li>
+      <li>De noche se encienden los faroles y las antorchas, y salen luciérnagas en el campo.</li>
+      <li>Los golpes sueltan chispas y ondas, empujan al enemigo y los fuertes mueven un poco la cámara (se quita en Opciones → Juego).</li>
+      <li>El daño se ve siempre, aunque no tengas marcado al enemigo.</li>
     </ul>
     <h3 id="nombres">🐗 Nombres y vida de los monstruos</h3>
     <ul>
-      <li>Los nombres se desvanecen con la distancia y no se pisan entre ellos.</li>
-      <li>El monstruo que atacas destaca y lleva una <b>barrita de vida</b> debajo del nombre. La vida exacta sale arriba en el centro.</li>
+      <li>Los nombres se desvanecen con la distancia y no se pisan entre ellos. Con <b>Alt</b> se ven todos.</li>
+      <li>El monstruo que atacas lleva una <b>barrita de vida</b> debajo del nombre, y su vida sale también arriba en el centro.</li>
     </ul>
-    <h3 id="camara">🎥 Cámara y árboles</h3>
+    <h3 id="camara">🎥 Cámara</h3>
     <ul>
-      <li>Si un árbol queda entre la cámara y tu personaje, sus hojas desaparecen y el tronco se vuelve casi transparente. Vuelve solo al apartarte.</li>
-      <li>Teclas de cámara: <b>Q</b> y <b>E</b> giran, <b>T</b> y <b>G</b> cambian la inclinación, y la rueda del ratón acerca y aleja.</li>
+      <li>Se gira con el <b>botón derecho</b> del ratón o con <b>Q</b> y <b>E</b>, y la rueda acerca y aleja.</li>
+      <li>En Opciones → Pantalla puedes cambiar el campo de visión.</li>
     </ul>
-    <h3 id="sombras">🌗 Sombras</h3>
+    <h3 id="foto">📸 Modo foto (teclas F11 y F12)</h3>
     <ul>
-      <li>Las sombras siguen al sol y a la luna: largas al amanecer y al atardecer, cortas a mediodía.</li>
-      <li>Se ven mejor con el <b>nivel de sombras</b> al máximo en las opciones de gráficos.</li>
-    </ul>
-    <h3 id="agua">🌊 Agua, suelos y estelas</h3>
-    <ul>
-      <li>El agua refleja el cielo y cambia con la hora y el clima. En las mazmorras y con gráficos bajos se mantiene la de siempre.</li>
-      <li>Color de la estela según la mejora del arma: <b>+0 a +6</b> blanca, <b>+7</b> azul, <b>+8</b> violeta y <b>+9</b> dorada. Arcos, campanas y abanicos no dejan estela.</li>
-    </ul>
-    <h3 id="foto">📸 Modo foto (tecla F11)</h3>
-    <ul>
-      <li>Pulsa <b>F11</b> una vez para quitar la interfaz, otra para quitar también tu personaje y otra para que vuelva todo.</li>
+      <li><b>F11</b> esconde toda la interfaz; otra vez, y vuelve.</li>
+      <li><b>F12</b> guarda una imagen en la carpeta <b>fotos</b>, dentro de <b>Metin2Nuevo</b>.</li>
     </ul>
     <h3 id="grupo">🤝 Buscador de grupo (tecla P)</h3>
     <ul>
-      <li>Pulsa <b>P</b>, elige con las flechas qué quieres hacer (mazmorras normales o heroicas, subir de nivel, jefes y metines) y dale a <b>Apuntarme</b>.</li>
+      <li>Pulsa <b>P</b>, elige en la lista qué quieres hacer (mazmorras normales o heroicas, subir de nivel, jefes y metines) y dale a <b>Apuntarme</b>.</li>
       <li>Se avisa por el chat a los demás, estén en el mapa que estén, y sales en la lista. Con <b>Susurrar</b> hablas con quien quieras.</li>
     </ul>
     <h3 id="idiomas">🌍 Idiomas y banderas</h3>
     <ul>
-      <li>El cliente está en <b>13 idiomas</b>: español, euskera, inglés, alemán, turco, rumano, polaco, italiano, francés, portugués, checo, húngaro y griego.</li>
-      <li>Para cambiarlo, pulsa una <b>bandera</b> abajo en la pantalla de entrada. El juego se cierra y se vuelve a abrir en ese idioma.</li>
+      <li>El juego está en <b>16 idiomas</b>: español, euskera, inglés, alemán, francés, italiano, portugués, polaco, rumano, turco, checo, húngaro, neerlandés, danés, griego y ruso.</li>
+      <li>Se elige en la <b>lista de idiomas de la pantalla de entrada</b> y cambia al momento.</li>
       <li>La primera vez se elige solo según el país configurado en tu Windows.</li>
-      <li>La <b>bandera de tu país</b> sale a la izquierda de tu nivel. Si eliges un idioma que no es el de tu país, sale la bandera de ese idioma.</li>
+      <li>La <b>bandera de tu país</b> sale junto a tu nombre. Si eliges un idioma que no es el de tu país, sale la bandera de ese idioma.</li>
     </ul>
-    <p class="hint">Se traducen los menús, objetos y monstruos, y también las misiones, los diálogos y los avisos del servidor. Las misiones propias de este servidor salen en inglés en los idiomas que no son español.</p>
-    <p class="hint">El euskera es una traducción propia: menús, avisos y ventanas. Los nombres de objetos, monstruos y habilidades, y las misiones, siguen en español.</p>
-    <h3 id="rendimiento">⚙️ Si el juego va lento</h3>
+    <p class="hint">Se traducen los menús, objetos y monstruos, y en casi todos los idiomas también las misiones y los avisos del servidor. Las misiones propias de este servidor salen en inglés en los idiomas que no son español.</p>
+    <h3 id="rendimiento">⚙️ Opciones gráficas y si el juego va lento</h3>
+    <p><img src="img/opciones.jpg" alt="Ventana de opciones gráficas" loading="lazy" style="width:100%;border-radius:8px"></p>
     <ul>
-      <li>Entra en <b>Opciones del sistema</b> y elige la calidad: <b>Bajo</b> (sin efectos de imagen y con menos hierba), <b>Medio</b> o <b>Alto</b>. Se guarda para la próxima vez.</li>
-      <li>Pulsa <b>Bloq Despl</b> para quitar los efectos de imagen. Vuelve a pulsarla para ponerlos.</li>
-      <li>En el launcher, entra en <b>Opciones</b> y baja la distancia de visión o la resolución.</li>
-      <li>La tecla <b>Inicio</b> abre el menú de los efectos. Si lo abres sin querer, ciérralo con la misma tecla.</li>
+      <li>Abre <b>Opciones</b> con <b>Escape</b> o con la rueda dentada, y elige la <b>calidad gráfica</b>: Baja, Media, Alta o Ultra. También se puede desde la pantalla de entrada.</li>
+      <li>La primera vez, el juego elige: Alta con tarjeta gráfica propia y Baja con gráficos integrados.</li>
+      <li>Si va justo, prueba en este orden: <b>Escalado</b> en «Calidad» o «Rendimiento», <b>Vegetación</b>, <b>Sombras</b> y <b>Distancia de dibujado</b>.</li>
+      <li>En <b>Pantalla</b> puedes limitar las imágenes por segundo y ver cuántas tienes.</li>
+      <li>Necesitas Windows 10 u 11 de 64 bits y una tarjeta gráfica con <b>Vulkan</b> y los controladores al día.</li>
     </ul>
   </section>
 
@@ -593,7 +607,7 @@ table.guia{width:100%;border-collapse:collapse;margin:10px 0}table.guia th,table
     <details class="faq"><summary>¿Dónde consigo equipo de nivel 65 o más?</summary><p>Cazando, en los jefes y en las mazmorras. En las tiendas solo hay hasta el nivel 64 (más un par de armas de nivel 65 en el armero).</p></details>
     <details class="faq"><summary>He perdido la Capa del valor</summary><p>La vendedora de pociones la da gratis.</p></details>
     <details class="faq"><summary>Veo monstruos invisibles o raros en una mazmorra</summary><p>Tu juego está desactualizado. Ciérralo y entra desde el launcher.</p></details>
-    <details class="faq"><summary>El juego va lento desde los gráficos nuevos</summary><p>Pulsa <b>Bloq Despl</b> para quitar los efectos de imagen y baja la distancia de visión en las opciones del launcher. Más en <a href="#rendimiento">Si el juego va lento</a>.</p></details>
+    <details class="faq"><summary>El juego va lento desde los gráficos nuevos</summary><p>Baja la calidad gráfica en las opciones del juego. Más en <a href="#rendimiento">Si el juego va lento</a>.</p></details>
     <details class="faq"><summary>¿Puedo jugar con varios personajes a la vez?</summary><p>Sí, el launcher permite abrir varios juegos.</p></details>
   </section>
 

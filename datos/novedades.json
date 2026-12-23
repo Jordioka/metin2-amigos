@@ -1,4 +1,13 @@
 [
+  {"fecha": "2026-12-23", "titulo": "Un juego nuevo, hecho desde cero", "puntos": [
+    "El cliente antiguo se jubila: ahora se juega con uno completamente nuevo. Tus personajes, objetos y gremio son los mismos.",
+    "Mapas rehechos: bosques, matorrales, flores, montañas a lo lejos, faroles, pájaros, mariposas y luciérnagas.",
+    "Combate con golpes que se notan, efectos nuevos y el daño siempre a la vista.",
+    "Opciones gráficas de hoy: cuatro calidades, escalado, sombras, reflejos, distancia de dibujado e imágenes por segundo sin límite.",
+    "Guarda tus cuentas y entra con un clic.",
+    "El lanzador se actualiza solo. Esta vez descarga el juego entero, unos 3 GB, y luego te pregunta si quieres borrar el antiguo.",
+    "Es la primera versión: si ves algo raro, haz una captura con F12 y mándala al grupo."
+  ]},
   {"fecha": "2026-12-23", "titulo": "Personajes, monstruos y armas más redondos", "puntos": [
     "Todos los personajes, armaduras, armas, monturas, monstruos y vecinos tienen hasta cuatro veces más detalle en su forma: se acabaron los brazos y las patas con esquinas.",
     "No hay que descargar los modelos de nuevo: solo se actualiza el juego.",
