@@ -77,3 +77,8 @@ button:focus-visible{outline:2px solid var(--oro)}::-webkit-scrollbar{width:.5re
 .dedo .ventana:not(.preg)>header{padding:.2rem .2rem .2rem .8rem}.dedo .objetivo button.x{min-width:2.8rem;min-height:2.2rem;font-size:1.2rem;color:#ffe9c4}.dedo header>button.x{width:56px;height:44px;flex:none;padding:0;font-size:22px;line-height:1;color:#ffe9c4;background:rgba(140,44,34,.75);border:1px solid rgba(214,173,102,.5);border-radius:.5rem;touch-action:none}
 /* crear cuenta */
 .entrada form.alta{width:min(36rem,88vw)}.alta h2{color:var(--oro);font:600 1.7rem Palatino,Georgia,serif}.dosc{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem;align-items:end}.dosc>p{margin:0;align-self:center}@media (max-width:560px){.dosc{grid-template-columns:1fr}}@media (max-height:559px){.alta .dosc{gap:.35rem .9rem}.alta h2{font-size:1.3rem}}
+/* como ponerlo a pantalla completa, en la entrada del movil */
+.guia{margin:auto max(1rem,calc(.6rem + var(--sd))) auto auto;width:min(19rem,38vw);flex:none;padding:.8rem 1rem;background:rgba(8,10,16,.82);border:1px solid rgba(214,170,90,.45);border-radius:.6rem;line-height:1.35}.guia b{color:var(--oro)}.guia ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:.4rem}.guia li::marker{color:var(--oro);font-weight:600}
+.entrada:has(.alta) .guia{display:none}
+@media (display-mode:fullscreen),(display-mode:standalone){.guia{display:none}}
+@media (orientation:portrait){.entrada{flex-wrap:wrap}.guia{width:min(23rem,88vw);margin:0 auto 1rem max(6vw,calc(1.2rem + var(--si)))}}
