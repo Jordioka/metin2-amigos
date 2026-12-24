@@ -84,3 +84,7 @@ button:focus-visible{outline:2px solid var(--oro)}::-webkit-scrollbar{width:.5re
 @media (orientation:portrait){.entrada{flex-wrap:wrap}.guia{width:min(23rem,88vw);margin:0 auto 1rem max(6vw,calc(1.2rem + var(--si)))}}
 /* elegir reino: las tres fichas a la vista, con el texto desplazable y el boton siempre abajo */
 .eleccion.ancho .panel{width:min(60rem,94vw);max-width:94vw;right:auto;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:94%;overflow:hidden;display:flex;flex-direction:column}.ancho .reinos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;min-height:0;flex:1 1 auto}.ancho .reino{display:flex;flex-direction:column;min-height:0;min-width:0;max-height:min(30rem,calc(var(--al,100vh) - 7rem))}.ancho .reino h2{font-size:1.15rem;text-align:center;margin:0 0 .3rem}.ancho .reino p{flex:1 1 auto;min-height:3rem;overflow-y:auto;touch-action:pan-y;margin:0 0 .5rem}.ancho .reino button{flex:none;min-height:2.6rem}
+/* subir o bajar del caballo */
+.a5{position:absolute;right:1.15rem;bottom:9.3rem}.zurdo .a5{right:auto;left:1.15rem}.botones .cua svg{width:1.25rem;height:1.25rem;fill:#f0dfb8;display:block;margin:auto;pointer-events:none}.botones .luce{background:rgba(133,97,38,.8)}
+/* subir o bajar del caballo */
+.a5{position:absolute;right:1.15rem;bottom:9.3rem}.zurdo .a5{right:auto;left:1.15rem}.botones .cua svg{width:1.25rem;height:1.25rem;fill:#f0dfb8;display:block;margin:auto;pointer-events:none}.botones .luce{background:rgba(133,97,38,.8)}
