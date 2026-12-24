@@ -1,5 +1,5 @@
 // Sonido en su sitio y musica con cambio suave. El navegador solo deja sonar tras el primer toque.
-import { una, trae, V } from './util.js'; import { op } from './ajustes.js';
+import { una, trae, V, BASE } from './util.js'; import { op } from './ajustes.js';
 let ctx = null, sal = null; const ult = new Map(), bufs = new Map(); export const oido = { x: 0, y: 0, z: 0, dx: 1, dz: 0 };
 export function despierta() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); sal = ctx.createGain(); const c = ctx.createDynamicsCompressor(); sal.connect(c); c.connect(ctx.destination); volumenes(); } catch { return; } } if (ctx.state !== 'running') ctx.resume(); if (pend) { const [f, v] = pend; pend = null; musica(f, v); } else if (mus?.paused && cual) mus.play().catch(() => { }); }
 for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, despierta, { passive: true });
@@ -13,11 +13,11 @@ const lado = (x, z) => { const dx = x - oido.x, dz = z - oido.z, l = Math.hypot(
 const caida = d => d > 45 ? 0 : Math.min(1, 7 / Math.max(7, d)) * (1 - Math.pow(d / 45, 4));
 export async function en(f, p, vol = 1, tono = 1, encima = false) { if (!f || !ctx || op.efectos <= 0) return; const d = Math.hypot(p.x - oido.x, p.y - oido.y, p.z - oido.z); if (d > 45 || !encima && repite(f)) return; const b = await pista(f); if (b) toca(b, vol * caida(d), tono, lado(p.x, p.z)); }
 let mus = null, cual = '', pend = null, volM = 1, tm = 0;
-export function volumenes() { if (sal) sal.gain.value = op.efectos; if (mus) mus.volume = Math.min(1, op.musica * volM); }
+export function volumenes() { if (sal) sal.gain.value = op.efectos; if (mus) { mus.volume = Math.min(1, op.musica * volM); mus.muted = op.musica <= 0; } }
 /// Musica del mapa: un elemento de audio para que no haya que descargarla entera.
 export function musica(f, vol = 1) {
-  f = f ? f.replace(/\\/g, '/').split('/').pop().toLowerCase().replace(/\.mp3$/, '') : ''; volM = vol; if (f === cual && mus) { volumenes(); return; } if (!ctx) { pend = [f, vol]; cual = ''; return; } cual = f; const v = mus; mus = null; if (v) { let k = v.volume; const t = setInterval(() => { k -= .04; if (k <= 0) { clearInterval(t); v.pause(); v.src = ''; } else v.volume = k; }, 60); } if (!f) return;
-  const m = mus = new Audio('r/bgm/' + encodeURIComponent(f) + '.mp3?v=' + V); m.loop = true; m.volume = 0; m.onerror = () => { if (mus === m && f !== 'm2bg') { mus = null; cual = ''; musica('m2bg', vol); } }; m.play().catch(() => { pend = [f, vol]; }); let k = 0; clearInterval(tm); tm = setInterval(() => { k += .05; if (mus !== m || k >= 1) { clearInterval(tm); if (mus === m) volumenes(); return; } m.volume = Math.min(1, op.musica * volM) * k * k; }, 60);
+  f = f ? f.replace(/\\/g, '/').split('/').pop().toLowerCase().replace(/\.mp3$/, '') : ''; volM = vol; if (f === cual && mus) { volumenes(); if (mus.paused) mus.play().catch(() => { }); return; } if (!ctx) { pend = [f, vol]; cual = ''; return; } cual = f; const v = mus; mus = null; if (v) { let k = v.volume; const t = setInterval(() => { k -= .04; if (k <= 0) { clearInterval(t); v.pause(); v.src = ''; } else v.volume = k; }, 60); } if (!f) return;
+  const m = mus = new Audio(BASE + 'r/bgm/' + encodeURIComponent(f) + '.mp3?v=' + V); m.loop = true; m.volume = 0; m.muted = op.musica <= 0; m.onerror = () => { if (mus === m && f !== 'm2bg') { mus = null; cual = ''; musica('m2bg', vol); } }; m.play().catch(() => { pend = [f, vol]; }); let k = 0; clearInterval(tm); tm = setInterval(() => { k += .05; if (mus !== m || k >= 1) { clearInterval(tm); if (mus === m) volumenes(); return; } m.volume = Math.min(1, op.musica * volM) * k * k; }, 60);
 }
 /// Sonidos propios de cada mapa: agua, pajaros, fuego...
 export class Ambiente {
