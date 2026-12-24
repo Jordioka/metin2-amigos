@@ -1,0 +1,12 @@
+// Camara en tercera persona: gira con el raton o el dedo, se acerca y evita el suelo y las paredes.
+import * as T from '../lib/three.module.js'; import { cla, az, PI } from './util.js'; import { op } from './ajustes.js';
+export class Camara {
+  constructor(cam) { this.c = cam; this.quien = null; this.giro = PI; this.alza = -.32; this.lejos = 7.5; this.l = 7.5; this.tope = 18; this.foco = new T.Vector3(); this.M = null; this.f = 0; this.d = 0; this.p = new T.Vector3(); this.v = new T.Vector3(); this.dir = new T.Vector3(); this.fija = false; cam.rotation.order = 'YXZ'; }
+  tiembla(f, d) { if (!op.sacude) return; this.f = cla(f || 5, 5, 60); this.d = Math.max(this.d, cla(d || .2, .1, 1.2)); } patada(d, f) { if (!op.sacude) return; this.v.x += d.x * .55 * f; this.v.y -= .35 * .55 * f; this.v.z += d.z * .55 * f; this.v.clampLength(0, 2.2); }
+  salta() { if (this.quien) this.foco.set(this.quien.pos.x, this.quien.pos.y + 1.5, this.quien.pos.z); }
+  mueve(dt) {
+    const q = this.quien, c = this.c; if (this.fija || !q) return; const y = q.pos.y + cla(q.alto * .82, 1.2, 2.6), f = this.foco, D = Math.hypot(f.x - q.pos.x, f.y - y, f.z - q.pos.z); if (D > 8) f.set(q.pos.x, y, q.pos.z); else { const k = 1 - Math.exp(-16 * dt); f.x += (q.pos.x - f.x) * k; f.y += (y - f.y) * k; f.z += (q.pos.z - f.z) * k; } this.lejos = cla(this.lejos, 1.8, this.tope); this.l += (this.lejos - this.l) * (1 - Math.exp(-9 * dt)); this.alza = cla(this.alza, -1.45, .5);
+    const d = this.dir.set(Math.sin(this.giro) * Math.cos(this.alza), -Math.sin(this.alza), Math.cos(this.giro) * Math.cos(this.alza)); let l = this.l; const M = this.M; if (M?.listo) for (let k = .6; k <= l; k += .2) { const x = f.x + d.x * k, z = f.z + d.z * k, h = f.y + d.y * k, s = M.suelo(x, z); if (h < s + .25 || k > .8 && h < s + (M.altoMuro(x, z) || 4.5) && M.choca(x, z, h - .8)) { l = Math.max(.9, k - .35); break; } } this.r = this.r === undefined || l < this.r ? l : this.r + (l - this.r) * (1 - Math.exp(-7 * dt)); l = this.r;
+    c.position.copy(f).addScaledVector(d, l); if (this.d > 0) { this.d -= dt; const a = this.f * .0025 * Math.min(1, this.d * 4); c.position.x += az(-a, a); c.position.y += az(-a, a); c.position.z += az(-a, a); } const h = Math.min(dt, .02), p = this.p, v = this.v; v.x += (-p.x * 420 - v.x * 26) * h; v.y += (-p.y * 420 - v.y * 26) * h; v.z += (-p.z * 420 - v.z * 26) * h; p.addScaledVector(v, h); c.position.add(p); c.rotation.set(this.alza, this.giro, 0, 'YXZ'); c.updateMatrixWorld();
+  }
+}

@@ -1,0 +1,46 @@
+// Cuentas y utilidades comunes.
+export const V = (document.querySelector('meta[name=version]') || {}).content || '1';
+/// Direccion de los ficheros del juego; vacia si salen del mismo sitio que la pagina (ver arranque.js).
+export const BASE = window.M2BASE || '';
+export const PI = Math.PI, TAU = PI * 2;
+export const cla = (x, a, b) => x < a ? a : x > b ? b : x;
+export const mez = (a, b, k) => a + (b - a) * k;
+export const suave = (a, b, x) => { x = cla((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+export const angulo = a => { a = (a + PI) % TAU; return (a < 0 ? a + TAU : a) - PI; };
+export const hacia = (a, b, m) => { const d = angulo(b - a); return Math.abs(d) <= m ? b : a + Math.sign(d) * m; };
+export const az = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+export const azn = n => Math.random() * n | 0;
+export const dis = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+export const ahora = () => performance.now() / 1000;
+export function azar(sem) { let s = sem >>> 0 || 1; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const ruidoI = (x, y) => { let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) >>> 0; h = Math.imul(h ^ h >>> 13, 1274126177) >>> 0; return ((h ^ h >>> 16) & 0xffff) / 65535; };
+export function mancha(x, z) { x *= .11; z *= .11; const i = Math.floor(x), j = Math.floor(z); let a = x - i, b = z - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); return mez(mez(ruidoI(i, j), ruidoI(i + 1, j), a), mez(ruidoI(i, j + 1), ruidoI(i + 1, j + 1), a), b); }
+
+// ---------- aparato ----------
+const q = new URLSearchParams(location.search);
+export const tactil = q.has('tactil') || matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0;
+export const params = q;
+
+// ---------- lectura de ficheros ----------
+const cache = new Map(); let abiertas = 0; const espera = []; export const carga = { n: 0, hechas: 0 };
+function turno() { if (abiertas < 12) { abiertas++; return Promise.resolve(); } return new Promise(r => espera.push(r)); }
+function libre() { const r = espera.shift(); if (r) r(); else abiertas--; }
+export async function trae(u, como = 'arrayBuffer') {
+  carga.n++; await turno();
+  try {
+    for (let i = 0; ; i++) {
+      try { const r = await fetch(BASE + 'r/' + u + '?v=' + V); if (r.status === 404) return null; if (!r.ok) throw new Error(u + ' ' + r.status); return await r[como](); }
+      catch (e) { if (i >= 3) throw e; await new Promise(r => setTimeout(r, 400 << i)); }
+    }
+  } finally { libre(); carga.hechas++; }
+}
+/// Una sola vez por fichero; los que fallan se pueden volver a pedir.
+export function una(k, f) { let p = cache.get(k); if (!p) { p = f(); cache.set(k, p); p.catch(() => cache.delete(k)); } return p; }
+export const olvida = pre => { for (const k of cache.keys()) if (k.startsWith(pre)) cache.delete(k); };
+export const json = u => una('j|' + u, () => trae(u, 'json'));
+
+// ---------- guardado en el aparato ----------
+export const guarda = (k, v) => { try { localStorage.setItem('m2.' + k, JSON.stringify(v)); } catch { } };
+export const lee = (k, si) => { try { const s = localStorage.getItem('m2.' + k); return s == null ? si : JSON.parse(s); } catch { return si; } };
+export const numero = n => Math.trunc(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+export function tiempo(s) { s = Math.max(0, Math.floor(s)); const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return d > 0 ? `${d} d ${h} h` : h > 0 ? `${h} h ${m} min` : m > 0 ? `${m}:${String(s % 60).padStart(2, '0')}` : s + ' s'; }
