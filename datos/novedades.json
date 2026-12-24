@@ -1,4 +1,18 @@
 [
+  {"fecha": "2026-12-25", "titulo": "Jefe del día, encargos y grupo", "puntos": [
+    "Jefe del día: cada noche, entre las 21:30 y las 22:30, sale un jefe distinto. Cobran todos los que estén cerca cuando cae.",
+    "Encargos: tres al día y tres a la semana, con yang, objetos y fichas de mazmorra.",
+    "Grupo: ya se puede elegir cómo se reparte la experiencia y dar funciones a los miembros con Liderazgo.",
+    "La Autocaza revive sola si mueres y ya no se queda parada entre un enemigo y otro.",
+    "Cara, barras de vida y maná e iconos de abajo nuevos, en el PC y en el navegador."
+  ]},
+  {"fecha": "2026-12-25", "titulo": "Jefes gigantes en todo el mundo y efectos nuevos", "puntos": [
+    "Todos los jefes son gigantes, también los del mundo abierto, en el juego de PC y en el navegador.",
+    "Los 20 ataques de los jefes de mazmorra tienen efectos nuevos: púas, espectros, losas, magma, rayos...",
+    "PC: con cientos de enemigos en pantalla el juego va bastante más fluido, y los golpes seguidos se juntan en un solo número.",
+    "PC: filtro de botín y botón para ordenar el inventario.",
+    "Con el próximo reinicio del servidor llegan las mazmorras ampliadas: más salas, pruebas que cambian en cada partida, heroico más largo y récord semanal. Está todo en la wiki."
+  ]},
   {"fecha": "2026-12-24", "titulo": "Volver a entrar tras un corte", "puntos": [
     "Si se corta la conexión en el juego de PC, sale el botón «Volver a entrar»: sigues con el mismo personaje sin escribir la contraseña.",
     "Los avisos al entrar dicen lo que pasa de verdad, no siempre «contraseña incorrecta».",
