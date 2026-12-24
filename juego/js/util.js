@@ -22,15 +22,16 @@ export const tactil = q.has('tactil') || matchMedia('(pointer: coarse)').matches
 export const params = q;
 
 // ---------- lectura de ficheros ----------
-const cache = new Map(); let abiertas = 0; const espera = []; export const carga = { n: 0, hechas: 0 };
-function turno() { if (abiertas < 12) { abiertas++; return Promise.resolve(); } return new Promise(r => espera.push(r)); }
-function libre() { const r = espera.shift(); if (r) r(); else abiertas--; }
+const cache = new Map(); let abiertas = 0; const espera = [], antes = []; export const carga = { n: 0, hechas: 0 };
+function turno(ya) { if (abiertas < 12) { abiertas++; return Promise.resolve(); } return new Promise(r => (ya ? antes : espera).push(r)); }
+function libre() { const r = antes.shift() || espera.shift(); if (r) r(); else abiertas--; }
 export async function trae(u, como = 'arrayBuffer') {
-  carga.n++; await turno();
+  carga.n++; await turno(como !== 'blob'); // cuerpos y animaciones, antes que las texturas
   try {
     for (let i = 0; ; i++) {
-      try { const r = await fetch(BASE + 'r/' + u + '?v=' + V); if (r.status === 404) return null; if (!r.ok) throw new Error(u + ' ' + r.status); return await r[como](); }
-      catch (e) { if (i >= 3) throw e; await new Promise(r => setTimeout(r, 400 << i)); }
+      const ct = new AbortController(), tm = setTimeout(() => ct.abort(), 30000 + i * 15000);
+      try { const r = await fetch(BASE + 'r/' + u + '?v=' + V, { signal: ct.signal }); if (r.status === 404) return null; if (!r.ok) throw new Error(u + ' ' + r.status); return await r[como](); }
+      catch (e) { if (i >= 3) throw e; await new Promise(r => setTimeout(r, 400 << i)); } finally { clearTimeout(tm); }
     }
   } finally { libre(); carga.hechas++; }
 }
