@@ -1,6 +1,6 @@
 // Materiales: se parte de los de three (luces, niebla y sombras ya resueltas) y se les anade viento, nieve, lluvia, brillo del refino y golpe.
 import * as T from '../lib/three.module.js';
-import { cal } from './ajustes.js?v=1d34b77da5';
+import { cal } from './ajustes.js?v=747fd3f4e0'; import { PIEL } from './turba.js?v=747fd3f4e0';
 export const G = { t: { value: 0 }, viento: { value: new T.Vector4(.8, .6, .35, 0) }, noche: { value: 0 }, mojado: { value: 0 }, nevado: { value: 0 }, jugador: { value: new T.Vector3() } };
 export const RUIDO = `float azar(vec2 p){vec3 q=fract(vec3(p.xyx)*0.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(azar(i),azar(i+vec2(1,0)),f.x),mix(azar(i+vec2(0,1)),azar(i+vec2(1,1)),f.x),f.y);}
@@ -28,9 +28,9 @@ export function matObjeto(tx, { recorte = false, emision = 0, nor = null, lados 
   return parchea(m, 'obj' + (emision > 0) + cal.normal, { uni: { emi: { value: emision } }, vp: NMV, v: MUNDO, fp: NMF + 'uniform float emi;', f: { '#include <alphatest_fragment>': '#include <alphatest_fragment>\n' + ENCIMA, '#include <emissivemap_fragment>': emision > 0 ? 'totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0,0.72,0.42) * emi * gNoche * (0.04 + smoothstep(0.22, 0.6, max(diffuseColor.r, diffuseColor.g)));' : '' } });
 }
 /// Personajes, monstruos y armas: brillo del refino, destello al recibir un golpe, tinte y desvanecido.
-export function matPersona(tx, { recorte = false, brillo = false } = {}) {
-  const u = { uBrillo: { value: 0 }, uColB: { value: new T.Color(.6, .8, 1) }, uGolpe: { value: 0 }, uTono: { value: new T.Color(1, 1, 1) }, uDis: { value: 0 }, uTapa: { value: 0 } }; const m = Base({ map: tx, side: T.DoubleSide, alphaTest: recorte ? .4 : 0 }); m.u = u; if (cal.normal) m.roughness = .72;
-  return parchea(m, 'pers' + brillo + recorte + cal.normal, { uni: u, vp: NMV, v: MUNDO, fp: NMF + 'uniform float uBrillo,uGolpe,uDis,uTapa;uniform vec3 uColB,uTono;',
+export function matPersona(tx, { recorte = false, brillo = false, lote = null } = {}) {
+  const u = { uBrillo: { value: 0 }, uColB: { value: new T.Color(.6, .8, 1) }, uGolpe: { value: 0 }, uTono: { value: new T.Color(1, 1, 1) }, uDis: { value: 0 }, uTapa: { value: 0 } }; const m = Base({ map: tx, side: T.DoubleSide, alphaTest: recorte ? .4 : 0 }); m.u = u; m.recorte = recorte; m.brillo = brillo; if (cal.normal) m.roughness = .72; if (lote) u.tHu = lote;
+  return parchea(m, 'pers' + brillo + recorte + cal.normal + !!lote, { uni: u, vp: NMV + (lote ? PIEL.vp : ''), v: (lote ? PIEL.pos : '') + MUNDO, vf: lote ? { '#include <beginnormal_vertex>': PIEL.nor } : {}, fp: NMF + (lote ? 'varying vec3 vE;\n#define uGolpe vE.x\n#define uDis vE.y\n#define uTapa vE.z\nuniform float uBrillo;uniform vec3 uColB,uTono;' : 'uniform float uBrillo,uGolpe,uDis,uTapa;uniform vec3 uColB,uTono;'),
     f: { '#include <map_fragment>': `if(uTapa>0.0){float q=length(vViewPosition);vec2 e=vViewPosition.xy/max(0.01,vViewPosition.z);float v=max(smoothstep(uTapa*0.8,uTapa,q),smoothstep(0.22,0.42,length(e))*smoothstep(1.5,4.0,q));if(v<1.0&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))>=v)discard;}
 #include <map_fragment>
 float alfaB = ${brillo ? 'texture2D(map,vMapUv).a' : '0.0'}; diffuseColor.rgb *= uTono; ${recorte ? '' : 'diffuseColor.a = 1.0;'} float dr = 0.0; if(uDis>0.0){ dr = fbm(vWp.xz*6.0+vWp.y*5.0); if(dr<uDis*1.1) discard; }`,

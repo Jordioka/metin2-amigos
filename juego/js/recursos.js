@@ -1,7 +1,7 @@
 // Mallas, texturas y animaciones en el formato ligero que saca juego/src/Web/Vuelca.cs.
 import * as T from '../lib/three.module.js';
-import { trae, una, cla } from './util.js?v=1d34b77da5';
-import { cal } from './ajustes.js?v=1d34b77da5';
+import { trae, una, cla } from './util.js?v=747fd3f4e0';
+import { cal } from './ajustes.js?v=747fd3f4e0';
 
 // ---------- texturas ----------
 const vacia = new OffscreenCanvas(1, 1); { const c = vacia.getContext("2d"); c.fillStyle = "#78746e"; c.fillRect(0, 0, 1, 1); }
@@ -82,14 +82,14 @@ export class Esqueleto {
 /// Pieza con piel (cuerpo, pelo, casco) colgada de un esqueleto; hace de "skeleton" para three.
 export class Piel {
   constructor(hs, esq) {
-    this.esq = esq; this.n = hs.length; const lado = Math.max(4, Math.ceil(Math.sqrt(this.n * 4) / 4) * 4); this.boneMatrices = new Float32Array(lado * lado * 4); this.boneTexture = new T.DataTexture(this.boneMatrices, lado, lado, T.RGBAFormat, T.FloatType); this.boneTexture.needsUpdate = true; this.bones = { length: this.n }; this.frame = -1; this.inv = new Float32Array(this.n * 12); this.de = new Int16Array(this.n); this.pro = null;
+    this.esq = esq; this.n = hs.length; const lado = Math.max(4, Math.ceil(Math.sqrt(this.n * 4) / 4) * 4); this.boneMatrices = new Float32Array(lado * lado * 4); this.boneTexture = new T.DataTexture(this.boneMatrices, lado, lado, T.RGBAFormat, T.FloatType); this.boneTexture.needsUpdate = true; this.bones = { length: this.n }; this.frame = -1; this.inv = new Float32Array(this.n * 12); this.de = new Int16Array(this.n); this.pro = null; this.hs0 = hs; this.fila = -1; this.banco = null;
     hs.forEach((h, i) => { this.inv.set(h[12], i * 12); this.de[i] = esq.nom.has(h[0]) ? esq.nom.get(h[0]) : -1; }); if (this.de.some(x => x < 0)) { this.pro = new Esqueleto(hs); this.hs = hs; } this.vuelca();
   }
   update() { } computeBoneTexture() { } dispose() { this.boneTexture.dispose(); }
   vuelca() {
-    const A = this.esq.mun, I = this.inv, B = this.boneMatrices; let P = null; if (this.pro) { P = this.pro; const M = P.mun; P.mundo(); for (let i = 0; i < this.n; i++) { const d = this.de[i]; if (d >= 0) for (let k = 0; k < 12; k++) M[i * 12 + k] = A[d * 12 + k]; else { const p = P.padre[i]; if (p >= 0) this.hijo(M, i, p, P.loc); } } }
-    for (let i = 0; i < this.n; i++) { const M = P ? P.mun : A, a = (P ? i : this.de[i]) * 12, b = i * 12, o = i * 16; const a0 = M[a], a1 = M[a + 1], a2 = M[a + 2], a3 = M[a + 3], a4 = M[a + 4], a5 = M[a + 5], a6 = M[a + 6], a7 = M[a + 7], a8 = M[a + 8]; for (let c = 0; c < 4; c++) { const x = I[b + c * 3], y = I[b + c * 3 + 1], z = I[b + c * 3 + 2]; B[o + c * 4] = a0 * x + a3 * y + a6 * z + (c === 3 ? M[a + 9] : 0); B[o + c * 4 + 1] = a1 * x + a4 * y + a7 * z + (c === 3 ? M[a + 10] : 0); B[o + c * 4 + 2] = a2 * x + a5 * y + a8 * z + (c === 3 ? M[a + 11] : 0); B[o + c * 4 + 3] = c === 3 ? 1 : 0; } }
-    this.boneTexture.needsUpdate = true;
+    const A = this.esq.mun, I = this.inv, B = this.banco ? this.banco.a : this.boneMatrices, F = this.banco ? this.fila * this.n * 12 : -1; let P = null; if (this.pro) { P = this.pro; const M = P.mun; P.mundo(); for (let i = 0; i < this.n; i++) { const d = this.de[i]; if (d >= 0) for (let k = 0; k < 12; k++) M[i * 12 + k] = A[d * 12 + k]; else { const p = P.padre[i]; if (p >= 0) this.hijo(M, i, p, P.loc); } } }
+    for (let i = 0; i < this.n; i++) { const M = P ? P.mun : A, a = (P ? i : this.de[i]) * 12, b = i * 12, o = i * 16; const a0 = M[a], a1 = M[a + 1], a2 = M[a + 2], a3 = M[a + 3], a4 = M[a + 4], a5 = M[a + 5], a6 = M[a + 6], a7 = M[a + 7], a8 = M[a + 8]; if (F >= 0) { const o = F + i * 12; for (let c = 0; c < 4; c++) { const x = I[b + c * 3], y = I[b + c * 3 + 1], z = I[b + c * 3 + 2]; B[o + c] = a0 * x + a3 * y + a6 * z + (c === 3 ? M[a + 9] : 0); B[o + 4 + c] = a1 * x + a4 * y + a7 * z + (c === 3 ? M[a + 10] : 0); B[o + 8 + c] = a2 * x + a5 * y + a8 * z + (c === 3 ? M[a + 11] : 0); } continue; } for (let c = 0; c < 4; c++) { const x = I[b + c * 3], y = I[b + c * 3 + 1], z = I[b + c * 3 + 2]; B[o + c * 4] = a0 * x + a3 * y + a6 * z + (c === 3 ? M[a + 9] : 0); B[o + c * 4 + 1] = a1 * x + a4 * y + a7 * z + (c === 3 ? M[a + 10] : 0); B[o + c * 4 + 2] = a2 * x + a5 * y + a8 * z + (c === 3 ? M[a + 11] : 0); B[o + c * 4 + 3] = c === 3 ? 1 : 0; } }
+    (this.banco ? this.banco.u.value : this.boneTexture).needsUpdate = true;
   }
   hijo(M, i, p, L) { const o = i * 10, x = L[o + 3], y = L[o + 4], z = L[o + 5], w = L[o + 6]; const l = [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y), 2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x), 2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y), L[o], L[o + 1], L[o + 2]]; const m = i * 12, q = p * 12; for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) M[m + c * 3 + r] = M[q + r] * l[c * 3] + M[q + 3 + r] * l[c * 3 + 1] + M[q + 6 + r] * l[c * 3 + 2] + (c === 3 ? M[q + 9 + r] : 0); }
 }

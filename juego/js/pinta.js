@@ -1,8 +1,8 @@
 // El pintor: tamano de pantalla, resplandor y tono final.
-import { Pan } from './pantalla.js?v=1d34b77da5';
+import { Pan } from './pantalla.js?v=747fd3f4e0';
 import * as T from '../lib/three.module.js';
-import { ponCalidad, cal } from './ajustes.js?v=1d34b77da5';
-import { ponAniso } from './recursos.js?v=1d34b77da5';
+import { ponCalidad, cal } from './ajustes.js?v=747fd3f4e0';
+import { ponAniso } from './recursos.js?v=747fd3f4e0';
 const VS = 'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 export class Pinta {
   constructor(lienzo) {
@@ -24,15 +24,15 @@ void main(){vec3 c=texture2D(t,vU).rgb+texture2D(b,vU).rgb*0.10;c=aces(c*ex);flo
   }
   pasa(m, a) { this.quad.material = m; this.r.setRenderTarget(a); this.r.render(this.eq, this.cq); }
   pinta(expo = 1, rojo = 0) {
-    const r = this.r; r.info.reset(); if (this.directo) { r.toneMappingExposure = expo; r.render(this.esc, this.cam); return; } r.setRenderTarget(this.rt); r.render(this.esc, this.cam); const b = this.rb, px = (m, t) => m.uniforms.px.value.set(1 / t.width, 1 / t.height), au = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
+    const r = this.r; { const s = r.shadowMap; s.autoUpdate = !(this.me > 24); if (!s.autoUpdate && (this.nS = (this.nS || 0) + 1) % 2) s.needsUpdate = true; } r.info.reset(); if (this.directo) { r.toneMappingExposure = expo; r.render(this.esc, this.cam); return; } r.setRenderTarget(this.rt); r.render(this.esc, this.cam); const b = this.rb, px = (m, t) => m.uniforms.px.value.set(1 / t.width, 1 / t.height), au = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
     this.mUmb.uniforms.t.value = this.rt.texture; px(this.mUmb, this.rt); this.pasa(this.mUmb, b[0]); for (let i = 1; i < 5; i++) { this.mBaja.uniforms.t.value = b[i - 1].texture; px(this.mBaja, b[i - 1]); this.pasa(this.mBaja, b[i]); } let t = b[4]; for (let i = 3; i >= 0; i--) { const d = b[8 - i]; this.mSube.uniforms.t.value = t.texture; this.mSube.uniforms.b.value = b[i].texture; px(this.mSube, t); this.pasa(this.mSube, d); t = d; } const u = this.mFin.uniforms; u.t.value = this.rt.texture; u.b.value = t.texture; u.ex.value = expo; u.rojo.value = rojo; this.pasa(this.mFin, null); r.shadowMap.autoUpdate = au;
   }
   /// Si va justo, baja un poco la resolucion; si sobra, la recupera. Si al bajarla no va mas suelto
   /// (movil en ahorro de bateria, que limita los fotogramas), no era cosa del dibujo: la deja como estaba.
   ajusta(ms) {
-    this.me = this.me ? this.me * .96 + ms * .04 : ms; const a = performance.now(); if (a - (this.ua || 0) < 3000) return; this.ua = a; const e = this.escala, x = Math.min(devicePixelRatio || 1, cal.dpr), min = Math.min(1, Math.max(.6, (cal.min || 0) / x));
+    this.me = this.me ? this.me * .96 + ms * .04 : ms; const a = performance.now(); const ahoga = this.me > 45; if (a - (this.ua || 0) < (ahoga ? 1000 : 3000)) return; this.ua = a; const e = this.escala, x = Math.min(devicePixelRatio || 1, cal.dpr), min0 = Math.min(1, Math.max(.6, (cal.min || 0) / x)), min = ahoga ? min0 * .72 : min0; if (!ahoga && e < min0 - .01 && this.me < 34) { this.escala = min0; this.de = null; this.mide(); return; }
     if (this.de) { const [e0, m0] = this.de; this.de = null; if (this.me > m0 * .92) { this.escala = e0; this.quieto = a + 300000; this.mide(); return; } }
-    if (this.me > 26 && e > min + .01) { if (a < (this.quieto || 0)) return; this.de = [e, this.me]; this.escala = Math.max(min, e - .15); } else if (this.me < 17.2 && e < 1 && this.sube !== e) { this.escala = Math.min(1, e + .1); this.sube = this.escala; }
+    if (this.me > 26 && e > min + .01) { if (a < (this.quieto || 0)) return; this.de = [e, this.me]; this.escala = Math.max(min, e - (ahoga ? .3 : .15)); } else if (this.me < 17.2 && e < 1 && this.sube !== e) { this.escala = Math.min(1, e + .1); this.sube = this.escala; }
     if (e !== this.escala) this.mide();
   }
 }
