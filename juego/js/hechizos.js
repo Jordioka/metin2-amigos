@@ -1,6 +1,6 @@
 // Dibujos en el suelo, impactos, ondas de las habilidades y los ataques de los jefes de mazmorra.
 import * as T from '../lib/three.module.js';
-import { FX, FIN, mezcla, mota, cB } from './efectos.js'; import { G, RUIDO } from './sombras.js'; import { az, azn, cla, PI, TAU } from './util.js'; import { cal } from './ajustes.js'; import * as So from './sonido.js';
+import { FX, FIN, mezcla, mota, cB } from './efectos.js?v=741bc9b4c7'; import { G, RUIDO } from './sombras.js?v=741bc9b4c7'; import { az, azn, cla, PI, TAU } from './util.js?v=741bc9b4c7'; import { cal } from './ajustes.js?v=741bc9b4c7'; import * as So from './sonido.js?v=741bc9b4c7';
 let Mu = null; export const ponMundo = m => Mu = m; export const alto = (x, z, y = 1e9) => Mu?.listo ? Mu.piso(x, z, y) : 0;
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), premul = m => { m.transparent = true; m.depthWrite = false; m.side = T.DoubleSide; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; return m; };
 const VC = 'varying vec2 vU;varying vec3 vW;varying vec3 vN;varying vec3 vE;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vE=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}', CAB = 'uniform float gT,t,sem;uniform vec3 tono;varying vec2 vU;varying vec3 vW,vN,vE;' + RUIDO + 'float fb(vec2 p){return ruido(p)*0.55+ruido(p*2.1+3.7)*0.3+ruido(p*4.3+9.1)*0.15;}';

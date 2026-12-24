@@ -14,4 +14,8 @@ if (location.hostname.endsWith('.github.io')) {
   dice('Buscando el servidor…'); let b; while (!(b = await busca())) { dice('El juego web está apagado ahora mismo. Se volverá a probar solo.'); await new Promise(r => setTimeout(r, 20000)); }
   window.M2BASE = b;
 }
-await import('./principal.js');
+// En la web publica el navegador guarda los ficheros 10 minutos: se pregunta cual es la ultima version (version.json, que
+// escribe a_la_web.ps1) y se piden con ella detras, para no jugar nunca con una vieja.
+const v = location.hostname.endsWith('.github.io') ? (await pide('version.json?t=' + Date.now(), 8000))?.v : '';
+if (v) document.querySelector('link[rel=stylesheet]').href = 'estilo.css?v=' + v;
+await import('./principal.js' + (v ? '?v=' + v : ''));
