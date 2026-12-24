@@ -75,3 +75,5 @@ button:focus-visible{outline:2px solid var(--oro)}::-webkit-scrollbar{width:.5re
 .dedo .izq:has(.af:nth-child(9))~.charla:not(.abierta){top:calc(9.1rem + var(--sa))}
 /* con el dedo: la X es un boton de verdad */
 .dedo .ventana:not(.preg)>header{padding:.2rem .2rem .2rem .8rem}.dedo .objetivo button.x{min-width:2.8rem;min-height:2.2rem;font-size:1.2rem;color:#ffe9c4}.dedo header>button.x{width:56px;height:44px;flex:none;padding:0;font-size:22px;line-height:1;color:#ffe9c4;background:rgba(140,44,34,.75);border:1px solid rgba(214,173,102,.5);border-radius:.5rem;touch-action:none}
+/* crear cuenta */
+.entrada form.alta{width:min(36rem,88vw)}.alta h2{color:var(--oro);font:600 1.7rem Palatino,Georgia,serif}.dosc{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1rem;align-items:end}.dosc>p{margin:0;align-self:center}@media (max-width:560px){.dosc{grid-template-columns:1fr}}@media (max-height:559px){.alta .dosc{gap:.35rem .9rem}.alta h2{font-size:1.3rem}}
