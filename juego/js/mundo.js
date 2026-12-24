@@ -1,9 +1,9 @@
 // El mapa: suelo, agua, cielo, edificios, arboles, hierba, choques y luz del dia.
 import * as T from '../lib/three.module.js';
-import { trae, json, una, cla, mez, suave, azar, mancha, PI, TAU } from './util.js?v=32a4168825';
-import { cal } from './ajustes.js?v=32a4168825';
-import { malla, tex, imagen, sueltaTex } from './recursos.js?v=32a4168825';
-import { G, RUIDO, parchea, matObjeto, matArbol, matPlanta, ojo } from './sombras.js?v=32a4168825';
+import { trae, json, una, cla, mez, suave, azar, mancha, PI, TAU } from './util.js?v=003300c11f';
+import { cal } from './ajustes.js?v=003300c11f';
+import { malla, tex, imagen, sueltaTex } from './recursos.js?v=003300c11f';
+import { G, RUIDO, parchea, matObjeto, matArbol, matPlanta, ojo } from './sombras.js?v=003300c11f';
 const v1 = new T.Vector3(), srgb = (a, si) => a ? new T.Color().setRGB(a[0], a[1], a[2], T.SRGBColorSpace) : si;
 
 /// Muchas copias de un mismo modelo: cada pocos fotogramas se eligen las que se ven y su nivel de detalle.
