@@ -1,5 +1,5 @@
 // Calidad grafica y demas opciones, guardadas en el aparato.
-import { lee, guarda, tactil } from './util.js?v=747fd3f4e0';
+import { lee, guarda, tactil } from './util.js?v=4358615c2d';
 export const niveles = {
   baja:  { dpr: 1,    tex: 256, suelo: 256, normal: false, sombra: 0,    alcance: 150, hierba: 0,   maleza: 0,   luces: 0, brillo: false, msaa: false, onda: 0 },
   media: { dpr: 1.35, tex: 512, suelo: 256, normal: false, sombra: 1024, alcance: 230, hierba: .45, maleza: .5,  luces: 2, brillo: false, msaa: true,  onda: 1 },

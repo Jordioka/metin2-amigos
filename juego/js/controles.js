@@ -1,6 +1,6 @@
 // Teclado, raton y dedos sobre el mundo.
-import { Pan } from './pantalla.js?v=747fd3f4e0';
-import { cla, ahora } from './util.js?v=747fd3f4e0'; import { op } from './ajustes.js?v=747fd3f4e0'; import { elHud } from './hud.js?v=747fd3f4e0'; import * as So from './sonido.js?v=747fd3f4e0';
+import { Pan } from './pantalla.js?v=4358615c2d';
+import { cla, ahora } from './util.js?v=4358615c2d'; import { op } from './ajustes.js?v=4358615c2d'; import { elHud } from './hud.js?v=4358615c2d'; import * as So from './sonido.js?v=4358615c2d';
 export function controles(E, Ma) {
   const c = document.getElementById('c'), C = E.cam, escribe = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && document.activeElement.type !== 'checkbox' && document.activeElement.type !== 'range', mueve = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']);
   addEventListener('keydown', e => { const H = elHud(); if (!H || escribe()) return; if (e.key === 'Alt') { H.rot.alt = true; e.preventDefault(); } if (mueve.has(e.code) && !e.ctrlKey && !e.altKey && !e.metaKey) { Ma.teclas.add(e.code); e.preventDefault(); return; } if (e.repeat) { if (/^F\d|Tab/.test(e.code)) e.preventDefault(); return; } if (H.tecla(e)) e.preventDefault(); }); addEventListener('keyup', e => { Ma.teclas.delete(e.code); if (e.key === 'Alt') { const H = elHud(); if (H) H.rot.alt = false; } }); addEventListener('blur', () => { Ma.teclas.clear(); Ma.pega = false; Ma.izq = false; Ma.palanca.x = Ma.palanca.y = 0; });
