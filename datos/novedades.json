@@ -10,6 +10,8 @@
   ]},
   {"fecha": "2026-12-24", "titulo": "Jefes gigantes, música y experiencia", "puntos": [
     "En las mazmorras los jefes son gigantes y sus monstruos, algo más grandes.",
+    "Los jefes gigantes ya no se encogen al pegarles.",
+    "La pantalla de entrada ya no pregunta por el servidor: se conecta sola por internet.",
     "Cada ataque de jefe tiene su propio efecto: rocas que caen, telarañas, veneno, aguijones, almas, magma, puños de piedra, aliento de fuego, meteoros...",
     "Cada 25 % de experiencia y cada subida de nivel tienen su animación, y la barra de abajo va partida en cuatro.",
     "Al tomar pociones, detrás de la vida y del maná se ve hasta dónde vas a recuperar.",
