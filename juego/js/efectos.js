@@ -1,7 +1,7 @@
 // Efectos del juego: particulas, mallas animadas y luces, agrupadas en pocas llamadas de dibujo.
 import * as T from '../lib/three.module.js';
-import { json, trae, una, cla, az, azn, PI, TAU } from './util.js?v=003300c11f';
-import { imagen } from './recursos.js?v=003300c11f'; import { cal } from './ajustes.js?v=003300c11f'; import { G, RUIDO } from './sombras.js?v=003300c11f';
+import { json, trae, una, cla, az, azn, PI, TAU } from './util.js?v=dbfefc6591';
+import { imagen } from './recursos.js?v=dbfefc6591'; import { cal } from './ajustes.js?v=dbfefc6591'; import { G, RUIDO } from './sombras.js?v=dbfefc6591';
 export const URL = f => (f || '').toLowerCase().replace(/\\/g, '/').replace(/^d:\//, '').replace(/[ #+%&]/g, '_').replace(/\.[a-z0-9]{2,4}$/, '');
 export const cu = (c, t, si) => { if (c === undefined) return si; if (typeof c === 'number') return c; const n = c.length; if (t <= c[0]) return c[1]; for (let i = 2; i < n; i += 2) if (t < c[i]) { const a = c[i - 2], b = c[i], x = c[i - 1], y = c[i + 1]; return b - a < 1e-6 ? y : x + (y - x) * (t - a) / (b - a); } return c[n - 1]; };
 const cam_ = (p, t, o) => { if (!p) { o[0] = o[1] = o[2] = 0; return o; } let a = p[0]; if (t <= a[0] || p.length === 1) { o[0] = a[1]; o[1] = a[2]; o[2] = a[3]; return o; } for (let i = 1; i < p.length; i++) { const b = p[i]; if (t < b[0]) { const k = (t - a[0]) / Math.max(1e-6, b[0] - a[0]); for (let z = 0; z < 3; z++) { const A = a[1 + z], B = b[1 + z]; if (!a[4]) o[z] = A + (B - A) * k; else { const m = A + a[5 + z], u = A + (m - A) * k, v = m + (B - m) * k; o[z] = u + (v - u) * k; } } return o; } a = b; } o[0] = a[1]; o[1] = a[2]; o[2] = a[3]; return o; };

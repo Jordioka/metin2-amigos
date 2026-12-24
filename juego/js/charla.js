@@ -1,5 +1,5 @@
 // Conversacion: pestanas, canales, enlaces de objetos y susurros.
-import { h, mete, vacia, fila, bot, etq, pestanas, lista, suena, Ventana, rico, limpio, J, ponEnlace, cj, img } from './iu.js?v=003300c11f'; import { ahora } from './util.js?v=003300c11f'; import { op } from './ajustes.js?v=003300c11f'; import { Pa, En, manda } from './red.js?v=003300c11f'; import { T, Tx, IcoObj } from './datos.js?v=003300c11f'; import { ficha } from './ficha.js?v=003300c11f';
+import { h, mete, vacia, fila, bot, etq, pestanas, lista, suena, Ventana, rico, limpio, J, ponEnlace, cj, img } from './iu.js?v=dbfefc6591'; import { ahora } from './util.js?v=dbfefc6591'; import { op } from './ajustes.js?v=dbfefc6591'; import { Pa, En, manda } from './red.js?v=dbfefc6591'; import { T, Tx, IcoObj } from './datos.js?v=dbfefc6591'; import { ficha } from './ficha.js?v=dbfefc6591';
 const col = { 0: '#f2eee4', 1: '#f0c674', 2: '#ffd75e', 3: '#7fe0f5', 4: '#9ef08f', 6: '#ffb27a', 7: '#d9b3ff', 8: '#ffe28a' }, tipos = [0, 3, 4, 6];
 export class Charla {
   constructor() {

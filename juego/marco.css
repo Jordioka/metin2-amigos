@@ -1,0 +1,24 @@
+/* Marco propio: sin caja, retrato pequeno de esquinas cortadas, nivel en un sello rojo y barras de punta en diagonal. */
+.marco{position:relative;background:none!important;border:0!important;padding:0!important;gap:.4rem!important;align-items:flex-start!important}
+.marco .crece{gap:.1rem!important;min-width:0}
+.cr{position:relative;flex:none;padding:2px;background:linear-gradient(#8f8066,#2b2621);clip-path:polygon(.5rem 0,100% 0,100% calc(100% - .5rem),calc(100% - .5rem) 100%,0 100%,0 .5rem)}
+.cr .cara{width:3.1rem!important;height:3.1rem!important;clip-path:polygon(.45rem 0,100% 0,100% calc(100% - .45rem),calc(100% - .45rem) 100%,0 100%,0 .45rem)}
+.marco .fila{gap:.35rem}.marco .fila>b.crece{font-size:.86rem;line-height:1.1;color:#f2e6cc;text-shadow:0 0 3px #000,0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marco .fila>b.gr{position:absolute;left:2.2rem;top:2.5rem;z-index:1;min-width:1.15rem;padding:0 .22rem;font:700 .7rem/1rem "Segoe UI",system-ui,sans-serif!important;text-align:center;color:#ffedd1!important;background:#8f1c14;box-shadow:0 0 0 1px #1f0806,inset 0 0 0 1px rgba(230,130,95,.4)}
+.marco .barra{border-radius:0;overflow:visible;box-shadow:none;background:linear-gradient(#857560,#2a2520);--p:calc(100% - .7rem);clip-path:polygon(0 0,100% 0,var(--p) 100%,0 100%)}
+.marco .barra::before{content:"";position:absolute;inset:1px 1.5px 1px 1px;background:linear-gradient(#050506,#171616);clip-path:polygon(0 0,100% 0,var(--p) 100%,0 100%)}
+.marco .barra>i{inset:2px}
+.marco .barra>span{z-index:1;padding-right:.6rem;font-size:.7rem;color:#f7f2e6}
+.marco .barra::after{content:"";position:absolute;inset:auto 2px 2px;height:30%;background:linear-gradient(90deg,transparent calc(25% - 1px),#0009 25%,transparent calc(25% + 1px) calc(50% - 1px),#0009 50%,transparent calc(50% + 1px) calc(75% - 1px),#0009 75%,transparent calc(75% + 1px))}
+.marco .vi{width:12.2rem;max-width:100%;height:1.02rem}.marco .pm{width:10.2rem;max-width:84%;height:.84rem;--p:calc(100% - .58rem)}.marco .ag{width:8rem;max-width:66%;height:.36rem!important;--p:calc(100% - .25rem)}.marco .ag::after{display:none}
+.marco .vi>.b{background:linear-gradient(#ed5c45 0,#b51a14 38%,#54080a)}.marco .pm>.b{background:linear-gradient(#619ee6 0,#1f4da3 38%,#0a1a4d)}.marco .ag>.b{background:linear-gradient(#dbc76b,#4d3d14)}
+.marco .vi.baja{animation:marco-lat .8s infinite}@keyframes marco-lat{50%{filter:brightness(1.7)}}
+.afe{gap:.12rem}.af{--cs:1.45rem}
+.dedo .cr .cara{width:2.3rem!important;height:2.3rem!important}.dedo .marco .fila>b.gr{left:1.5rem;top:1.75rem;font-size:.62rem!important;line-height:.86rem!important}.dedo .marco .fila>b.crece{font-size:.74rem}
+.dedo .marco .vi{height:.86rem}.dedo .marco .pm{height:.72rem}.dedo .marco .barra>span{font-size:.6rem}.dedo .af{--cs:1.2rem}
+/* Miembro del grupo: el boton de opciones va a la derecha, no debajo. */
+.miem{position:relative}.miem>.peq{position:absolute;right:.2rem;top:50%;transform:translateY(-50%);min-width:0;padding:.1rem .5rem}.miem:has(>.peq){padding-right:2.4rem!important}
+/* Botones de abajo a la derecha: icono y tecla en la esquina, como el numero de las pociones. */
+.botones .ih{position:relative;width:2.5rem;height:2.5rem;padding:0;background:rgba(14,11,9,.9);border:1px solid #6b5940;border-radius:0;clip-path:polygon(.45rem 0,100% 0,100% calc(100% - .45rem),calc(100% - .45rem) 100%,0 100%,0 .45rem)}
+.botones .ih:hover{background:#2b1f13;border-color:#deb56e}.botones .ih svg{width:1.75rem;height:1.75rem;margin:.1rem auto .3rem .2rem}
+.botones .ih i{position:absolute;right:.22rem;bottom:.06rem;font:700 .68rem/1 "Segoe UI",system-ui,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 1px 2px #000;pointer-events:none}
