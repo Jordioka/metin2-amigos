@@ -1,4 +1,13 @@
 [
+  {"fecha": "2026-12-24", "titulo": "Experiencia, drop, Biólogo y mazmorras", "puntos": [
+    "Experiencia fija en x10 para todos los niveles; el drop base baja a x5 (x10 en el evento de fin de semana).",
+    "Al revivir tienes 5 segundos de inmunidad, aunque ataques.",
+    "El Biólogo da el capítulo siguiente en cuanto entregas, sin salir y entrar, y las visitas van de una en una.",
+    "Todas las mazmorras dan siempre Bola Bendición y los objetos para añadir y cambiar el 6.º y el 7.º bonus, que solo sacan bonus contra monstruos.",
+    "El baúl de inicio trae también el Elixir del Sol y el Elixir de la Luna.",
+    "El equipo de regalo de los niveles 21, 41 y 61 ya no lleva los bonus 6.º y 7.º, y las armas de nivel 30 traen 30 de daño medio.",
+    "Nuevas piedras contra Dragoon (+0 a +4), que caen de los metines."
+  ]},
   {"fecha": "2026-12-24", "titulo": "Jefes gigantes, música y experiencia", "puntos": [
     "En las mazmorras los jefes son gigantes y sus monstruos, algo más grandes.",
     "Cada ataque de jefe tiene su propio efecto: rocas que caen, telarañas, veneno, aguijones, almas, magma, puños de piedra, aliento de fuego, meteoros...",
