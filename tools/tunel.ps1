@@ -60,5 +60,6 @@ $cfg.updated = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
 ($cfg | ConvertTo-Json) | Set-Content $cfgPath -Encoding utf8NoBOM
 & $Git -C $RepoDir add config.json
 & $Git -C $RepoDir commit -q -m "Actualizar direccion del tunel"
-& $Git -C $RepoDir push -q
+for ($i = 0; $i -lt 3; $i++) { & $Git -C $RepoDir push -q; if (-not $LASTEXITCODE) { break }; & $Git -C $RepoDir pull -q --rebase; Start-Sleep 5 }
+if ($LASTEXITCODE) { Write-Host "NO SE HA PODIDO SUBIR config.json: los jugadores siguen con la direccion vieja. Vuelve a ejecutar esto." -ForegroundColor Red; exit 3 }
 Write-Host "config.json publicado en GitHub. La web y el launcher ya usan la nueva direccion." -ForegroundColor Green

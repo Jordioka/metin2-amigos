@@ -1,4 +1,9 @@
 [
+  {"fecha": "2026-12-24", "titulo": "Volver a entrar tras un corte", "puntos": [
+    "Si se corta la conexión en el juego de PC, sale el botón «Volver a entrar»: sigues con el mismo personaje sin escribir la contraseña.",
+    "Los avisos al entrar dicen lo que pasa de verdad, no siempre «contraseña incorrecta».",
+    "Lanzador 1.6: si se corta una descarga, sigue donde se quedó. Se actualiza solo."
+  ]},
   {"fecha": "2026-12-24", "titulo": "Juega desde el navegador", "puntos": [
     "El juego se puede abrir en el móvil o el PC sin instalar nada, con tu cuenta y tus personajes: apartado «Jugar en la web».",
     "En el móvil se juega en horizontal, con palanca y botones para el dedo.",

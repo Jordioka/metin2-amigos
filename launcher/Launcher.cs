@@ -16,7 +16,7 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Metin2 Amigos Launcher")]
-[assembly: System.Reflection.AssemblyVersion("1.5.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.6.0.0")]
 
 namespace Metin2Launcher
 {
@@ -31,6 +31,8 @@ namespace Metin2Launcher
     {
         const string ConfigUrl = "https://raw.githubusercontent.com/Jordioka/metin2-amigos/main/config.json";
         const string GameExe = "Metin2.exe";
+        // Clave publica: solo se acepta lo firmado con la privada, que no sale del PC del servidor (launcher\firma.ps1)
+        const string ClavePublica = "<RSAKeyValue><Modulus>9nsOHSug6gPx34DsHB5uLyITYLklBLgMcCHUS2L50WUMmMmWKydnWjk8zwY51D8wBmVwgVFNfdYMBNzMBQWJC6HXpytvNKzkKy8BjoV5U24132gBD3ww1smyxoy8fscqg4QaAIjEm8cL0I1bBf5Ui7b8Pkf1xFnpn8CnHM6YfujEHhThCs5+EilB4ipFrZexpUh7ddP853C0ybKUIglF9KFKNChUOT288wv0pLx/ABnw73Q0ziu1SXKwgTf4OWinDHM9N82nR1ckyFi+qG5IP1X7m7M15PUYy/kRWfwINAIsuyI+PKVMH1j3VvN+FOrSY29B1QsRuDISRLlYcwrAiAAft8F4i3kLh2wa/gr+JsOc4OXJu5AH1naNrW602VCT/jTecrlekNG63RutjZmn2tvQyV+K8q2SXJY8o1NGvI80gy9xOFzHhSUYzxvG9mBacYNMYrqum3+/Uonf8EJwSicTt5u7WJ5DcrsaP8mqhXbyzN39bMciVYfNB6HbQFU1</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>";
         const string CacheFile = "launcher_cache.dat";
 
         // El juego se instala en una subcarpeta junto al launcher, para no mezclarse con otros archivos
@@ -143,7 +145,17 @@ namespace Metin2Launcher
                 List<ManifestFile> files;
                 using (var wc = NewClient())
                 {
-                    var m = json.Deserialize<Dictionary<string, object>>(wc.DownloadString(baseUrl + "/files/manifest.json?t=" + DateTime.UtcNow.Ticks));
+                    byte[] lista = null;
+                    for (int intento = 1; lista == null; intento++)
+                    {
+                        byte[] b = wc.DownloadData(baseUrl + "/files/manifest.json?t=" + DateTime.UtcNow.Ticks);
+                        string firma = "";
+                        try { firma = wc.DownloadString(baseUrl + "/files/manifest.sig?t=" + DateTime.UtcNow.Ticks); } catch (WebException) { }
+                        if (Firmado(b, firma)) lista = b;
+                        else if (intento >= 4) throw new IOException("la lista de archivos no lleva una firma válida. No se ha descargado nada; avisa al administrador.");
+                        else { SetStatus("Hay una actualización a medio publicar, esperando..."); Thread.Sleep(4000); }
+                    }
+                    var m = json.Deserialize<Dictionary<string, object>>(Encoding.UTF8.GetString(lista));
                     files = new List<ManifestFile>();
                     foreach (Dictionary<string, object> f in (System.Collections.ArrayList)m["files"])
                         files.Add(new ManifestFile { path = (string)f["path"], size = Convert.ToInt64(f["size"]), sha1 = ((string)f["sha1"]).ToLowerInvariant() });
@@ -264,7 +276,9 @@ namespace Metin2Launcher
                 string exe = Application.ExecutablePath;
                 string tmp = exe + ".new";
                 using (var wc = NewClient()) wc.DownloadFile((string)cfg["launcher_url"], tmp);
-                if (new FileInfo(tmp).Length < 10000) { File.Delete(tmp); return false; }
+                // Sin firma valida, o si no es una version mas nueva, no se ejecuta nada.
+                if (!cfg.ContainsKey("launcher_sig") || !Firmado(File.ReadAllBytes(tmp), (string)cfg["launcher_sig"])
+                    || System.Reflection.AssemblyName.GetAssemblyName(tmp).Version <= local) { File.Delete(tmp); return false; }
 
                 string cmd = Path.Combine(Path.GetTempPath(), "metin2_launcher_update.cmd");
                 File.WriteAllText(cmd,
@@ -281,6 +295,20 @@ namespace Metin2Launcher
             {
                 return false; // si falla, se sigue con el launcher actual
             }
+        }
+
+        static bool Firmado(byte[] datos, string firma)
+        {
+            try
+            {
+                using (var rsa = new RSACryptoServiceProvider())
+                {
+                    rsa.PersistKeyInCsp = false;
+                    rsa.FromXmlString(ClavePublica);
+                    return rsa.VerifyData(datos, "SHA256", Convert.FromBase64String((firma ?? "").Trim()));
+                }
+            }
+            catch { return false; }
         }
 
         void CheckServer(string baseUrl)
@@ -345,14 +373,20 @@ namespace Metin2Launcher
             req.UserAgent = "Metin2AmigosLauncher/1.0";
             req.Timeout = 30000;
             req.ReadWriteTimeout = 60000;
+            // Si quedo un trozo de antes, se sigue desde ahi
+            long hay = File.Exists(part) ? new FileInfo(part).Length : 0;
+            if (hay >= f.size) { File.Delete(part); hay = 0; }
+            if (hay > 0) req.AddRange(hay);
             using (var resp = (HttpWebResponse)req.GetResponse())
             using (var rs = resp.GetResponseStream())
-            using (var fs = new FileStream(part, FileMode.Create, FileAccess.Write))
+            using (var fs = new FileStream(part, FileMode.OpenOrCreate, FileAccess.ReadWrite))
             using (var sha = SHA1.Create())
             {
                 var buf = new byte[256 * 1024];
                 long got = 0;
                 int r, lastPct = -1;
+                if (resp.StatusCode != HttpStatusCode.PartialContent) { hay = 0; fs.SetLength(0); }
+                while (got < hay && (r = fs.Read(buf, 0, (int)Math.Min(buf.Length, hay - got))) > 0) { sha.TransformBlock(buf, 0, r, null, 0); got += r; }
                 while ((r = rs.Read(buf, 0, buf.Length)) > 0)
                 {
                     fs.Write(buf, 0, r);
@@ -368,7 +402,8 @@ namespace Metin2Launcher
                 }
                 sha.TransformFinalBlock(buf, 0, 0);
                 string h = BitConverter.ToString(sha.Hash).Replace("-", "").ToLowerInvariant();
-                if (got != f.size || h != f.sha1) throw new IOException("Archivo corrupto al descargar: " + f.path);
+                if (got < f.size) throw new IOException("descarga incompleta: " + f.path);
+                if (got != f.size || h != f.sha1) { fs.Dispose(); File.Delete(part); throw new IOException("Archivo corrupto al descargar: " + f.path); }
             }
             if (File.Exists(local)) File.Delete(local);
             File.Move(part, local);

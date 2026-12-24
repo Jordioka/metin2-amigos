@@ -17,6 +17,8 @@ foreach ($x in @('tunel_juego.pid', 'cloudflared'), @('pasarela.pid', 'dotnet'))
     if (Test-Path $f) { $p = Get-Process -Id (Get-Content $f) -ErrorAction SilentlyContinue; if ($p -and $p.ProcessName -eq $x[1]) { Stop-Process -Id $p.Id -Force; Start-Sleep 1 }; Remove-Item $f }
 }
 
+# Si hay una pasarela nueva preparada, se pone ahora que esta parada (la anterior queda en publica_anterior)
+$pb = "$Nav\pasarela\bin"; if (Test-Path "$pb\publica_nueva\pasarela.dll") { Remove-Item "$pb\publica_anterior" -Recurse -Force -ErrorAction SilentlyContinue; Rename-Item "$pb\publica" publica_anterior; Rename-Item "$pb\publica_nueva" publica }
 . "$Nav\..\entorno.ps1" | Out-Null
 $dotnet = (Get-Command dotnet).Source
 $a = @("`"$Nav\pasarela\bin\publica\pasarela.dll`"", '--sitio', "`"$Nav\web`"", '--recursos', "`"$Nav\_r`"", '--servidor', '192.168.1.37', '--puerto', $Puerto, '--origen', 'https://jordioka.github.io', '--tunel')
@@ -48,6 +50,6 @@ $cfg | Add-Member -NotePropertyName juego_url -NotePropertyValue $url -Force
 ($cfg | ConvertTo-Json) | Set-Content $cfgPath -Encoding utf8NoBOM
 & $Git -C $RepoDir add config.json
 & $Git -C $RepoDir commit -q -m 'Actualizar direccion del juego web'
-& $Git -C $RepoDir push -q
+for ($i = 0; $i -lt 3; $i++) { & $Git -C $RepoDir push -q; if (-not $LASTEXITCODE) { break }; & $Git -C $RepoDir pull -q --rebase; Start-Sleep 5 }
 if ($LASTEXITCODE) { Write-Host 'No se ha podido subir config.json a GitHub.'; exit 3 }
 Write-Host 'Juego web publicado.'
