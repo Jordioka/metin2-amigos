@@ -3,22 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ayuda con el launcher · Metin2 Amigos</title>
+<meta name="theme-color" content="#0e0d0f">
+<meta name="description" content="Soluciones a los problemas más comunes al instalar y abrir Metin2 Amigos.">
+<title>Ayuda con el lanzador · Metin2 Amigos</title>
 <style>
   * { box-sizing:border-box; }
-  body { margin:0; background:radial-gradient(ellipse at top,#2c2019 0%,var(--bg) 60%); color:var(--text); font:16px/1.6 "Segoe UI",system-ui,sans-serif; min-height:100vh; }
   main { max-width:820px; margin:0 auto; padding:36px 20px 60px; }
-  h1 { font-family:Georgia,serif; color:var(--gold); font-size:36px; margin:0; text-align:center; }
-  .sub { text-align:center; color:var(--muted); margin:6px 0 24px; }
-  .nav { text-align:center; margin-bottom:26px; }
-  .nav a { color:var(--gold); margin:0 10px; text-decoration:none; font-weight:600; }
   details { background:var(--panel); border:1px solid var(--line); border-radius:10px; margin:12px 0; }
   summary { cursor:pointer; padding:16px 20px; font-weight:700; font-size:17px; list-style:none; display:flex; gap:12px; align-items:center; }
   summary::-webkit-details-marker { display:none; }
-  summary .ico { font-size:22px; }
   summary::after { content:"▸"; margin-left:auto; color:var(--gold); transition:transform .2s; }
   details[open] summary::after { transform:rotate(90deg); }
-  .cuerpo { padding:0 22px 18px 56px; }
+  .cuerpo { padding:0 22px 18px; }
   .cuerpo ol, .cuerpo ul { padding-left:20px; margin:6px 0; }
   li { margin:6px 0; }
   b.k { background:#3a2b1e; border:1px solid var(--line); border-radius:4px; padding:0 6px; font-weight:600; }
@@ -27,62 +23,70 @@
   .buscar { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:#140f0c; color:var(--text); font-size:16px; margin-bottom:8px; }
   footer { text-align:center; color:var(--muted); font-size:13px; margin-top:34px; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body class="interior">
-<nav class="barra" aria-label="Principal"><a class="marca" href="index.html">METIN2 <i>AMIGOS</i></a><div class="enlaces"><a href="index.html#jugar">Jugar</a><a href="index.html#novedades">Novedades</a><a href="index.html#clasificacion">Clasificación</a><a href="wiki.html">Guía</a><a class="aqui" href="ayuda.html">Ayuda</a></div></nav>
-<main>
-  <h1>Ayuda con el launcher</h1>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<nav class="barra" aria-label="Principal">
+  <a class="marca" href="index.html" translate="no">METIN2 <i>AMIGOS</i></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="enlaces">Menú</button>
+  <div class="enlaces" id="enlaces"><a href="index.html#jugar">Descargar</a><a href="index.html#navegador">Jugar en la web</a><a href="index.html#novedades">Novedades</a><a href="index.html#clasificacion">Clasificación</a><a href="wiki.html">Guía</a><a class="aqui" aria-current="page" href="ayuda.html">Ayuda</a></div>
+</nav>
+<main id="contenido">
+  <h1>Ayuda con el lanzador</h1>
   <p class="sub">Soluciones paso a paso a los problemas más comunes</p>
-  <input class="buscar" id="q" placeholder="Describe tu problema (por ejemplo: no abre, conectando, antivirus...)">
+  <input class="buscar" id="q" type="search" autocomplete="off" aria-label="Buscar un problema" placeholder="Describe tu problema (por ejemplo: no abre, conectando, antivirus…)">
 
   <details>
-    <summary><span class="ico">🛡️</span> Windows dice «Windows protegió su PC» al abrir el launcher</summary>
+    <summary>Windows dice «Windows protegió su PC» al abrir el lanzador</summary>
     <div class="cuerpo">
-      <p>Es normal: el launcher no está firmado (firmar programas cuesta dinero y esto es un proyecto entre amigos).</p>
+      <p>Es normal: el lanzador no está firmado (firmar programas cuesta dinero y esto es un proyecto entre amigos).</p>
       <ol><li>Pulsa <b class="k">Más información</b>.</li><li>Pulsa <b class="k">Ejecutar de todas formas</b>.</li></ol>
       <p>Solo te lo pregunta la primera vez.</p>
     </div>
   </details>
 
   <details>
-    <summary><span class="ico">🦠</span> El antivirus borra el launcher o el juego</summary>
+    <summary>El antivirus borra el lanzador o el juego</summary>
     <div class="cuerpo">
       <p>Algunos antivirus desconfían de programas poco conocidos. Añade una excepción:</p>
       <ol>
         <li>Abre <b class="k">Seguridad de Windows</b> → <b class="k">Protección contra virus y amenazas</b>.</li>
         <li>En «Configuración de antivirus y protección contra amenazas», pulsa <b class="k">Administrar la configuración</b>.</li>
         <li>Baja hasta <b class="k">Exclusiones</b> → <b class="k">Agregar o quitar exclusiones</b> → <b class="k">Agregar una exclusión</b> → <b class="k">Carpeta</b>.</li>
-        <li>Elige la carpeta donde guardaste el launcher (la que contiene <b>Launcher.exe</b> y <b>Metin2Nuevo</b>).</li>
-        <li>Vuelve a abrir el launcher y pulsa <b class="k">Reparar</b> para recuperar lo que se haya borrado.</li>
+        <li>Elige la carpeta donde guardaste el lanzador (la que contiene <b>Launcher.exe</b> y <b>Metin2Nuevo</b>).</li>
+        <li>Vuelve a abrir el lanzador y pulsa <b class="k">Reparar</b> para recuperar lo que se haya borrado.</li>
       </ol>
     </div>
   </details>
 
   <details>
-    <summary><span class="ico">⏳</span> La descarga va muy lenta o se queda parada</summary>
+    <summary>La descarga va muy lenta o se queda parada</summary>
     <div class="cuerpo">
       <ul>
         <li>La primera vez descarga unos 3 GB: puede tardar un rato según tu conexión.</li>
-        <li>Si se queda quieta varios minutos, cierra el launcher y vuelve a abrirlo: sigue por donde iba, no empieza de cero.</li>
-        <li>Si sale <b>«Error: ...»</b> mira arriba en la web si el servidor está <b>EN LÍNEA</b>. Si está apagado, la descarga tampoco funciona: prueba más tarde.</li>
+        <li>Si se queda quieta varios minutos, cierra el lanzador y vuelve a abrirlo: sigue por donde iba, no empieza de cero.</li>
+        <li>Si sale <b>«Error: …»</b> mira arriba en la web si el servidor está <b>EN LÍNEA</b>. Si está apagado, la descarga tampoco funciona: prueba más tarde.</li>
       </ul>
     </div>
   </details>
 
   <details>
-    <summary><span class="ico">🔴</span> El launcher dice «Servidor: APAGADO» o «sin conexión»</summary>
+    <summary>El lanzador dice «Servidor: APAGADO» o «sin conexión»</summary>
     <div class="cuerpo">
       <ul>
         <li><b>APAGADO</b>: el servidor está parado (mantenimiento o reinicio). Espera unos minutos.</li>
-        <li><b>sin conexión</b>: el launcher no llega al servidor. Comprueba tu internet y que el antivirus o el cortafuegos no bloqueen el launcher.</li>
+        <li><b>sin conexión</b>: el lanzador no llega al servidor. Comprueba tu internet y que el antivirus o el cortafuegos no bloqueen el lanzador.</li>
         <li>La portada de la web dice en todo momento si el servidor está en línea y cuántos jugadores hay.</li>
       </ul>
     </div>
   </details>
 
   <details>
-    <summary><span class="ico">🎮</span> Pulso JUGAR y no se abre nada</summary>
+    <summary>Pulso JUGAR y no se abre nada</summary>
     <div class="cuerpo">
       <ol>
         <li>Espera unos segundos: el juego tarda un poco en salir la primera vez.</li>
@@ -94,14 +98,14 @@
   </details>
 
   <details>
-    <summary><span class="ico">📁</span> Sale «No se encuentra Metin2.exe» o «Archivo corrupto»</summary>
+    <summary>Sale «No se encuentra Metin2.exe» o «Archivo corrupto»</summary>
     <div class="cuerpo">
       <p>Falta o se ha dañado un archivo del juego. Cierra todos los clientes y pulsa <b class="k">Reparar</b>. Si el antivirus lo vuelve a borrar, añade la excepción (apartado del antivirus).</p>
     </div>
   </details>
 
   <details>
-    <summary><span class="ico">🔑</span> Se queda en «Conectando» o dice que la cuenta o la contraseña no son correctas</summary>
+    <summary>Se queda en «Conectando» o dice que la cuenta o la contraseña no son correctas</summary>
     <div class="cuerpo">
       <ul>
         <li>Comprueba en la web que el servidor está <b>EN LÍNEA</b>.</li>
@@ -113,7 +117,7 @@
   </details>
 
   <details>
-    <summary><span class="ico">🖥️</span> El juego se ve mal, muy pequeño o va lento</summary>
+    <summary>El juego se ve mal, muy pequeño o va lento</summary>
     <div class="cuerpo">
       <p>Abre <b class="k">Opciones</b> dentro del juego (también está en la pantalla de entrada):</p>
       <ul>
@@ -125,17 +129,18 @@
   </details>
 
   <details>
-    <summary><span class="ico">👥</span> Quiero abrir dos personajes a la vez</summary>
-    <div class="cuerpo"><p>Con el juego abierto, pulsa <b class="k">JUGAR</b> otra vez: se abre otro cliente. El launcher te dice cuántos tienes abiertos.</p></div>
+    <summary>Quiero abrir dos personajes a la vez</summary>
+    <div class="cuerpo"><p>Con el juego abierto, pulsa <b class="k">JUGAR</b> otra vez: se abre otro cliente. El lanzador te dice cuántos tienes abiertos.</p></div>
   </details>
 
   <details>
-    <summary><span class="ico">🔄</span> Me ha echado del juego de repente</summary>
+    <summary>Me ha echado del juego de repente</summary>
     <div class="cuerpo">
       <p>Probablemente fue un reinicio: siempre se avisa antes con un mensaje grande arriba de la pantalla. Espera 2 minutos y vuelve a entrar. Si te pasa a menudo sin aviso, díselo al administrador.</p>
     </div>
   </details>
 
+  <p id="sinres" role="status" hidden>Ningún problema coincide. Prueba con otra palabra.</p>
   <div class="nota">¿No está tu problema? Pregunta en el grupo de amigos e indica qué mensaje exacto sale (una captura de pantalla ayuda mucho).</div>
   <footer>Proyecto privado sin ánimo de lucro, solo para amigos.</footer>
 </main>
@@ -143,13 +148,16 @@
   var q = document.getElementById('q');
   q.addEventListener('input', function () {
     var t = q.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var n = 0;
     document.querySelectorAll('details').forEach(function (d) {
       var txt = d.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       var ok = !t || t.split(/\s+/).some(function (w) { return w.length > 2 && txt.indexOf(w) >= 0; });
       d.style.display = ok ? '' : 'none';
-      d.open = !!t && ok;
+      d.open = !!t && ok; if (ok) n++;
     });
+    document.getElementById('sinres').hidden = n > 0;
   });
 </script>
+<script src="menu.js"></script>
 </body>
 </html>
