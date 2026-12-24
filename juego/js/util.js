@@ -45,3 +45,12 @@ export const guarda = (k, v) => { try { localStorage.setItem('m2.' + k, JSON.str
 export const lee = (k, si) => { try { const s = localStorage.getItem('m2.' + k); return s == null ? si : JSON.parse(s); } catch { return si; } };
 export const numero = n => Math.trunc(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 export function tiempo(s) { s = Math.max(0, Math.floor(s)); const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return d > 0 ? `${d} d ${h} h` : h > 0 ? `${h} h ${m} min` : m > 0 ? `${m}:${String(s % 60).padStart(2, '0')}` : s + ' s'; }
+
+/// Red de seguridad del bucle: si una pieza falla, se apunta y el resto del fotograma sigue. Antes, un solo error dejaba la imagen congelada para siempre.
+const fallos = new Map(); let cartel = null;
+export function fallo(n, e) {
+  const l = String(e?.stack || '').split('\n').map(x => x.trim().replace(/^at /, '').replace(/https?:\S*\/([\w.]+)(\?[^:\s)]*)?/g, '$1')).filter(x => x && !x.includes(e?.message || '\0')).slice(0, 3).join(' < '), k = n + ': ' + (e?.message || e) + ' @ ' + l, v = (fallos.get(k) || 0) + 1; if (fallos.size > 30 && v === 1) return; fallos.set(k, v); if (v > 1) return; console.warn('fallo', k);
+  if (!cartel) { cartel = document.createElement('div'); cartel.style.cssText = 'position:fixed;left:50%;bottom:2px;transform:translateX(-50%);max-width:62vw;z-index:99;font:10px/1.25 monospace;color:#ffb0a0;background:rgba(0,0,0,.72);padding:3px 6px;pointer-events:none;word-break:break-all'; document.body.append(cartel); } cartel.textContent = [...fallos.keys()].slice(-3).join('  ||  ').slice(0, 520); cartel.style.display = ''; clearTimeout(cartel.t); cartel.t = setTimeout(() => cartel.style.display = 'none', 25000);
+}
+export const salva = (n, f) => { try { return f(); } catch (e) { fallo(n, e); } };
+export const listaFallos = () => [...fallos];

@@ -1,5 +1,5 @@
 // Enemigos en grupo: todos los del mismo cuerpo y textura salen en una sola orden de dibujo, cada uno con su postura.
-import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=4358615c2d'; import { ahora } from './util.js?v=4358615c2d';
+import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=32a4168825'; import { ahora, fallo } from './util.js?v=32a4168825';
 const bancos = new Map(), lotes = new Map(); let esc = null, cuadro = 0, grado = 0;
 /// Posturas de todos los que comparten esqueleto: una fila de la textura por enemigo.
 class Banco {
@@ -35,8 +35,8 @@ export function sale(C) { if (!C.enTurba) return; C.enTurba = false; for (const 
 /// Cada cuadro: reparte los enemigos visibles entre los lotes.
 const mP = new T.Matrix4(); export function junta(escena, ls, suelo, pinta, obj, dedo) {
   esc = escena; cuadro++; grado = pinta.grado; /* los de primera fila, con todo el detalle; el resto, con el cuerpo ligero */ let finos = dedo ? [16, 10, 6, 3][grado] : [1e9, 40, 20, 8][grado]; for (const l of ls) for (const a of l) {
-    const C = a.C; if (!C) continue; if (!vale(a)) { if (C.enTurba) { sale(C); for (const p of C.pieles) p.vuelca(); for (const p of C.piezas) C.g.add(p); if (!a.fuera) esc.add(a.g); } continue; } if (!C.enTurba) { entra(C); /* ya no tiene nada propio que dibujar: fuera del arbol de la escena, que se recorre entero cada vez */ a.g.removeFromParent(); }
-    if (!a.g.visible || !a.vis && a.dist > 16) continue; const fino = a.vid === obj || a.alto > 4 || a.dist < 14 && finos-- > 0; for (const p of C.piezas) { const li = fino ? null : ligera(p.geometry), k = li ? p.lote + 'l' : p.lote; let o = lotes.get(k); if (!o) lotes.set(k, o = new Lote(p, p.piel.banco, li)); o.mete(C.g.matrixWorld, p.piel.fila, a, p.material.u.uTapa.value); }
+    const C = a.C; if (!C) continue; try { if (!vale(a)) { if (C.enTurba) { sale(C); for (const p of C.pieles) p.vuelca(); for (const p of C.piezas) C.g.add(p); if (!a.fuera) esc.add(a.g); } continue; } if (!C.enTurba) { entra(C); /* ya no tiene nada propio que dibujar: fuera del arbol de la escena, que se recorre entero cada vez */ a.g.removeFromParent(); }
+    if (!a.g.visible || !a.vis && a.dist > 16) continue; const fino = a.vid === obj || a.alto > 4 || a.dist < 14 && finos-- > 0; for (const p of C.piezas) { const li = fino ? null : ligera(p.geometry), k = li ? p.lote + 'l' : p.lote; let o = lotes.get(k); if (!o) lotes.set(k, o = new Lote(p, p.piel.banco, li)); o.mete(C.g.matrixWorld, p.piel.fila, a, p.material.u.uTapa.value); } } catch (x) { fallo('grupo ' + a.raza, x); }
   }
   for (const s of suelo) { if (!s.c || !s.g.visible) continue; s.g.updateMatrix(); s.c.updateMatrix(); mP.multiplyMatrices(s.g.matrix, s.c.matrix); for (const p of s.pz) { const k = 's' + p.geometry.uuid + p.material.map.uuid; let o = lotes.get(k); if (!o) lotes.set(k, o = new Lote(p, null)); o.mete(mP); } }
   /* las posturas suben antes de empezar a dibujar: hacerlo a medias obliga al movil a partir el dibujo en trozos */ for (const b of bancos.values()) if (b.v !== b.u.value.version) { pinta.r.initTexture(b.u.value); b.v = b.u.value.version; }

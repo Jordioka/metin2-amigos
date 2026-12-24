@@ -1,14 +1,14 @@
 // El pintor: tamano de pantalla, resplandor y tono final.
-import { Pan } from './pantalla.js?v=4358615c2d';
+import { Pan } from './pantalla.js?v=32a4168825';
 import * as T from '../lib/three.module.js';
-import { ponCalidad, cal } from './ajustes.js?v=4358615c2d';
-import { ponAniso } from './recursos.js?v=4358615c2d';
+import { ponCalidad, cal } from './ajustes.js?v=32a4168825';
+import { ponAniso } from './recursos.js?v=32a4168825';
 const VS = 'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 export class Pinta {
   constructor(lienzo) {
     const r = this.r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance', stencil: false }); ponCalidad(r.getContext()); ponAniso(Math.min(r.capabilities.getMaxAnisotropy(), cal.suelo > 256 ? 8 : 4)); r.shadowMap.enabled = cal.sombra > 0; r.shadowMap.type = T.PCFShadowMap; r.info.autoReset = false; this.escala = 1; this.gr = 0; this.previo = 0; this.cu = { j: 0, d: 0, p: 0 };
     this.esc = new T.Scene(); this.esc.matrixWorldAutoUpdate = true; this.cam = new T.PerspectiveCamera(58, 1, .15, 2600); this.directo = !cal.brillo; r.toneMapping = this.directo ? T.ACESFilmicToneMapping : T.NoToneMapping; if (!this.directo) this.monta(); this.mide(); addEventListener('resize', () => this.mide()); addEventListener('orientationchange', () => setTimeout(() => this.mide(), 200));
-    lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 800); });
+    lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); /* sin quitar el aviso de salir, el movil se quedaba sin recargar */ this.perdido = true; setTimeout(() => location.reload(), 800); });
   }
   /// Lo medido o lo previsto por el tamano del grupo (movil), lo que sea mas.
   get grado() { return Math.max(this.gr, this.previo); }
