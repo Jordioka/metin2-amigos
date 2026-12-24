@@ -1,6 +1,6 @@
 // Piezas de la interfaz: ventanas, casillas, rejillas, arrastrar y soltar (raton y dedo), fichas flotantes y preguntas.
-import { Pan } from './pantalla.js?v=bf904303b8';
-import { cla, numero, tiempo, guarda, lee } from './util.js?v=bf904303b8'; import { op } from './ajustes.js?v=bf904303b8'; import * as So from './sonido.js?v=bf904303b8'; import { Obj, Nombre, IcoObj, icono, T, Tx, D } from './datos.js?v=bf904303b8';
+import { Pan } from './pantalla.js?v=cb20792764';
+import { cla, numero, tiempo, guarda, lee } from './util.js?v=cb20792764'; import { op } from './ajustes.js?v=cb20792764'; import * as So from './sonido.js?v=cb20792764'; import { Obj, Nombre, IcoObj, icono, T, Tx, D } from './datos.js?v=cb20792764';
 export const $ = document.getElementById.bind(document); export const capa = document.getElementById('iu');
 export function h(q, o, ...c) { const [t, ...cl] = q.split('.'), e = document.createElement(t || 'div'); if (cl.length) e.className = cl.join(' '); if (o && (typeof o !== 'object' || o.nodeType || Array.isArray(o))) { c.unshift(o); o = null; } for (const k in o) { const v = o[k]; if (v === undefined || v === null) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'style') e.style.cssText = v; else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); } mete(e, c); return e; }
 export const mete = (e, c) => { for (const x of c.flat(3)) if (x !== null && x !== undefined && x !== false) e.append(x.nodeType ? x : String(x)); return e; }; export const vacia = (e, ...c) => { e.replaceChildren(); return mete(e, c); };
