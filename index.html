@@ -100,7 +100,7 @@
 <body>
 <nav class="barra" aria-label="Principal">
   <a class="marca" href="index.html">METIN2 <i>AMIGOS</i></a>
-  <div class="enlaces"><a href="#jugar">Jugar</a><a href="#novedades">Novedades</a><a href="#clasificacion">Clasificación</a><a href="wiki.html">Guía</a><a href="ayuda.html">Ayuda</a></div>
+  <div class="enlaces"><a href="#jugar">Jugar</a><a href="#navegador">Jugar en la web</a><a href="#novedades">Novedades</a><a href="#clasificacion">Clasificación</a><a href="wiki.html">Guía</a><a href="ayuda.html">Ayuda</a></div>
 </nav>
 
 <header class="portada">
@@ -108,6 +108,7 @@
   <p class="lema">El Metin2 de siempre, en un juego hecho de nuevo: gráficos actuales, clima que cambia y mazmorras propias. Un servidor privado para jugar entre amigos.</p>
   <div class="acciones">
     <a class="btn fuerte" id="dl" href="https://github.com/Jordioka/metin2-amigos/releases/latest/download/Launcher.exe">Descargar el juego</a>
+    <a class="btn suave" href="juego/">Jugar en el navegador</a>
     <a class="btn suave" href="#cuenta">Crear cuenta</a>
   </div>
   <div class="vivo">
@@ -167,6 +168,23 @@
         <div class="msg" id="regMsg" role="status"></div>
       </form>
     </div>
+  </div>
+</section>
+
+<section class="tramo" id="navegador">
+  <div class="empezar">
+    <div class="cab">
+      <h2>Juega en el navegador</h2>
+      <p class="entrada">Sin instalar nada, desde el móvil o el PC. Es el mismo servidor: entras con tu cuenta y tus personajes.</p>
+      <a class="btn fuerte" href="juego/">Jugar en el navegador</a>
+      <div class="status" style="margin-top:18px"><span class="dot" id="webDot"></span><span id="webTxt">Comprobando el juego web...</span></div>
+    </div>
+    <ol class="pasos">
+      <li><b>En el móvil, ponlo en horizontal</b><span>La primera vez descarga unos 25 MB, mejor con wifi.</span></li>
+      <li><b>iPhone a pantalla completa</b><span>Ábrelo en Safari, pulsa Compartir y «Añadir a pantalla de inicio». Entra siempre desde ese icono.</span></li>
+      <li><b>Android</b><span>Ábrelo en Chrome: al entrar se pone solo a pantalla completa.</span></li>
+      <li><b>¿Va a tirones?</b><span>En Opciones, baja un nivel la «Calidad gráfica». En PC, el juego instalado se ve mejor.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -426,8 +444,16 @@ document.querySelectorAll(".pest button").forEach(function (b) {
       .catch(function () { rankMessage('No se pudo cargar el ranking (servidor sin conexión).'); fill('empBody', [], 'Servidor sin conexión.'); fill('firstBody', [], 'Servidor sin conexión.'); fill('guildBody', [], 'Servidor sin conexión.', true); });
   }
 
+  function webJuego(u) {
+    var d = document.getElementById("webDot"), t = document.getElementById("webTxt");
+    function pon(s, c) { t.textContent = s; d.style.background = c; }
+    if (!u) return pon("El juego web está apagado ahora mismo.", "var(--bad)");
+    fetch(u + "/estado", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (e) { pon("Juego web encendido · " + e.jugando + (e.jugando === 1 ? " jugador" : " jugadores"), "var(--ok)"); }).catch(function () { pon("El juego web está apagado ahora mismo.", "var(--bad)"); });
+  }
+
   loadConfig(0).then(function (cfg) {
     base = String(cfg.base_url || '').replace(/\/+$/, '');
+    webJuego(cfg.juego_url);
     checkStatus();
     loadRanking();
     loadMazmorras();

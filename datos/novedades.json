@@ -1,4 +1,9 @@
 [
+  {"fecha": "2026-12-24", "titulo": "Juega desde el navegador", "puntos": [
+    "El juego se puede abrir en el móvil o el PC sin instalar nada, con tu cuenta y tus personajes: apartado «Jugar en la web».",
+    "En el móvil se juega en horizontal, con palanca y botones para el dedo.",
+    "Es la primera versión: si algo falla, dilo."
+  ]},
   {"fecha": "2026-12-24", "titulo": "Experiencia, drop, Biólogo y mazmorras", "puntos": [
     "Experiencia fija en x10 para todos los niveles; el drop base baja a x5 (x10 en el evento de fin de semana).",
     "Al revivir tienes 5 segundos de inmunidad, aunque ataques.",
