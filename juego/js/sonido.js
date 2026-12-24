@@ -1,9 +1,9 @@
 // Sonido en su sitio y musica con cambio suave. El navegador solo deja sonar tras el primer toque.
 import { una, trae, V, BASE } from './util.js'; import { op } from './ajustes.js';
 let ctx = null, sal = null; const ult = new Map(), bufs = new Map(); export const oido = { x: 0, y: 0, z: 0, dx: 1, dz: 0 };
-export function despierta() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); sal = ctx.createGain(); const c = ctx.createDynamicsCompressor(); sal.connect(c); c.connect(ctx.destination); volumenes(); } catch { return; } } if (ctx.state !== 'running') ctx.resume(); if (pend) { const [f, v] = pend; pend = null; musica(f, v); } else if (mus?.paused && cual) mus.play().catch(() => { }); }
-for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, despierta, { passive: true });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { ctx?.suspend(); mus?.pause(); } else { ctx?.resume(); if (cual) mus?.play().catch(() => { }); } });
+export function despierta() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); sal = ctx.createGain(); const c = ctx.createDynamicsCompressor(); sal.connect(c); c.connect(ctx.destination); volumenes(); } catch { return; } } if (ctx.state !== 'running') ctx.resume(); enciende(); }
+for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, despierta, { passive: true, capture: true });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { ctx?.suspend(); mus.pause(); } else { ctx?.resume(); if (puesta && !plan) mus.play().catch(() => { }); } });
 const url = f => f.toLowerCase().replace(/\\/g, '/').replace(/^d:\//, '').replace(/[ #+%&]/g, '_').replace(/\.(wav|mp3)$/, '');
 async function pista(f) { f = url(f); if (bufs.has(f)) return bufs.get(f); const b = await una('s|' + f, async () => { const d = await trae('s/' + f + '.mp3'); return d && ctx ? await ctx.decodeAudioData(d) : null; }).catch(() => null); if (bufs.size > 260) bufs.delete(bufs.keys().next().value); if (b) bufs.set(f, b); return b; }
 function repite(f) { const t = performance.now(); if (t - (ult.get(f) || -99) < 60) return true; ult.set(f, t); return false; }
@@ -12,12 +12,24 @@ export async function plano(f, vol = 1) { if (!ctx || op.efectos <= 0 || repite(
 const lado = (x, z) => { const dx = x - oido.x, dz = z - oido.z, l = Math.hypot(dx, dz) || 1; return Math.max(-.85, Math.min(.85, (dx * oido.dx + dz * oido.dz) / l * Math.min(1, l / 6))); };
 const caida = d => d > 45 ? 0 : Math.min(1, 7 / Math.max(7, d)) * (1 - Math.pow(d / 45, 4));
 export async function en(f, p, vol = 1, tono = 1, encima = false) { if (!f || !ctx || op.efectos <= 0) return; const d = Math.hypot(p.x - oido.x, p.y - oido.y, p.z - oido.z); if (d > 45 || !encima && repite(f)) return; const b = await pista(f); if (b) toca(b, vol * caida(d), tono, lado(p.x, p.z)); }
-let mus = null, cual = '', pend = null, volM = 1, tm = 0;
-export function volumenes() { if (sal) sal.gain.value = op.efectos; if (mus) { mus.volume = Math.min(1, op.musica * volM); mus.muted = op.musica <= 0; } }
-/// Musica del mapa: un elemento de audio para que no haya que descargarla entera.
+/// Musica: un solo reproductor para todas las canciones, porque el iPhone solo deja sonar al que se encendio con un toque.
+/// cual: la que se ha pedido; puesta: la cargada (otra si la pedida no existe); suena: si de verdad esta sonando.
+/// Si aun asi el movil no lo enciende, la cancion va por el mismo camino que los efectos (plan: fuente y volumen propios).
+const mus = new Audio(); let cual = '', puesta = '', suena = false, volM = 1, tm = 0, plan = null, espera = 0; mus.loop = true; mus.preload = 'auto';
+mus.addEventListener('playing', () => suena = true); mus.addEventListener('pause', () => suena = false); mus.addEventListener('error', () => { suena = false; if (puesta && puesta !== 'm2bg') carga('m2bg'); });
+const alto = () => Math.min(1, Math.max(0, op.musica * volM)), pon = v => { if (plan) plan.g.gain.value = v; else mus.volume = v; };
+export function volumenes() { if (sal) sal.gain.value = op.efectos; clearInterval(tm); pon(alto()); mus.muted = op.musica <= 0; }
+function sube(de, a, fin) { clearInterval(tm); let k = 0; pon(de); tm = setInterval(() => { k = Math.min(1, k + .08); pon(de + (a - de) * k); if (k >= 1) { clearInterval(tm); fin?.(); } }, 60); }
+function carga(f) { puesta = f; suena = false; if (plan) { porEfectos(f); return; } if (!f) { mus.pause(); return; } mus.src = BASE + 'r/bgm/' + encodeURIComponent(f) + '.mp3?v=' + V; mus.muted = op.musica <= 0; mus.play().catch(() => { }); sube(0, alto()); }
+async function porEfectos(f) {
+  if (!plan) { plan = { g: ctx.createGain(), s: null }; plan.g.connect(ctx.destination); mus.pause(); } plan.s?.stop(); plan.s = null; if (!f) return; const d = await trae('bgm/' + f + '.mp3').catch(() => null); if (puesta !== f) return; if (!d) { if (f !== 'm2bg') carga('m2bg'); return; }
+  const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, b = await new O(1, 1, 24000).decodeAudioData(d).catch(() => null); if (!b || puesta !== f || plan.s) return; const s = plan.s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(plan.g); s.start(); suena = true; sube(0, alto());
+}
+/// En cada toque, mientras no suene: volver a encenderla.
+function enciende() { if (!cual || suena || plan) return; if (puesta) mus.play().catch(() => { }); else carga(cual); clearTimeout(espera); espera = setTimeout(() => { if (!suena && !plan && puesta && mus.paused && !document.hidden) porEfectos(puesta); }, 2500); }
 export function musica(f, vol = 1) {
-  f = f ? f.replace(/\\/g, '/').split('/').pop().toLowerCase().replace(/\.mp3$/, '') : ''; volM = vol; if (f === cual && mus) { volumenes(); if (mus.paused) mus.play().catch(() => { }); return; } if (!ctx) { pend = [f, vol]; cual = ''; return; } cual = f; const v = mus; mus = null; if (v) { let k = v.volume; const t = setInterval(() => { k -= .04; if (k <= 0) { clearInterval(t); v.pause(); v.src = ''; } else v.volume = k; }, 60); } if (!f) return;
-  const m = mus = new Audio(BASE + 'r/bgm/' + encodeURIComponent(f) + '.mp3?v=' + V); m.loop = true; m.volume = 0; m.muted = op.musica <= 0; m.onerror = () => { if (mus === m && f !== 'm2bg') { mus = null; cual = ''; musica('m2bg', vol); } }; m.play().catch(() => { pend = [f, vol]; }); let k = 0; clearInterval(tm); tm = setInterval(() => { k += .05; if (mus !== m || k >= 1) { clearInterval(tm); if (mus === m) volumenes(); return; } m.volume = Math.min(1, op.musica * volM) * k * k; }, 60);
+  f = f ? f.replace(/\\/g, '/').split('/').pop().toLowerCase().replace(/\.mp3$/, '') : ''; volM = vol; if (f === cual) { if (ctx) volumenes(); return; } cual = f; if (!ctx) return;
+  if (suena) sube(alto(), 0, () => carga(cual)); else { carga(f); enciende(); }
 }
 /// Sonidos propios de cada mapa: agua, pajaros, fuego...
 export class Ambiente {
