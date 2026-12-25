@@ -1,5 +1,5 @@
 // Enemigos en grupo: todos los del mismo cuerpo y textura salen en una sola orden de dibujo, cada uno con su postura.
-import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=827a34e356'; import { ahora, fallo } from './util.js?v=827a34e356';
+import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=276f582e31'; import { ahora, fallo } from './util.js?v=276f582e31';
 const bancos = new Map(), lotes = new Map(); let esc = null, cuadro = 0, grado = 0;
 /// Posturas de todos los que comparten esqueleto: una fila de la textura por enemigo.
 class Banco {

@@ -1,4 +1,11 @@
 [
+  {"fecha": "2026-12-25", "titulo": "Mazmorras antiguas renovadas y más rendimiento", "puntos": [
+    "La Mazmorra de los Monos, la de las Arañas, la Torre del Demonio, la Gruta del Exilio, la Catacumba del Diablo y la mazmorra de hielo estrenan braseros y antorchas encendidos, suelos empedrados, charcos, telarañas, huesos y restos junto a los muros.",
+    "Los monstruos y personajes tienen formas más redondeadas en PC: se notan menos las esquinas.",
+    "PC: el juego va entre un 8 y un 20 % más rápido con la misma calidad de imagen.",
+    "Navegador en móvil: bastante más fluido al pasear y algo más en combate. Los objetos que se cruzan delante de la cámara ya no tapan al personaje.",
+    "Navegador: los árboles y el suelo tienen más volumen."
+  ]},
   {"fecha": "2026-12-25", "titulo": "Combate más limpio y móvil más fluido", "puntos": [
     "Números de daño más pequeños, sobre todo en el móvil. Con muchos enemigos, los golpes se suman en una sola cifra junto a tu personaje en vez de tapar la pantalla.",
     "Navegador en móvil: el juego va bastante más fluido, sobre todo en peleas grandes.",
