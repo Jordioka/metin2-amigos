@@ -1,8 +1,8 @@
 // Manejo del personaje propio: andar, pelear, habilidades, recoger y hablar. Sirve igual para teclado, raton y dedos.
-import { Pan } from './pantalla.js?v=f5a9543f7c';
+import { Pan } from './pantalla.js?v=f6bf081fb1';
 import * as T from '../lib/three.module.js';
-import { cla, ahora, angulo, PI, dis } from './util.js?v=f5a9543f7c'; import { op } from './ajustes.js?v=f5a9543f7c'; import { crea, mat } from './efectos.js?v=f5a9543f7c'; import * as He from './hechizos.js?v=f5a9543f7c'; import * as So from './sonido.js?v=f5a9543f7c'; import { SALTO, M_, NPC, PIEDRA, TRANS, JUG, adelantaHabs } from './actor.js?v=f5a9543f7c';
-import { D, Obj, claseDe, T as Tt, hayT, cuenta, Poder, NomHab } from './datos.js?v=f5a9543f7c'; import { Pa, manda, Toca, Avisa, Puesto, valor, nivelHab, gradoHab, En_, cuantos } from './red.js?v=f5a9543f7c';
+import { cla, ahora, angulo, PI, dis } from './util.js?v=f6bf081fb1'; import { op } from './ajustes.js?v=f6bf081fb1'; import { crea, mat } from './efectos.js?v=f6bf081fb1'; import * as He from './hechizos.js?v=f6bf081fb1'; import * as So from './sonido.js?v=f6bf081fb1'; import { SALTO, M_, NPC, PIEDRA, TRANS, JUG, adelantaHabs } from './actor.js?v=f6bf081fb1';
+import { D, Obj, claseDe, T as Tt, hayT, cuenta, Poder, NomHab } from './datos.js?v=f6bf081fb1'; import { Pa, manda, Toca, Avisa, Puesto, valor, nivelHab, gradoHab, En_, cuantos } from './red.js?v=f6bf081fb1';
 const dispara = new Set([20, 35, 46, 47, 48, 50, 66, 76, 78, 80, 81, 91, 106, 107, 108, 139]), ARMAS = ['SWORD', 'DAGGER', 'BOW', 'TWO_HANDED', 'BELL', 'FAN']; const h2 = Math.hypot; const P2 = p => [+p.x.toFixed(3), +p.z.toFixed(3)];
 export class Mando {
   constructor(E) { this.E = E; E.man = this; this.teclas = new Set(); this.palanca = { x: 0, y: 0 }; this.pega = false; this.bloqueado = false; this.raton = null; this.encima = 0; this.encimaS = false; this.apuntado = 0; this.celdas = new Map(); this.ray = new T.Vector3(); this.tHab = 0; this.tRec = 0; this.finCombo = 0; this.botT = 0; this.olvida(); }

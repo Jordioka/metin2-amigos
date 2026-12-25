@@ -1,7 +1,7 @@
 // Personajes, monstruos y PNJ: cuerpo, ropa, armas, movimientos, afectos y golpes.
-import * as T from '../lib/three.module.js'; import { Gig } from './gigantes.js?v=f5a9543f7c';
-import { json, una, terco, cla, azn, az, angulo, PI, ahora } from './util.js?v=f5a9543f7c'; import { malla, anim, Esqueleto, Piel, tex, sueltaTex } from './recursos.js?v=f5a9543f7c'; import { matPersona } from './sombras.js?v=f5a9543f7c'; import { cal, op } from './ajustes.js?v=f5a9543f7c';
-import { crea, Cinta, adelanta, FX, mezcla, FIN } from './efectos.js?v=f5a9543f7c'; import * as He from './hechizos.js?v=f5a9543f7c'; import * as So from './sonido.js?v=f5a9543f7c'; import { sale } from './turba.js?v=f5a9543f7c'; import { Pa } from './red.js?v=f5a9543f7c'; import { Obj, claseDe, D } from './datos.js?v=f5a9543f7c'; import { G } from './sombras.js?v=f5a9543f7c';
+import * as T from '../lib/three.module.js'; import { Gig } from './gigantes.js?v=f6bf081fb1';
+import { json, una, terco, cla, azn, az, angulo, PI, ahora } from './util.js?v=f6bf081fb1'; import { malla, anim, Esqueleto, Piel, tex, sueltaTex } from './recursos.js?v=f6bf081fb1'; import { matPersona } from './sombras.js?v=f6bf081fb1'; import { cal, op } from './ajustes.js?v=f6bf081fb1';
+import { crea, Cinta, adelanta, FX, mezcla, FIN } from './efectos.js?v=f6bf081fb1'; import * as He from './hechizos.js?v=f6bf081fb1'; import * as So from './sonido.js?v=f6bf081fb1'; import { sale } from './turba.js?v=f6bf081fb1'; import { Pa } from './red.js?v=f6bf081fb1'; import { Obj, claseDe, D } from './datos.js?v=f6bf081fb1'; import { G } from './sombras.js?v=f6bf081fb1';
 /// Relieve y aspereza propios de la textura (solo con calidad alta).
 const conRel = /^ymir_work\/(monster2?|npc2?|pc2?|item|guild)\/(?!.*\/dragoon\/)/; function ponRelieve(m, n, t) { if (cal.normal) { if (n) { if (!m.recorte) m.normalMap = tex('t/' + n, { color: false }); } else if (conRel.test(t)) m.normalMap = tex('t/' + t + '_rel', { color: false }); } return m; }
 export const M_ = 0, NPC = 1, PIEDRA = 2, PASO = 3, PUERTA = 4, EDIF = 5, JUG = 6, TRANS = 7, CAB = 8, VIAJE = 9; const Y = 'ymir_work/';
@@ -18,6 +18,8 @@ export function mov(R, modo, tipo, var_ = true) {
 const base = f => (f || '').split('/').pop(); const mA = new T.Matrix4(), mB = new T.Matrix4(), vA = new T.Vector3(), qA = new T.Quaternion(), eA = new T.Euler(), uno = new T.Vector3(1, 1, 1);
 export async function mallaDe(c) { return c[0] === '=' ? malla('m/' + c.slice(1)) : malla('h/' + c); }
 /// Cuerpo animado: esqueleto, piel, pelo, casco, arma y mezcla de movimientos.
+/// Quien juega se ve a traves de lo que lo tape: contorno dorado solo donde hay algo bastante mas cerca de la camara.
+let mSil; const silueta = () => mSil ||= new T.ShaderMaterial({ transparent: true, depthWrite: false, depthFunc: T.GreaterDepth, vertexShader: '#include <common>\n#include <skinning_pars_vertex>\nvarying vec3 vN,vV;void main(){\n#include <skinbase_vertex>\n#include <beginnormal_vertex>\n#include <skinnormal_vertex>\n#include <begin_vertex>\n#include <skinning_vertex>\nvec3 v=(modelViewMatrix*vec4(transformed,1.0)).xyz;vN=normalMatrix*objectNormal;vV=-v;v*=1.0-0.9/max(length(v),1.0);gl_Position=projectionMatrix*vec4(v,1.0);}', fragmentShader: 'varying vec3 vN,vV;void main(){float r=1.0-clamp(dot(normalize(vN),normalize(vV)),0.0,1.0);gl_FragColor=vec4(mix(vec3(0.42,0.20,0.035),vec3(0.85,0.50,0.15),r),0.2+0.65*smoothstep(0.35,0.95,r));\n#include <colorspace_fragment>\n}' });
 export class Cuerpo {
   constructor() { this.g = new T.Group(); this.g.matrixAutoUpdate = false; this.piezas = []; this.armas = []; this.esq = null; this.R = null; this.alto = 1.8; this.e = 1; this.an = null; this.vieja = null; this.mT = 1; this.mD = 0; this.ritmo = 1; this.vuelta = 0; this.visible = true; }
   async monta(rz, forma, pelo, casco) {
@@ -31,6 +33,7 @@ export class Cuerpo {
       if (piel && s.geo.attributes.skinIndex) { x = new T.SkinnedMesh(s.geo, mt); x.bindMode = 'detached'; x.skeleton = piel; x.boundingSphere = m.esf.clone(); x.boundingSphere.radius = Math.max(m.esf.radius * 1.35, pc ? 1.9 : 0) + .2; } else x = new T.Mesh(s.geo, mt); x.castShadow = x.receiveShadow = true; x.matrixAutoUpdate = false; x.piel = piel; this.g.add(x); this.piezas.push(x);
     }); if (piel) (this.pieles ||= []).push(piel);
   }
+  silueta(si) { for (const l of [this.piezas, this.armas]) for (const x of l) { if (si && !x.sil) { let s; if (x.isSkinnedMesh) { s = new T.SkinnedMesh(x.geometry, silueta()); s.bindMode = 'detached'; s.skeleton = x.skeleton; s.bindMatrix = x.bindMatrix; s.bindMatrixInverse = x.bindMatrixInverse; s.boundingSphere = x.boundingSphere; s.boundingBox = x.boundingBox; } else s = new T.Mesh(x.geometry, silueta()); s.matrixAutoUpdate = s.matrixWorldAutoUpdate = false; s.matrixWorld = x.matrixWorld; s.frustumCulled = false; s.renderOrder = 40; x.add(x.sil = s); } if (x.sil) x.sil.visible = si; } }
   suelta(l) { for (const x of l) { x.removeFromParent(); sueltaTex(x.material.map); if (x.material.normalMap) sueltaTex(x.material.normalMap); x.material.dispose(); } }
   quita() { sale(this); this.suelta(this.piezas); this.suelta(this.armas); for (const p of this.pieles || []) p.dispose(); this.pieles = []; this.piezas = []; this.armas = []; this.hoja = null; }
   hueso(n) { const N = this.esq?.nom; if (!N || !n) return -1; if (n === 'PART_WEAPON' || n === 'equip_right_hand' || n === 'equip_right' && !N.has(n)) n = N.has('equip_right_hand') ? 'equip_right_hand' : 'equip_right'; else if (n === 'PART_WEAPON_LEFT') n = 'equip_left'; return N.get(n) ?? -1; }
@@ -108,6 +111,7 @@ export class Actor {
     let dt = dd; if (this.borrando) { this.dis += dt * (this.muerto ? .9 : 2.2); this.C?.param({ uDis: this.dis }); this.cab?.param({ uDis: this.dis }); if (this.dis >= 1) this.fin(); return; } if (!this.listo) { this.g.updateMatrix(); this.g.matrixWorld.copy(this.g.matrix); return; }
     if (this.C.e > 1.2 && !this.esYo && yo) { const q = Math.hypot(cam.x - yo.pos.x, cam.y - yo.pos.y - 1, cam.z - yo.pos.z) * .86, t = !G.cine && cam.distanceTo(this.pos) < q + 6; if (t || this.tapaba) this.C.param({ uTapa: t ? q : 0 }); this.tapaba = t; }
     { const d = this.dv, h = Math.min(dt, .02); if (d.x || d.z || d.vx || d.vz) { d.vx += (-d.x * 260 - d.vx * 20) * h; d.vz += (-d.z * 260 - d.vz * 20) * h; d.x += d.vx * h; d.z += d.vz * h; if (d.x * d.x + d.z * d.z + (d.vx * d.vx + d.vz * d.vz) * .001 < 1e-6) d.x = d.z = d.vx = d.vz = 0; } }
+    if (this.esYo) this.C.silueta(!G.cine && !this.muerto);
     if (this.golpe > 0) { this.golpe = Math.max(0, this.golpe - dd * 7 * .5); this.C.param({ uGolpe: this.golpe * (this.alto > 3 ? .45 : 1) }); } this.guinada += angulo(this.meta - this.guinada) * (1 - Math.exp(-14 * dt)); this.frente.set(Math.sin(this.guinada), 0, Math.cos(this.guinada)); this.g.rotation.y = this.guinada; if (this.emp) { const e = this.emp, a = 1 - Math.pow(1 - Math.min(1, e.t / .18), 3); e.t += dd; const b = 1 - Math.pow(1 - Math.min(1, e.t / .18), 3); this.avanza(e.x * (b - a), e.z * (b - a)); if (e.t >= .18) this.emp = null; }
     if (!this.muerto) this.vive(dt, yo); this.pinta(dd);
   }
