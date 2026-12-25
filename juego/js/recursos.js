@@ -1,7 +1,7 @@
 // Mallas, texturas y animaciones en el formato ligero que saca juego/src/Web/Vuelca.cs.
 import * as T from '../lib/three.module.js';
-import { trae, una, cla, terco } from './util.js?v=276f582e31';
-import { cal } from './ajustes.js?v=276f582e31';
+import { trae, una, cla, terco } from './util.js?v=b50e0c735a';
+import { cal } from './ajustes.js?v=b50e0c735a';
 
 // ---------- texturas ----------
 const vacia = new OffscreenCanvas(1, 1); { const c = vacia.getContext("2d"); c.fillStyle = "#78746e"; c.fillRect(0, 0, 1, 1); }

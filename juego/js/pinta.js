@@ -1,8 +1,8 @@
 // El pintor: tamano de pantalla, resplandor y tono final.
-import { Pan } from './pantalla.js?v=276f582e31';
+import { Pan } from './pantalla.js?v=b50e0c735a';
 import * as T from '../lib/three.module.js';
-import { ponCalidad, cal } from './ajustes.js?v=276f582e31';
-import { ponAniso } from './recursos.js?v=276f582e31';
+import { ponCalidad, cal } from './ajustes.js?v=b50e0c735a';
+import { ponAniso } from './recursos.js?v=b50e0c735a';
 const VS = 'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 export class Pinta {
   constructor(lienzo) {
