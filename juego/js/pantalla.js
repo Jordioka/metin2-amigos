@@ -1,6 +1,6 @@
 // Medida real de la pantalla. En el iPhone, abierta desde el icono, la pagina se queda corta por abajo
 // lo que mide la barra de estado: ahi manda el tamano del aparato y no innerHeight.
-import { tactil } from './util.js?v=00460cc0db';
+import { tactil } from './util.js?v=9f0444cbe7';
 export const Pan = { an: innerWidth, al: innerHeight, gira: false };
 let girado = null;
 function mide() {

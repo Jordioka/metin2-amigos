@@ -1,5 +1,7 @@
 // Primer paso: averiguar de donde salen los ficheros del juego. Servida por la pasarela, de ella misma;
 // desde la web publica (GitHub Pages), del tunel cuya direccion esta en config.json.
+// Safari anterior a iOS 16.4 no trae OffscreenCanvas: un lienzo normal sirve igual.
+globalThis.OffscreenCanvas ||= function (w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const dice = s => { const e = document.querySelector('#ini span'); if (e) e.textContent = s; };
 const pide = async (u, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { cache: 'no-store', signal: c.signal }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(t); } };
 async function busca() {
