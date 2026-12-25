@@ -1,5 +1,5 @@
 // Tablas del juego, textos en el idioma elegido y formulas.
-import { sumaTextos } from './textos.js?v=b50e0c735a'; import { trae, cla, BASE } from './util.js?v=b50e0c735a'; import { op, guardaOp } from './ajustes.js?v=b50e0c735a';
+import { sumaTextos } from './textos.js?v=ae94f56d13'; import { trae, cla, BASE } from './util.js?v=ae94f56d13'; import { op, guardaOp } from './ajustes.js?v=ae94f56d13';
 export const Idiomas = [['es', 'Español', 'es'], ['en', 'English', 'gb'], ['de', 'Deutsch', 'de'], ['fr', 'Français', 'fr'], ['it', 'Italiano', 'it'], ['pt', 'Português', 'pt'], ['pl', 'Polski', 'pl'], ['ro', 'Română', 'ro'], ['tr', 'Türkçe', 'tr'], ['cz', 'Čeština', 'cz'], ['hu', 'Magyar', 'hu'], ['nl', 'Nederlands', 'nl'], ['dk', 'Dansk', 'dk'], ['gr', 'Ελληνικά', 'gr'], ['ru', 'Русский', 'ru'], ['eu', 'Euskara', 'es']];
 export const D = { obj: {}, bic: {}, hab: {}, afe: {}, emo: [], cara: [], obra: {}, mapas: [], mis: [] }; export let L = { obj: {}, bic: {}, hab: {}, t: {}, tx: {}, mapa: {}, desc: {} };
 export function idiomaPropio() { const l = (navigator.language || 'es').toLowerCase().split('-'), m = { cs: 'cz', da: 'dk', el: 'gr', ca: 'es', gl: 'es' }; const k = m[l[0]] || l[0]; return Idiomas.some(x => x[0] === k) ? k : 'en'; }
