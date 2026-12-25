@@ -1,4 +1,19 @@
 [
+  {"fecha": "2026-12-25", "titulo": "Repaso general del juego", "puntos": [
+    "Mazmorras: las oleadas son mucho más grandes y hay unos minutos más de tiempo. La prueba de la marca cambia: ahora matas a cuatro portadores y sus brasas encienden una pira.",
+    "Bendiciones con efecto claro: +20 % de daño, +25 % de vida o -20 % de daño recibido, y un aura mientras duran.",
+    "PC: adiós a las paradas de hasta 2,5 segundos en la tormenta del Dragón y a un cierre raro al cargar mapas. Ir a un sitio lejano ya no congela el juego.",
+    "La velocidad de ataque vuelve a ser la del juego original, también con muchos enemigos delante.",
+    "Vuelven a salir monstruos y jefes que faltaban en varios mapas, y las misiones del Biólogo ya no sacan dos jefes a la vez.",
+    "Si toca matar, la guía del suelo lleva al enemigo vivo más cercano.",
+    "Ataques de jefe con rocas, rayos, fuego y humo nuevos. En PC, el FSR de AMD se puede quitar en Opciones."
+  ]},
+  {"fecha": "2026-12-25", "titulo": "Mensajes privados", "puntos": [
+    "Cuando te escriben sale un aviso con el nombre y el mensaje, y suena una campanada. Púlsalo para contestar.",
+    "Queda un botón con los mensajes que te faltan por leer, y el título de la ventana dice cuántos son.",
+    "Ya puedes escribir a quien no esté conectado: lo leerá al entrar, con el día y la hora.",
+    "En el móvil, los mensajes ya no desaparecen cuando estás en grupo."
+  ]},
   {"fecha": "2026-12-25", "titulo": "Jefe del día, encargos y grupo", "puntos": [
     "Jefe del día: cada noche, entre las 21:30 y las 22:30, sale un jefe distinto. Cobran todos los que estén cerca cuando cae.",
     "Encargos: tres al día y tres a la semana, con yang, objetos y fichas de mazmorra.",
