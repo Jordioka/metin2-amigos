@@ -1,4 +1,13 @@
 [
+  {"fecha": "2026-12-25", "titulo": "Combate más limpio y móvil más fluido", "puntos": [
+    "Números de daño más pequeños, sobre todo en el móvil. Con muchos enemigos, los golpes se suman en una sola cifra junto a tu personaje en vez de tapar la pantalla.",
+    "Navegador en móvil: el juego va bastante más fluido, sobre todo en peleas grandes.",
+    "Navegador: el suelo de todos los mapas ya usa sus texturas correctas, igual que en PC, y los braseros vuelven a tener llama.",
+    "Las Catacumbas del Segador tienen paredes nuevas con arcos, nichos, sarcófagos y osarios. En la Forja se ve una cordillera con volcanes, y en el Trono del Dragón, picos sobre las nubes.",
+    "La cámara ya no se pega al personaje cuando hay algo detrás y se aleja más con los jefes gigantes.",
+    "El inventario se abre al lado del minimapa, sin taparlo, y los avisos de nivel salen de uno en uno.",
+    "Los huevos de araña revientan al romperlos."
+  ]},
   {"fecha": "2026-12-25", "titulo": "Repaso general del juego", "puntos": [
     "Mazmorras: las oleadas son mucho más grandes y hay unos minutos más de tiempo. La prueba de la marca cambia: ahora matas a cuatro portadores y sus brasas encienden una pira.",
     "Bendiciones con efecto claro: +20 % de daño, +25 % de vida o -20 % de daño recibido, y un aura mientras duran.",

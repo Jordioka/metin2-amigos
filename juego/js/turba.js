@@ -1,5 +1,5 @@
 // Enemigos en grupo: todos los del mismo cuerpo y textura salen en una sola orden de dibujo, cada uno con su postura.
-import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=9f0444cbe7'; import { ahora, fallo } from './util.js?v=9f0444cbe7';
+import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=9838d58719'; import { ahora, fallo } from './util.js?v=9838d58719';
 const bancos = new Map(), lotes = new Map(); let esc = null, cuadro = 0, grado = 0;
 /// Posturas de todos los que comparten esqueleto: una fila de la textura por enemigo.
 class Banco {
@@ -10,13 +10,13 @@ class Banco {
 const HU = 'int fi=int(iF+0.5);ivec4 hi=ivec4(skinIndex+0.5)*3;vec4 hA=vec4(0.0),hB=vec4(0.0),hC=vec4(0.0);for(int k=0;k<4;k++){float p=skinWeight[k];if(p>0.0){hA+=texelFetch(tHu,ivec2(hi[k],fi),0)*p;hB+=texelFetch(tHu,ivec2(hi[k]+1,fi),0)*p;hC+=texelFetch(tHu,ivec2(hi[k]+2,fi),0)*p;}}';
 export const PIEL = { vp: 'uniform highp sampler2D tHu;attribute vec4 skinIndex,skinWeight;attribute float iF;attribute vec3 iE;varying vec3 vE;', nor: '#include <beginnormal_vertex>\n' + HU + 'objectNormal=vec3(dot(hA.xyz,objectNormal),dot(hB.xyz,objectNormal),dot(hC.xyz,objectNormal));vE=iE;', pos: '{vec4 q=vec4(transformed,1.0);transformed=vec3(dot(hA,q),dot(hB,q),dot(hC,q));}' };
 /// Version ligera de un cuerpo para los que no estan en primera fila: los mismos vertices, juntando los que caen en la misma casilla.
-const ligeras = new WeakMap(); function ligera(g) {
-  let r = ligeras.get(g); if (r !== undefined) return r; r = null; const ix = g.index, p = g.attributes.position, h = g.attributes.skinIndex, w = g.attributes.skinWeight, u = g.attributes.uv; if (ix && p && ix.count > 1500) {
-    const b = g.boundingBox, t = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); for (const q of [26, 18]) {
+const ligeras = [new WeakMap(), new WeakMap()]; function ligera(g, lejos = 0) {
+  const L = ligeras[lejos]; let r = L.get(g); if (r !== undefined) return r; r = null; const ix = g.index, p = g.attributes.position, h = g.attributes.skinIndex, w = g.attributes.skinWeight, u = g.attributes.uv; if (ix && p && ix.count > (lejos ? 900 : 1500)) {
+    const b = g.boundingBox, t = Math.max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); for (const q of lejos ? [14, 10] : [26, 18]) {
       const e = t / q, M = new Map(), de = new Uint32Array(p.count); for (let i = 0; i < p.count; i++) { let k = 0; if (h) { let mx = -1; for (let j = 0; j < 4; j++) { const v = w.array[i * 4 + j]; if (v > mx) { mx = v; k = h.array[i * 4 + j]; } } } const c = ((p.getX(i) - b.min.x) / e | 0) + ((p.getY(i) - b.min.y) / e | 0) * 64 + ((p.getZ(i) - b.min.z) / e | 0) * 4096 + k * 262144 + (u ? ((u.getX(i) * 5 & 7) + (u.getY(i) * 5 & 7) * 8) * 67108864 : 0); const x = M.get(c); if (x === undefined) { M.set(c, i); de[i] = i; } else de[i] = x; }
-      const o = []; for (let i = 0; i < ix.count; i += 3) { const x = de[ix.getX(i)], y = de[ix.getX(i + 1)], z = de[ix.getX(i + 2)]; if (x !== y && y !== z && x !== z) o.push(x, y, z); } if (o.length < ix.count * .72) r = new T.BufferAttribute(p.count < 65536 ? new Uint16Array(o) : new Uint32Array(o), 1); if (o.length < ix.count * .4 || o.length < 2400) break;
+      const o = []; for (let i = 0; i < ix.count; i += 3) { const x = de[ix.getX(i)], y = de[ix.getX(i + 1)], z = de[ix.getX(i + 2)]; if (x !== y && y !== z && x !== z) o.push(x, y, z); } if (o.length < ix.count * .72 && o.length > 90) r = new T.BufferAttribute(p.count < 65536 ? new Uint16Array(o) : new Uint32Array(o), 1); if (lejos ? o.length < 1100 : o.length < ix.count * .4 || o.length < 2400) break;
     }
-  } ligeras.set(g, r); return r;
+  } if (!r && lejos) r = ligera(g); L.set(g, r); return r;
 }
 class Lote {
   constructor(p, banco, li) {
@@ -36,7 +36,7 @@ export function sale(C) { if (!C.enTurba) return; C.enTurba = false; for (const 
 const mP = new T.Matrix4(); export function junta(escena, ls, suelo, pinta, obj, dedo) {
   esc = escena; cuadro++; grado = pinta.grado; /* los de primera fila, con todo el detalle; el resto, con el cuerpo ligero */ let finos = dedo ? [16, 10, 6, 3][grado] : [1e9, 40, 20, 8][grado]; for (const l of ls) for (const a of l) {
     const C = a.C; if (!C) continue; try { if (!vale(a)) { if (C.enTurba) { sale(C); for (const p of C.pieles) p.vuelca(); for (const p of C.piezas) C.g.add(p); if (!a.fuera) esc.add(a.g); } continue; } if (!C.enTurba) { entra(C); /* ya no tiene nada propio que dibujar: fuera del arbol de la escena, que se recorre entero cada vez */ a.g.removeFromParent(); }
-    if (!a.g.visible || !a.vis && a.dist > 16) continue; const fino = a.vid === obj || a.alto > 4 || a.dist < 14 && finos-- > 0; for (const p of C.piezas) { const li = fino ? null : ligera(p.geometry), k = li ? p.lote + 'l' : p.lote; let o = lotes.get(k); if (!o) lotes.set(k, o = new Lote(p, p.piel.banco, li)); o.mete(C.g.matrixWorld, p.piel.fila, a, p.material.u.uTapa.value); } } catch (x) { fallo('grupo ' + a.raza, x); }
+    if (!a.g.visible || !a.vis && a.dist > 16) continue; const fino = a.vid === obj || a.alto > 4 || a.dist < 14 && finos-- > 0; for (const p of C.piezas) { const lj = a.alto < 4 && a.dist > (dedo ? 17 : 34) ? 1 : 0, li = fino ? null : ligera(p.geometry, lj), k = li ? p.lote + 'l' + lj : p.lote; let o = lotes.get(k); if (!o) lotes.set(k, o = new Lote(p, p.piel.banco, li)); o.mete(C.g.matrixWorld, p.piel.fila, a, p.material.u.uTapa.value); } } catch (x) { fallo('grupo ' + a.raza, x); }
   }
   for (const s of suelo) { if (!s.c || !s.g.visible) continue; s.g.updateMatrix(); s.c.updateMatrix(); mP.multiplyMatrices(s.g.matrix, s.c.matrix); for (const p of s.pz) { const k = 's' + p.geometry.uuid + p.material.map.uuid; let o = lotes.get(k); if (!o) lotes.set(k, o = new Lote(p, null)); o.mete(mP); } }
   /* las posturas suben antes de empezar a dibujar: hacerlo a medias obliga al movil a partir el dibujo en trozos */ for (const b of bancos.values()) if (b.v !== b.u.value.version) { pinta.r.initTexture(b.u.value); b.v = b.u.value.version; }

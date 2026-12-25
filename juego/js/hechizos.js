@@ -1,6 +1,6 @@
 // Dibujos en el suelo, impactos, ondas de las habilidades y los ataques de los jefes de mazmorra.
 import * as T from '../lib/three.module.js';
-import { FX, FIN, mezcla, mota, cB } from './efectos.js?v=9f0444cbe7'; import { G, RUIDO } from './sombras.js?v=9f0444cbe7'; import { az, azn, cla, PI, TAU, ahora } from './util.js?v=9f0444cbe7'; import { cal } from './ajustes.js?v=9f0444cbe7'; import * as So from './sonido.js?v=9f0444cbe7'; import * as Z from './piezas.js?v=9f0444cbe7';
+import { FX, FIN, mezcla, mota, cB } from './efectos.js?v=9838d58719'; import { G, RUIDO } from './sombras.js?v=9838d58719'; import { az, azn, cla, PI, TAU, ahora } from './util.js?v=9838d58719'; import { cal } from './ajustes.js?v=9838d58719'; import * as So from './sonido.js?v=9838d58719'; import * as Z from './piezas.js?v=9838d58719';
 let Mu = null; export const ponMundo = m => Mu = m; export const alto = (x, z, y = 1e9) => Mu?.listo ? Mu.piso(x, z, y) : 0;
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), premul = m => { m.transparent = true; m.depthWrite = false; m.side = T.DoubleSide; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; return m; };
 const VC = 'varying vec2 vU;varying vec3 vW;varying vec3 vN;varying vec3 vE;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vE=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}', CAB = 'uniform float gT,t,sem;uniform vec3 tono;varying vec2 vU;varying vec3 vW,vN,vE;' + RUIDO + 'float fb(vec2 p){return ruido(p)*0.55+ruido(p*2.1+3.7)*0.3+ruido(p*4.3+9.1)*0.15;}';
@@ -109,3 +109,5 @@ export function da(h, t, a, b, r, jefe, s, yo) {
   }
   const so = { 1: 'fighter_mighty_attack', 11: 'fighter_mighty_attack', 12: 'fighter_mighty_attack', 2: 'archer2r_explode', 3: 'fighter3dr_dragon_shouting', 4: 'archer2r_poison', 5: 'magician2c_slow', 6: 'archer3ras_death_blow', 7: 'fighter2w_dark_break', 8: 'magician3da_dark_down', 9: 'magician3da_vital_suction', 16: 'magic_wind' }[h] || 'magician3da_amageddon_fire'; So.en('sound/common/spell/spell_' + so, h === 3 || h === 9 ? pie : a, 1, az(.9, 1.05)); return true;
 }
+/// Reventon de lo que muere sin movimiento propio (huevos de araña y demas).
+export function revienta(q, r, baba) { const p = V3(q.x, q.y + .1, q.z); if (baba) Z.chorro(p, r * .7, r * .9, Acido, [.2, .3, .06], .08, .9, .6); Z.polvareda(p, r * .9, baba ? [.30, .36, .14] : Z.Tierra, .08, 1.2); Z.trozos(p, 7, r * .3, 5, r * .11, false, .08); }
