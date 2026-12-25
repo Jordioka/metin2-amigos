@@ -1,5 +1,5 @@
 // Camara en tercera persona: gira con el raton o el dedo, se acerca y evita el suelo y las paredes.
-import * as T from '../lib/three.module.js'; import { cla, az, PI } from './util.js?v=f6bf081fb1'; import { op } from './ajustes.js?v=f6bf081fb1'; import { G } from './sombras.js?v=f6bf081fb1';
+import * as T from '../lib/three.module.js'; import { cla, az, PI } from './util.js?v=a106ef3cf6'; import { op } from './ajustes.js?v=a106ef3cf6'; import { G } from './sombras.js?v=a106ef3cf6';
 export class Camara {
   constructor(cam) { this.c = cam; this.quien = null; this.giro = PI; this.alza = -.32; this.lejos = 7.5; this.l = 7.5; this.tope = 18; this.foco = new T.Vector3(); this.M = null; this.f = 0; this.d = 0; this.p = new T.Vector3(); this.v = new T.Vector3(); this.dir = new T.Vector3(); this.fija = false; this.tc = 99; this.ex = 0; this.sube = 0; cam.rotation.order = 'YXZ'; }
   tiembla(f, d) { if (!op.sacude) return; this.f = cla(f || 5, 5, 60); this.d = Math.max(this.d, cla(d || .2, .1, 1.2)); } patada(d, f) { if (!op.sacude) return; this.v.x += d.x * .55 * f; this.v.y -= .35 * .55 * f; this.v.z += d.z * .55 * f; this.v.clampLength(0, 2.2); }

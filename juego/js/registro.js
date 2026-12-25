@@ -1,5 +1,5 @@
 // Crear cuenta sin salir del juego: el mismo servicio de registro que usa la web.
-import { Tx } from './datos.js?v=f6bf081fb1'; import { h, bot, etq, suena } from './iu.js?v=f6bf081fb1';
+import { Tx } from './datos.js?v=a106ef3cf6'; import { h, bot, etq, suena } from './iu.js?v=a106ef3cf6';
 let base = '';
 const pide = async (u, o = {}, ms = 12000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { return await fetch(u, { ...o, signal: c.signal }); } finally { clearTimeout(t); } };
 async function servicio() {
