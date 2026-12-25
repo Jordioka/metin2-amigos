@@ -1,8 +1,8 @@
 // El pintor: tamano de pantalla, resplandor y tono final.
-import { Pan } from './pantalla.js?v=9838d58719';
+import { Pan } from './pantalla.js?v=827a34e356';
 import * as T from '../lib/three.module.js';
-import { ponCalidad, cal } from './ajustes.js?v=9838d58719';
-import { ponAniso } from './recursos.js?v=9838d58719';
+import { ponCalidad, cal } from './ajustes.js?v=827a34e356';
+import { ponAniso } from './recursos.js?v=827a34e356';
 const VS = 'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 export class Pinta {
   constructor(lienzo) {
@@ -19,7 +19,7 @@ export class Pinta {
     this.mSube = M('varying vec2 vU;uniform sampler2D t,b;uniform vec2 px;void main(){vec3 s=vec3(0.0);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float w=(x==0?2.0:1.0)*(y==0?2.0:1.0);s+=texture2D(t,vU+vec2(x,y)*px).rgb*w;}gl_FragColor=vec4(s/16.0+texture2D(b,vU).rgb,1.0);}', { t: { value: null }, b: { value: null }, px: { value: new T.Vector2() } });
     this.mFin = M(`varying vec2 vU;uniform sampler2D t,b;uniform float ex,rojo;uniform vec3 velo;
 vec3 aces(vec3 c){const mat3 a=mat3(0.59719,0.07600,0.02840,0.35458,0.90834,0.13383,0.04823,0.01566,0.83777),d=mat3(1.60475,-0.10208,-0.00327,-0.53108,1.10813,-0.07276,-0.07367,-0.00605,1.07602);c=a*(c/0.6);c=(c*(c+0.0245786)-0.000090537)/(c*(0.983729*c+0.4329510)+0.238081);return clamp(d*c,0.0,1.0);}
-void main(){vec3 c=texture2D(t,vU).rgb+texture2D(b,vU).rgb*0.10;c=aces(c*ex);float l=dot(c,vec3(0.2126,0.7152,0.0722));c=max(mix(vec3(l),c,1.12),0.0);c=mix(c*12.92,pow(c,vec3(0.41666))*1.055-0.055,step(0.0031308,c));vec2 q=vU-0.5;c*=1.0-dot(q,q)*0.35;c=mix(c,vec3(0.5,0.0,0.0),rojo*dot(q,q)*1.6);gl_FragColor=vec4(c,1.0);}`, { t: { value: null }, b: { value: null }, ex: { value: 1 }, rojo: { value: 0 }, velo: { value: new T.Color() } });
+uniform float sat;void main(){vec3 c=texture2D(t,vU).rgb+texture2D(b,vU).rgb*0.10;c=aces(c*ex);float l=dot(c,vec3(0.2126,0.7152,0.0722));c=max(mix(vec3(l),c,sat),0.0);c=mix(c*12.92,pow(c,vec3(0.41666))*1.055-0.055,step(0.0031308,c));vec2 q=vU-0.5;c*=1.0-dot(q,q)*0.35;c=mix(c,vec3(0.5,0.0,0.0),rojo*dot(q,q)*1.6);gl_FragColor=vec4(c,1.0);}`, { sat: { value: 1.12 }, t: { value: null }, b: { value: null }, ex: { value: 1 }, rojo: { value: 0 }, velo: { value: new T.Color() } });
   }
   mide() {
     const w = Pan.an, h = Pan.al, d = Math.min(devicePixelRatio || 1, cal.dpr) * this.escala; this.r.setPixelRatio(d); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 68 : 58; this.cam.updateProjectionMatrix(); if (this.directo) return; const W = Math.round(w * d), H = Math.round(h * d); this.rt?.dispose(); this.rt = new T.WebGLRenderTarget(W, H, { type: T.HalfFloatType, samples: cal.msaa ? 4 : 0 }); for (const x of this.rb || []) x.dispose(); this.rb = []; for (let i = 0; i < 9; i++) this.rb.push(new T.WebGLRenderTarget(Math.max(2, W >> (i < 5 ? i + 1 : 9 - i)), Math.max(2, H >> (i < 5 ? i + 1 : 9 - i)), { type: T.HalfFloatType, depthBuffer: false }));
@@ -27,7 +27,7 @@ void main(){vec3 c=texture2D(t,vU).rgb+texture2D(b,vU).rgb*0.10;c=aces(c*ex);flo
   pasa(m, a) { this.quad.material = m; this.r.setRenderTarget(a); this.r.render(this.eq, this.cq); }
   pinta(expo = 1, rojo = 0) {
     const r = this.r; { const s = r.shadowMap; s.autoUpdate = !(this.me > 24); if (!s.autoUpdate && (this.nS = (this.nS || 0) + 1) % (this.grado > 2 ? 4 : 2) === 0) s.needsUpdate = true; } r.info.reset(); if (this.directo) { r.toneMappingExposure = expo; r.render(this.esc, this.cam); return; } r.setRenderTarget(this.rt); r.render(this.esc, this.cam); const b = this.rb, px = (m, t) => m.uniforms.px.value.set(1 / t.width, 1 / t.height), au = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false;
-    this.mUmb.uniforms.t.value = this.rt.texture; px(this.mUmb, this.rt); this.pasa(this.mUmb, b[0]); for (let i = 1; i < 5; i++) { this.mBaja.uniforms.t.value = b[i - 1].texture; px(this.mBaja, b[i - 1]); this.pasa(this.mBaja, b[i]); } let t = b[4]; for (let i = 3; i >= 0; i--) { const d = b[8 - i]; this.mSube.uniforms.t.value = t.texture; this.mSube.uniforms.b.value = b[i].texture; px(this.mSube, t); this.pasa(this.mSube, d); t = d; } const u = this.mFin.uniforms; u.t.value = this.rt.texture; u.b.value = t.texture; u.ex.value = expo; u.rojo.value = rojo; this.pasa(this.mFin, null); r.shadowMap.autoUpdate = au;
+    this.mUmb.uniforms.t.value = this.rt.texture; px(this.mUmb, this.rt); this.pasa(this.mUmb, b[0]); for (let i = 1; i < 5; i++) { this.mBaja.uniforms.t.value = b[i - 1].texture; px(this.mBaja, b[i - 1]); this.pasa(this.mBaja, b[i]); } let t = b[4]; for (let i = 3; i >= 0; i--) { const d = b[8 - i]; this.mSube.uniforms.t.value = t.texture; this.mSube.uniforms.b.value = b[i].texture; px(this.mSube, t); this.pasa(this.mSube, d); t = d; } const u = this.mFin.uniforms; u.t.value = this.rt.texture; u.b.value = t.texture; u.ex.value = expo; u.sat.value = this.satu || 1.12; u.rojo.value = rojo; this.pasa(this.mFin, null); r.shadowMap.autoUpdate = au;
   }
   /// Si va justo, baja un poco la resolucion; si sobra, la recupera. Si al bajarla no va mas suelto
   /// (movil en ahorro de bateria, que limita los fotogramas), no era cosa del dibujo: la deja como estaba.
