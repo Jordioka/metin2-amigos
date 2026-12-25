@@ -37,6 +37,8 @@ export async function trae(u, como = 'arrayBuffer') {
 }
 /// Una sola vez por fichero; los que fallan se pueden volver a pedir.
 export function una(k, f) { let p = cache.get(k); if (!p) { p = f(); cache.set(k, p); p.catch(() => cache.delete(k)); } return p; }
+/// Insiste con esperas cada vez mas largas mientras 'sigue' diga que aun hace falta: un corte de red no deja nada roto hasta recargar.
+export async function terco(f, sigue = () => true) { for (let i = 0; ; i++) try { return await f(); } catch (e) { if (i > 40 || !sigue()) throw e; await new Promise(r => setTimeout(r, Math.min(15000, 1500 * (i + 1)))); if (!sigue()) throw e; } }
 export const olvida = pre => { for (const k of cache.keys()) if (k.startsWith(pre)) cache.delete(k); };
 export const json = u => una('j|' + u, () => trae(u, 'json'));
 

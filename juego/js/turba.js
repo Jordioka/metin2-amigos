@@ -1,5 +1,5 @@
 // Enemigos en grupo: todos los del mismo cuerpo y textura salen en una sola orden de dibujo, cada uno con su postura.
-import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=dbfefc6591'; import { ahora, fallo } from './util.js?v=dbfefc6591';
+import * as T from '../lib/three.module.js'; import { matPersona, parchea } from './sombras.js?v=00460cc0db'; import { ahora, fallo } from './util.js?v=00460cc0db';
 const bancos = new Map(), lotes = new Map(); let esc = null, cuadro = 0, grado = 0;
 /// Posturas de todos los que comparten esqueleto: una fila de la textura por enemigo.
 class Banco {
@@ -29,7 +29,7 @@ class Lote {
   fin() { const me = this.me; me.count = this.n; me.castShadow = grado < 2; me.visible = this.n > 0; if (this.n) for (const [b, k] of [[me.instanceMatrix, 16], [this.f, 1], [this.e, 3]]) { if (!b) continue; b.clearUpdateRanges(); b.addUpdateRange(0, this.n * k); b.needsUpdate = true; } this.n = 0; }
   quita() { const g = this.g; for (const k of Object.keys(g.attributes)) if (k !== 'iF' && k !== 'iE') g.deleteAttribute(k); g.setIndex(null); g.dispose(); this.me.removeFromParent(); this.me.dispose(); this.mat.dispose(); this.me.customDepthMaterial?.dispose(); }
 }
-const vale = a => { const C = a.C; if (!a.listo || a.esPj || a.cab || !C.esq || C.armas.length || !C.piezas.length || !C.g.visible || a.bur) return false; for (const p of C.piezas) if (!p.piel || p.material.transparent || p.material.u.uBrillo.value > 0) return false; return true; };
+const vale = a => { const C = a.C; if (!a.listo || a.esPj || a.cab || !C.esq || C.armas.length || !C.piezas.length || !C.g.visible || a.bur) return false; for (const p of C.piezas) if (!p.piel || p.material.transparent || p.material.u.uBrillo.value > 0 || p.material.u.uMagma?.value > 0) return false; return true; };
 export function entra(C) { for (const l of C.pieles) { let b = bancos.get(l.hs0); if (!b) bancos.set(l.hs0, b = new Banco(l.n)); l.banco = b; l.fila = b.alta(); l.vuelca(); } for (const p of C.piezas) { p.removeFromParent(); const m = p.material, k = p.geometry.uuid + m.map.uuid + (m.normalMap?.uuid || '') + m.recorte + m.brillo; p.lote = k; } C.enTurba = true; }
 export function sale(C) { if (!C.enTurba) return; C.enTurba = false; for (const l of C.pieles) if (l.banco) { l.banco.libres.push(l.fila); l.banco = null; l.fila = -1; } }
 /// Cada cuadro: reparte los enemigos visibles entre los lotes.

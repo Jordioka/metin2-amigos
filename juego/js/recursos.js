@@ -1,7 +1,7 @@
 // Mallas, texturas y animaciones en el formato ligero que saca juego/src/Web/Vuelca.cs.
 import * as T from '../lib/three.module.js';
-import { trae, una, cla } from './util.js?v=dbfefc6591';
-import { cal } from './ajustes.js?v=dbfefc6591';
+import { trae, una, cla, terco } from './util.js?v=00460cc0db';
+import { cal } from './ajustes.js?v=00460cc0db';
 
 // ---------- texturas ----------
 const vacia = new OffscreenCanvas(1, 1); { const c = vacia.getContext("2d"); c.fillStyle = "#78746e"; c.fillRect(0, 0, 1, 1); }
@@ -12,7 +12,7 @@ export async function imagen(u, tope = 0) {
 }
 export function tex(u, { color = true, tope, repite = true } = {}) {
   const k = u + (color ? '' : '|n'); let t = texs.get(k); if (t) { t.usos++; return t; } t = new T.Texture(); t.image = vacia; t.needsUpdate = true; t.usos = 1; t.flipY = false; t.colorSpace = color ? T.SRGBColorSpace : T.NoColorSpace; t.wrapS = t.wrapT = repite ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.anisotropy = aniso; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.listo = false; texs.set(k, t);
-  t.promesa = imagen(u + '.webp', tope ?? cal.tex).then(i => { if (!i || t.muerta) return; t.dispose(); t.image = i; t.listo = true; t.needsUpdate = true; for (const f of t.avisa || []) f(); t.avisa = null; }).catch(() => { }); return t;
+  t.promesa = terco(() => imagen(u + '.webp', tope ?? cal.tex), () => !t.muerta).then(i => { if (!i || t.muerta) return; t.dispose(); t.image = i; t.listo = true; t.needsUpdate = true; for (const f of t.avisa || []) f(); t.avisa = null; }).catch(() => { }); return t;
 }
 export const cuandoTex = (t, f) => { if (t.listo) f(); else (t.avisa ||= []).push(f); };
 export function sueltaTex(t) { if (!t || t.usos === undefined || --t.usos > 0) return; for (const [k, x] of texs) if (x === t) { texs.delete(k); break; } t.muerta = true; if (t.image?.close) { const i = t.image; t.dispose(); i.close(); } else t.dispose(); }

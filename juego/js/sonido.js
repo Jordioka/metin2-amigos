@@ -1,5 +1,5 @@
 // Sonido en su sitio y musica con cambio suave. El navegador solo deja sonar tras el primer toque.
-import { una, trae, V, BASE } from './util.js?v=dbfefc6591'; import { op } from './ajustes.js?v=dbfefc6591';
+import { una, trae, V, BASE } from './util.js?v=00460cc0db'; import { op } from './ajustes.js?v=00460cc0db';
 let ctx = null, sal = null; const ult = new Map(), bufs = new Map(); export const oido = { x: 0, y: 0, z: 0, dx: 1, dz: 0 };
 export function despierta() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); sal = ctx.createGain(); const c = ctx.createDynamicsCompressor(); sal.connect(c); c.connect(ctx.destination); volumenes(); } catch { return; } } if (ctx.state !== 'running') ctx.resume(); enciende(); }
 for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, despierta, { passive: true, capture: true });
@@ -36,4 +36,10 @@ export class Ambiente {
   constructor(l) { this.l = l.map(s => ({ x: s[0], y: s[1], z: s[2], r: s[3], f: Array.isArray(s[4]) ? s[4] : [s[4]], m: s[5], i: s[6] || 10, t: 0, n: null })); this.q = 0; }
   mueve(dt) { if (!ctx || (this.q -= dt) > 0) return; this.q = .4; for (const s of this.l) { const d = Math.hypot(s.x - oido.x, s.y - oido.y, s.z - oido.z), dentro = d < s.r && op.efectos > 0; if (s.m === 0 || s.m === 'bucle' || s.m === 'loop') { if (dentro && !s.n) { s.n = 1; pista(s.f[0]).then(b => { if (!b || s.fin) { s.n = null; return; } s.n = toca(b, 0, 1, 0, true); }); } if (s.n?.g) { s.n.g.gain.value = dentro ? .5 * Math.pow(1 - d / s.r, .8) : 0; if (s.n.p) s.n.p.pan.value = lado(s.x, s.z); if (!dentro) { s.n.stop(); s.n = null; } } } else if (dentro && (s.t -= .4) <= 0) { s.t = s.i * (.6 + Math.random() * .8); const f = s.f[Math.random() * s.f.length | 0]; pista(f).then(b => b && toca(b, .5 * (1 - d / s.r), 1, lado(s.x, s.z))); } } }
   fin() { for (const s of this.l) { s.fin = true; s.n?.stop?.(); } this.l = []; }
+}
+/// Campanada de los mensajes privados, hecha aqui (mi y la). Suena tambien con la pestana detras: despierta el sonido un momento y lo vuelve a dormir.
+let tTim = 0; export async function timbre(v = 1) {
+  if (!ctx || op.efectos <= 0 || performance.now() - tTim < 400) return; tTim = performance.now(); try { if (ctx.state !== 'running') await ctx.resume(); } catch { return; }
+  for (const [f, r] of [[1318.5, 0], [1760, .13]]) for (const [m, k] of [[1, .42], [2.01, .15], [3.98, .05]]) { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + r + .01; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(k * v, t + .004); g.gain.exponentialRampToValueAtTime(.0005, t + .7); o.connect(g).connect(sal); o.start(t); o.stop(t + .75); }
+  setTimeout(() => { if (document.hidden) ctx.suspend(); }, 1000);
 }
