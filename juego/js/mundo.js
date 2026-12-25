@@ -1,9 +1,9 @@
 // El mapa: suelo, agua, cielo, edificios, arboles, hierba, choques y luz del dia.
 import * as T from '../lib/three.module.js';
-import { trae, json, una, cla, mez, suave, azar, mancha, PI, TAU } from './util.js?v=a106ef3cf6';
-import { cal } from './ajustes.js?v=a106ef3cf6';
-import { malla, tex, imagen, sueltaTex } from './recursos.js?v=a106ef3cf6';
-import { G, RUIDO, parchea, matObjeto, matArbol, matPlanta, ojo } from './sombras.js?v=a106ef3cf6';
+import { trae, json, una, cla, mez, suave, azar, mancha, PI, TAU } from './util.js?v=14ed5b5bb5';
+import { cal } from './ajustes.js?v=14ed5b5bb5';
+import { malla, tex, imagen, sueltaTex } from './recursos.js?v=14ed5b5bb5';
+import { G, RUIDO, parchea, matObjeto, llamaDe, matArbol, matPlanta, ojo } from './sombras.js?v=14ed5b5bb5';
 const v1 = new T.Vector3(), srgb = (a, si) => a ? new T.Color().setRGB(a[0], a[1], a[2], T.SRGBColorSpace) : si;
 
 /// Muchas copias de un mismo modelo: cada pocos fotogramas se eligen las que se ven y su nivel de detalle.
@@ -149,12 +149,12 @@ ${ar ? ' for(int i=0;i<4;i++)if(id[i]<64&&abs(tinte[id[i]].a-5.0)<0.5)ar+=w[i]; 
   }
   // ---------- objetos ----------
   async cosas(tr, ses, avisa) {
-    const l = this.j.obj, lejosDe = o => o.l ? Math.max(40, o.l) : 4000; let hechas = 0; const hazM = (s, o) => { const t = tex('t/' + s.t, {}); this.tira.push(() => sueltaTex(t)); return this.tira1(matObjeto(t, { recorte: !!s.r, emision: s.e || 0, piedra: !s.r && capasC ? { c: capasC, n: capasN, t: tonoP } : null })); };
+    const l = this.j.obj, lejosDe = o => o.l ? Math.max(40, o.l) : 4000; let hechas = 0; const hazM = (s, o, cj) => { const t = tex('t/' + s.t, {}); this.tira.push(() => sueltaTex(t)); return this.tira1(matObjeto(t, { recorte: !!s.r, emision: s.e || 0, llama: s.e ? llamaDe(o.m, cj) : null, piedra: !s.r && capasC ? { c: capasC, n: capasN, t: tonoP } : null })); };
     await Promise.all(l.map(async o => {
       try {
         if (o.k === 'arbol') { const ls = (await Promise.all([1, 2].map(k => malla(o.m + '_' + k)))).filter(Boolean); if (ses !== this.ses || !ls.length) return; const mats = ls.map(mo => mo.sup.map(s => { const t = tex('t/' + s.mat.t, {}); this.tira.push(() => sueltaTex(t)); return this.tira1(matArbol(t, s.mat.k === 'hoja', mo.x.alto)); })); if (cal.alcance > 400) { const l0 = await malla(o.m + '_0'); if (l0 && ses === this.ses) { ls.unshift(l0); mats.unshift(mats[0]); } } this.lotes.push(Object.assign(new Lote(this.gq, ls, mats, tr, o.o, o.n, { lejos: 4000, cortes: ls.length === 3 ? [28, 90, 1e9] : [cal.alcance > 200 ? 55 : 26, 1e9], sombra: !(o.b & 2) }), { arbol: true, bosque: o.b })); }
         else {
-          const mo = await malla(o.m); if (!mo || ses !== this.ses) return; let mats; if (o.k === 'agua') mats = [this.mLiq]; else if (o.k === 'lejano') mats = [this.mLejano()]; else if (o.k === 'techo') mats = [this.mTecho()]; else if (o.k === 'huevo') mats = [this.mHuevo()]; else if (o.k === 'tela') mats = [this.mTela()]; else if (o.k === 'arco') mats = [this.mArco()]; else mats = mo.sup.map(s => hazM(s.mat, o));
+          const mo = await malla(o.m); if (!mo || ses !== this.ses) return; let mats; if (o.k === 'agua') mats = [this.mLiq]; else if (o.k === 'lejano') mats = [this.mLejano()]; else if (o.k === 'techo') mats = [this.mTecho()]; else if (o.k === 'huevo') mats = [this.mHuevo()]; else if (o.k === 'tela') mats = [this.mTela()]; else if (o.k === 'arco') mats = [this.mArco()]; else mats = mo.sup.map(s => hazM(s.mat, o, mo.caja));
           if (['agua', 'lejano', 'techo'].includes(o.k)) { for (const s of mo.sup) { const me = new T.Mesh(s.geo, mats[0]); me.frustumCulled = false; if (o.k === 'agua') me.renderOrder = 2; this.g.add(me); } } else this.lotes.push(new Lote(this.gq, [mo], [mats], tr, o.o, o.n, { lejos: lejosDe(o), sombra: !o.k }));
         }
       } catch (e) { console.warn('cosa', o.m, e); } finally { avisa(++hechas / l.length); }

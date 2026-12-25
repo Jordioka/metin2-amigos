@@ -1,5 +1,5 @@
 // Cuentas y utilidades comunes.
-export const V = (document.querySelector('meta[name=version]') || {}).content || '1'; const VM = V + '.' + ((document.querySelector('meta[name=mapas]') || {}).content || '0');
+export const V = (document.querySelector('meta[name=version]') || {}).content || '1'; const VM = V + '.' + ((document.querySelector('meta[name=mapas]') || {}).content || '0'), VT = V + 't' + ((document.querySelector('meta[name=texturas]') || {}).content || '0'); // las texturas llevan version propia: al rehacerlas no se vuelve a bajar lo demas
 /// Direccion de los ficheros del juego; vacia si salen del mismo sitio que la pagina (ver arranque.js).
 export const BASE = window.M2BASE || '';
 export const PI = Math.PI, TAU = PI * 2;
@@ -30,7 +30,7 @@ export async function trae(u, como = 'arrayBuffer') {
   try {
     for (let i = 0; ; i++) {
       const ct = new AbortController(), tm = setTimeout(() => ct.abort(), 30000 + i * 15000);
-      try { const r = await fetch(BASE + 'r/' + u + '?v=' + (u.startsWith('mapa/') ? VM : V), { signal: ct.signal }); if (r.status === 404) return null; if (!r.ok) throw new Error(u + ' ' + r.status); return await r[como](); }
+      try { const r = await fetch(BASE + 'r/' + u + '?v=' + (u.startsWith('mapa/') ? VM : u.startsWith('t/') ? VT : V), { signal: ct.signal }); if (r.status === 404) return null; if (!r.ok) throw new Error(u + ' ' + r.status); return await r[como](); }
       catch (e) { if (i >= 3) throw e; await new Promise(r => setTimeout(r, 400 << i)); } finally { clearTimeout(tm); }
     }
   } finally { libre(); carga.hechas++; }
