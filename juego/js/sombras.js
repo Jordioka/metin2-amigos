@@ -1,6 +1,6 @@
 // Materiales: se parte de los de three (luces, niebla y sombras ya resueltas) y se les anade viento, nieve, lluvia, brillo del refino y golpe.
 import * as T from '../lib/three.module.js';
-import { cal } from './ajustes.js?v=d49f8c604d'; import { PIEL } from './turba.js?v=d49f8c604d';
+import { cal } from './ajustes.js?v=af081066bb'; import { PIEL } from './turba.js?v=af081066bb';
 export const G = { t: { value: 0 }, viento: { value: new T.Vector4(.8, .6, .35, 0) }, noche: { value: 0 }, mojado: { value: 0 }, nevado: { value: 0 }, jugador: { value: new T.Vector3() } };
 export const RUIDO = `float azar(vec2 p){vec3 q=fract(vec3(p.xyx)*0.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float ruido(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(azar(i),azar(i+vec2(1,0)),f.x),mix(azar(i+vec2(0,1)),azar(i+vec2(1,1)),f.x),f.y);}

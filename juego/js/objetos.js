@@ -1,6 +1,6 @@
 // Ventanas de objetos: inventario, tienda, almacen, comercio, mejora, cubo, tenderete, alquimia.
-import { $, h, mete, vacia, fila, col, etq, linea, bot, pestanas, lista, suena, yangs, Ventana, Casilla, Rejilla, pregunta, V, Hay, J, icono } from './iu.js?v=d49f8c604d'; import { numero, ahora } from './util.js?v=d49f8c604d'; import { op } from './ajustes.js?v=d49f8c604d';
-import { Pa, En, En_, Puesto, cuantos, hueco, manda, Avisa } from './red.js?v=d49f8c604d'; import { Obj, Nombre, T, Tx, IcoObj } from './datos.js?v=d49f8c604d'; import { ficha, venta } from './ficha.js?v=d49f8c604d';
+import { $, h, mete, vacia, fila, col, etq, linea, bot, pestanas, lista, suena, yangs, Ventana, Casilla, Rejilla, pregunta, V, Hay, J, icono } from './iu.js?v=af081066bb'; import { numero, ahora } from './util.js?v=af081066bb'; import { op } from './ajustes.js?v=af081066bb';
+import { Pa, En, En_, Puesto, cuantos, hueco, manda, Avisa } from './red.js?v=af081066bb'; import { Obj, Nombre, T, Tx, IcoObj } from './datos.js?v=af081066bb'; import { ficha, venta } from './ficha.js?v=af081066bb';
 export const deObj = (v, c) => () => En_(v, c) ? { t: 'obj', v, c } : null, espejo = v => ({ dame: () => v });
 export const sobreOtro = (o, en) => !!o && !!en && (o.t === 10 || o.vnum === 71051 || o.vnum === 71052 || o.t === 21 && en.t === 20 || o.t === 3 && [2, 14, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30].includes(o.s)) && [1, 2, 20, 28, 33, 34].includes(en.t);
 const numDe = s => { const n = parseInt(String(s).replace(/\D/g, ''), 10); return Number.isFinite(n) ? n : 0; }; const Si = () => T('YES'), No = () => T('NO'), Va = () => T('OK'), Ca = () => T('CANCEL');

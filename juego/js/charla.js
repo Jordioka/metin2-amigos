@@ -1,5 +1,5 @@
 // Conversacion: pestanas, canales, enlaces de objetos y susurros.
-import { h, mete, vacia, fila, bot, etq, pestanas, lista, suena, Ventana, rico, limpio, J, ponEnlace, cj, img } from './iu.js?v=d49f8c604d'; import { ahora } from './util.js?v=d49f8c604d'; import { op } from './ajustes.js?v=d49f8c604d'; import { Pa, En, manda } from './red.js?v=d49f8c604d'; import { T, Tx, IcoObj } from './datos.js?v=d49f8c604d'; import { ficha } from './ficha.js?v=d49f8c604d'; import { timbre } from './sonido.js?v=d49f8c604d';
+import { h, mete, vacia, fila, bot, etq, pestanas, lista, suena, Ventana, rico, limpio, J, ponEnlace, cj, img } from './iu.js?v=af081066bb'; import { ahora } from './util.js?v=af081066bb'; import { op } from './ajustes.js?v=af081066bb'; import { Pa, En, manda } from './red.js?v=af081066bb'; import { T, Tx, IcoObj } from './datos.js?v=af081066bb'; import { ficha } from './ficha.js?v=af081066bb'; import { timbre } from './sonido.js?v=af081066bb';
 const col = { 0: '#f2eee4', 1: '#f0c674', 2: '#ffd75e', 3: '#7fe0f5', 4: '#9ef08f', 6: '#ffb27a', 7: '#d9b3ff', 8: '#ffe28a', 9: '#e6ccff' }, tipos = [0, 3, 4, 6];
 let viva = null; const espera = []; En('sus', (t, n, s) => { if (!viva?.e.isConnected) espera.push([t, n, s]); });  // los que llegan antes de que haya pantalla de juego
 export class Charla {

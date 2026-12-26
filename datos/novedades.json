@@ -1,4 +1,10 @@
 [
+  {"fecha": "2026-12-26", "titulo": "Botín con luz e iconos", "puntos": [
+    "Cada objeto que cae brilla con el color de su tipo y muestra su icono flotando encima. También se puede recoger pulsando el icono.",
+    "Colores: rojo, armas; azul, armaduras; morado, joyas y trajes; verde, pociones; turquesa, piedras; rosa, libros; naranja, misión; lima, cofres y llaves; dorado, yang; blanco, lo demás.",
+    "El equipo de +7 en adelante tiene la columna de luz más alta.",
+    "Torre de los Demonios: en la planta de los sellos salen siempre 50 arqueros o más en cada tanda."
+  ]},
   {"fecha": "2026-12-26", "titulo": "Combate más fluido y tiros de arqueros y magos", "puntos": [
     "Los personajes ya no se quedan parados cuando les dan arqueros y magos, tampoco con autocaza.",
     "Si te mueves mientras pegas, giras hacia donde apuntas y el combo sigue sin cortarse.",
