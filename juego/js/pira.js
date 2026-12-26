@@ -1,5 +1,5 @@
 // Lo que se queda en la sala durante una prueba: la pira que crece con cada brasa y los cristales de las bendiciones.
-import * as T from '../lib/three.module.js'; import { FX } from './efectos.js?v=af081066bb'; import { az, cla, PI, TAU } from './util.js?v=af081066bb'; import * as Z from './piezas.js?v=af081066bb'; import { jiron, luz, columna, anilloAire, espiral } from './hechizos.js?v=af081066bb';
+import * as T from '../lib/three.module.js'; import { FX } from './efectos.js?v=ee962c83a7'; import { az, cla, PI, TAU } from './util.js?v=ee962c83a7'; import * as Z from './piezas.js?v=ee962c83a7'; import { jiron, luz, columna, anilloAire, espiral } from './hechizos.js?v=ee962c83a7';
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), Lava = [1, .32, .05], Verde = [.35, 1, .12], Alma = [.4, .85, 1], Y = V3(0, 1, 0), giro = (e, a) => new T.Quaternion().setFromAxisAngle(e, a);
 export const tonoPira = (cl, nv) => cl === 0 || nv >= 90 ? Lava : nv === 60 ? Verde : Alma;
 class Fijo {
