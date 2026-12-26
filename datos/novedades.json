@@ -1,4 +1,10 @@
 [
+  {"fecha": "2026-12-26", "titulo": "Combate más fluido y tiros de arqueros y magos", "puntos": [
+    "Los personajes ya no se quedan parados cuando les dan arqueros y magos, tampoco con autocaza.",
+    "Si te mueves mientras pegas, giras hacia donde apuntas y el combo sigue sin cortarse.",
+    "Arqueros, magos y monstruos lanzadores tienen su proyectil y su efecto al impactar.",
+    "Todas las clases corren igual a pie y nadie pasa del tope de velocidad: se acabaron los tirones hacia atrás del Dragoon."
+  ]},
   {"fecha": "2026-12-26", "titulo": "Menos tirones, armaduras corregidas y farolas de noche", "puntos": [
     "Cliente de PC: mucho menos tirón cuando aparecen grupos de monstruos, al empezar una canción y en la primera pelea.",
     "Navegador: la piel y la tela de las armaduras de todas las razas ya no salen con zonas negras.",
