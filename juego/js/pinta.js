@@ -1,8 +1,8 @@
 // El pintor: tamano de pantalla, resplandor y tono final.
-import { Pan } from './pantalla.js?v=14ed5b5bb5';
+import { Pan } from './pantalla.js?v=618f070320';
 import * as T from '../lib/three.module.js';
-import { ponCalidad, cal } from './ajustes.js?v=14ed5b5bb5';
-import { ponAniso } from './recursos.js?v=14ed5b5bb5';
+import { ponCalidad, cal } from './ajustes.js?v=618f070320';
+import { ponAniso } from './recursos.js?v=618f070320';
 const VS = 'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.0,1.0);}';
 /// La misma curva de color que en PC (AgX con su saturacion y contraste): devuelve el color ya listo para la pantalla.
 const TONO = `vec3 tonoM2(vec3 c,float sat){const mat3 a=mat3(0.544813,0.140411,0.088833,0.373784,0.754141,0.178860,0.081384,0.105438,0.732307),d=mat3(1.964887,-0.299313,-0.164352,-0.855983,1.326403,-0.238238,-0.108904,-0.027089,1.402590);c=a*max(c,0.0);c=clamp((log2(max(c,1e-10))+12.47393)/16.5,0.0,1.0);vec3 x2=c*c,x4=x2*x2;c=15.5*x4*x2-40.14*x4*c+31.96*x4-6.868*x2*c+0.4298*x2+0.1191*c-0.00232;c=pow(max(c,0.0),vec3(2.2));c=clamp(d*c,0.0,1.0);c=mix(c*12.92,pow(c,vec3(0.41666))*1.055-0.055,step(0.0031308,c));c=mix(vec3(0.5),c,1.14);c=mix(vec3((c.r+c.g+c.b)*0.333333),c,sat);return clamp(c,0.0,1.0);}`;

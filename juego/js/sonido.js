@@ -1,5 +1,5 @@
 // Sonido en su sitio y musica con cambio suave. El navegador solo deja sonar tras el primer toque.
-import { una, trae, V, BASE } from './util.js?v=14ed5b5bb5'; import { op } from './ajustes.js?v=14ed5b5bb5';
+import { una, trae, V, BASE } from './util.js?v=618f070320'; import { op } from './ajustes.js?v=618f070320';
 let ctx = null, sal = null; const ult = new Map(), bufs = new Map(); export const oido = { x: 0, y: 0, z: 0, dx: 1, dz: 0 };
 export function despierta() { if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); sal = ctx.createGain(); const c = ctx.createDynamicsCompressor(); sal.connect(c); c.connect(ctx.destination); volumenes(); } catch { return; } } if (ctx.state !== 'running') ctx.resume(); enciende(); }
 for (const e of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, despierta, { passive: true, capture: true });

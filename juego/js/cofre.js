@@ -1,5 +1,5 @@
 // Cofre de las mazmorras: cerrado, vivo, abierto, arca sellada y mimico. Mismos movimientos que juego/src/Juego/Cofre.cs.
-import * as T from '../lib/three.module.js'; import { FX } from './efectos.js?v=14ed5b5bb5'; import { cla, PI, TAU } from './util.js?v=14ed5b5bb5'; import * as Z from './piezas.js?v=14ed5b5bb5'; import { jiron, luz, columna, anilloAire, espiral } from './hechizos.js?v=14ed5b5bb5'; import * as So from './sonido.js?v=14ed5b5bb5';
+import * as T from '../lib/three.module.js'; import { FX } from './efectos.js?v=618f070320'; import { cla, PI, TAU } from './util.js?v=618f070320'; import * as Z from './piezas.js?v=618f070320'; import { jiron, luz, columna, anilloAire, espiral } from './hechizos.js?v=618f070320'; import * as So from './sonido.js?v=618f070320';
 const Oro = [1, .72, .22], V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z); let mM, mO, mJ; const golpe = { value: 0 };
 export function premia(p, f) { p = Z.suelo(p, 0); columna({ pos: p }, Oro, .8 * f, 7 * f, 1.8); anilloAire(p, Oro, 2.6 * f, .8, .7); espiral?.({ pos: p }, Oro, 1.1 * f, 3 * f, 1.6, 3); jiron(V3(p.x, p.y + .9, p.z), Oro, 1, 26, 1.3, .4, .4, 3, 6, .11, .6, -9); luz(V3(p.x, p.y + 1.6, p.z), Oro, 1.2 * f, 9 * f, 1.8); }
 export class Cofre {
